@@ -8,7 +8,7 @@ import MobileBottomNav from '../components/MobileBottomNav.astro';
 const siteUrl = "https://fullai.dev";
 const siteName = "fullai.dev";
 const siteTitle = "Diego Galeano - AI Forward Deployed Engineer | fullai.dev";
-const siteDescription = "Diego Galeano, AI Forward Deployed Engineer. I work inside your team and ship AI agents, grounded assistants and conversational automation to production. Recent work: Sardegna.arg and AgendaSO.";
+const siteDescription = "Diego Galeano, AI Forward Deployed Engineer based in Buenos Aires. I work inside your team and ship AI agents, grounded assistants and conversational automation to production. Recent work: Sardegna.arg and AgendaSO.";
 const siteImage = `${siteUrl}/og-image.png`;
 const twitterHandle = "@fullaidev";
 ---
@@ -82,6 +82,11 @@ const twitterHandle = "@fullaidev";
                 "jobTitle": "AI Forward Deployed Engineer",
                 "url": "https://fullai.dev",
                 "email": "hello@fullai.dev",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Ciudad Autónoma de Buenos Aires",
+                    "addressCountry": "AR"
+                },
                 "worksFor": { "@id": "https://fullai.dev/#organization" },
                 "knowsAbout": ["Forward Deployed Engineering", "AI Agents", "RAG Systems", "LLM Integration", "Conversational Automation", "WhatsApp Automation", "Software Architecture"]
             },
@@ -199,7 +204,7 @@ const twitterHandle = "@fullaidev";
                     <span class="title-line highlight" data-en="Digital" data-es="Columna">Digital</span>
                     <span class="title-line highlight" data-en="Backbone" data-es="Digital">Backbone</span>
                 </h1>
-                <p class="hero-description" data-en="I'm Diego Galeano. I work inside your team, learn the problem where it happens, and ship AI systems that people use every day." data-es="Soy Diego Galeano. Trabajo dentro de tu equipo, entiendo el problema donde ocurre y pongo en producción sistemas de IA que la gente usa todos los días.">I'm Diego Galeano. I work inside your team, learn the problem where it happens, and ship AI systems that people use every day.</p>
+                <p class="hero-description" data-en="I'm Diego Galeano, based in Buenos Aires. I work inside your team, learn the problem where it happens, and ship AI systems that people use every day." data-es="Soy Diego Galeano, vivo en la Ciudad de Buenos Aires. Trabajo dentro de tu equipo, entiendo el problema donde ocurre y pongo en producción sistemas de IA que la gente usa todos los días.">I'm Diego Galeano, based in Buenos Aires. I work inside your team, learn the problem where it happens, and ship AI systems that people use every day.</p>
                 <div class="hero-ctas">
                     <a href="#contact" class="btn btn-primary" data-en="Let's Talk" data-es="Hablemos">Let's Talk</a>
                     <a href="#work" class="btn btn-secondary" data-en="See the Work" data-es="Ver Proyectos">See the Work</a>
