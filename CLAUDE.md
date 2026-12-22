@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**fullai.dev** - AI consulting business website with a bold, futuristic design aesthetic. Currently implemented as a standalone HTML file, designed to be converted to Astro.js framework.
+**fullai.dev** - Profile site of Diego Galeano, AI Forward Deployed Engineer, with a bold, futuristic design aesthetic. Copy is first person singular ("I", not "we"). Currently implemented as a standalone HTML file, designed to be converted to Astro.js framework.
 
 **Domain**: fullai.dev
 **Tagline**: "Digital Backbone"
@@ -44,13 +44,15 @@ The project is now a fully configured Astro.js application. The main page is `sr
 
 ### Sections
 1. **Navigation**: Fixed header with logo and CTA
-2. **Hero**: Full-screen with "Digital Backbone" headline, animated background
-3. **Services**: 4-card grid showcasing offerings
-   - AI Strategy & Architecture
-   - Custom AI Development
-   - Rapid Prototyping
-   - Integration & Deployment
-4. **Approach**: Split layout with "Build. Measure. Evolve." methodology and code window
+2. **Hero**: Full-screen with "Digital Backbone" headline, "AI Forward Deployed Engineer" badge, animated background
+3. **Work** (`#work`): 2-card grid of case studies
+   - Sardegna.arg (sardegnaarg.com)
+   - AgendaSO (agendaso.com)
+4. **Services** (`#services`): 4-card grid
+   - Embedded Discovery
+   - Grounded Agents & RAG
+   - Conversational Automation
+   - Production & Handoff
 5. **Contact**: Email (hello@fullai.dev) and scheduling cards
 6. **Footer**: Branding and navigation links
 
@@ -107,6 +109,8 @@ This would improve maintainability while keeping the same visual design.
 - Use code examples and technical metaphors
 - Avoid generic corporate language
 - Focus on AI implementation, not just strategy
+- Every section and line must say something concrete: no slogans, no decorative tags, no copy that repeats another section (the old Approach section was removed for this)
+- Only state facts about case-study projects that their own public sites support; no invented metrics
 
 ## Animation Philosophy
 
