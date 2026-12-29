@@ -2,7 +2,7 @@
 
 Source of [fullai.dev](https://fullai.dev), the site of Diego Galeano, Product-Minded Full-Stack & AI Engineer based in Buenos Aires, Argentina.
 
-I build AI products end to end: understanding the problem with the client, designing the experience and the architecture, and building software that is reliable and cost-effective to run. Projects:
+I build AI products end to end: understanding the problem with the client and end users, designing the experience and the architecture, and building software that is reliable and cost-effective to run. Projects:
 
 - [Sardegna.arg](https://sardegnaarg.com): a free app that guides Argentines with Sardinian roots through the move to Sardinia. It includes an assistant that answers only from the guide and shows the section each answer came from.
 - [AgendaSO](https://agendaso.com): a booking system that lives in WhatsApp for small service businesses. Launching soon.

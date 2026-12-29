@@ -45,7 +45,7 @@ The project is now a fully configured Astro.js application. The home page is `sr
 ### Sections
 1. **Navigation**: Fixed header with logo and CTA
 2. **Hero**: Full-screen with the headline, job title as badge, specialties line, animated background
-3. **Work** (`#work`): 2-card grid of case studies
+3. **Work** (`#work`): two full-width case study cards, one above the other
    - Sardegna.arg (sardegnaarg.com)
    - AgendaSO (agendaso.com)
 4. **How I work** (`#services`): plain 5-row list

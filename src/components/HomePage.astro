@@ -111,7 +111,7 @@ const twitterHandle = "@fullaidev";
                     <span class="title-line highlight">{t('AI products', 'productos con IA')}</span>
                     <span class="title-line">{t('end to end', 'de punta a punta')}</span>
                 </h1>
-                <p class="hero-description">{t('I\'m Diego Galeano, based in Buenos Aires. I work with the client to understand the problem, design the experience and the architecture, and build software that delivers real value, operates reliably and stays cost-effective to run and maintain.', 'Soy Diego Galeano, vivo en Buenos Aires. Trabajo con el cliente para entender el problema, diseño la experiencia y la arquitectura, y construyo software que aporta valor real, funciona de forma confiable y se mantiene a un costo razonable.')}</p>
+                <p class="hero-description">{t('I\'m Diego Galeano, based in Buenos Aires. I work with the client and end users to understand the problem, then I build the solution and run it in production.', 'Soy Diego Galeano, vivo en Buenos Aires. Trabajo con el cliente y los usuarios finales para entender el problema, construyo la solución y la llevo a producción.')}</p>
                 <p class="hero-stack">AWS Serverless · Agentic Systems · Distributed Systems</p>
                 <div class="hero-ctas">
                     <a href="#work" class="btn btn-primary">{t('See projects', 'Ver proyectos')}</a>
@@ -145,20 +145,34 @@ const twitterHandle = "@fullaidev";
                     <details class="tech" open>
                         <summary>{t('Technical details', 'Detalle técnico')}</summary>
                         <dl>
-                            <dt>{t('App', 'App')}</dt>
-                            <dd>{t('React Native + Expo Router, in TypeScript. One codebase for iOS, Android and web, in Spanish and Italian.', 'React Native + Expo Router, en TypeScript. Un solo código para iOS, Android y web, en español e italiano.')}</dd>
-                            <dt>{t('Backend', 'Backend')}</dt>
-                            <dd>{t('Go microservices on AWS Lambda behind one API Gateway, with DynamoDB and Cognito.', 'Microservicios en Go sobre AWS Lambda detrás de un API Gateway, con DynamoDB y Cognito.')}</dd>
-                            <dt>{t('Tino', 'Tino')}</dt>
-                            <dd>{t('Python agent (Strands) on Amazon Bedrock AgentCore, running Claude Sonnet. The whole guide travels in the cached prompt instead of behind a retriever, and each answer ends with its sources.', 'Agente en Python (Strands) sobre Amazon Bedrock AgentCore, con Claude Sonnet. La guía completa viaja en el prompt cacheado en vez de pasar por un retriever, y cada respuesta termina con sus fuentes.')}</dd>
-                            <dt>{t('Safeguards', 'Controles')}</dt>
-                            <dd>{t('A Bedrock guardrail, and a 25-question evaluation that has to pass before each release.', 'Un guardrail de Bedrock y una evaluación de 25 preguntas que tiene que pasar antes de cada release.')}</dd>
-                            <dt>{t('Cost', 'Costo')}</dt>
-                            <dd>{t('The guide is cached, so it isn\'t paid for in full on every message. A daily cap per person is checked before calling the model.', 'La guía queda en caché, así no se paga completa en cada mensaje. Un tope diario por persona se controla antes de llamar al modelo.')}</dd>
-                            <dt>{t('Admin', 'Admin')}</dt>
-                            <dd>{t('Next.js (App Router) on AWS Amplify.', 'Next.js (App Router) sobre AWS Amplify.')}</dd>
-                            <dt>{t('Infrastructure', 'Infraestructura')}</dt>
-                            <dd>{t('AWS CDK in TypeScript. GitHub Actions with keyless deploys through OIDC.', 'AWS CDK en TypeScript. GitHub Actions con deploys sin claves, por OIDC.')}</dd>
+                            <div>
+                                <dt>{t('App', 'App')}</dt>
+                                <dd>{t('React Native + Expo Router, in TypeScript. One codebase for iOS, Android and web, in Spanish and Italian.', 'React Native + Expo Router, en TypeScript. Un solo código para iOS, Android y web, en español e italiano.')}</dd>
+                            </div>
+                            <div>
+                                <dt>{t('Backend', 'Backend')}</dt>
+                                <dd>{t('Go microservices on AWS Lambda behind one API Gateway, with DynamoDB and Cognito.', 'Microservicios en Go sobre AWS Lambda detrás de un API Gateway, con DynamoDB y Cognito.')}</dd>
+                            </div>
+                            <div>
+                                <dt>{t('Tino', 'Tino')}</dt>
+                                <dd>{t('Python agent (Strands) on Amazon Bedrock AgentCore, running Claude Sonnet. The whole guide travels in the cached prompt instead of behind a retriever, and each answer ends with its sources.', 'Agente en Python (Strands) sobre Amazon Bedrock AgentCore, con Claude Sonnet. La guía completa viaja en el prompt cacheado en vez de pasar por un retriever, y cada respuesta termina con sus fuentes.')}</dd>
+                            </div>
+                            <div>
+                                <dt>{t('Safeguards', 'Controles')}</dt>
+                                <dd>{t('A Bedrock guardrail, and a 25-question evaluation that has to pass before each release.', 'Un guardrail de Bedrock y una evaluación de 25 preguntas que tiene que pasar antes de cada release.')}</dd>
+                            </div>
+                            <div>
+                                <dt>{t('Cost', 'Costo')}</dt>
+                                <dd>{t('The guide is cached, so it isn\'t paid for in full on every message. A daily cap per person is checked before calling the model.', 'La guía queda en caché, así no se paga completa en cada mensaje. Un tope diario por persona se controla antes de llamar al modelo.')}</dd>
+                            </div>
+                            <div>
+                                <dt>{t('Admin', 'Admin')}</dt>
+                                <dd>{t('Next.js (App Router) on AWS Amplify.', 'Next.js (App Router) sobre AWS Amplify.')}</dd>
+                            </div>
+                            <div>
+                                <dt>{t('Infrastructure', 'Infraestructura')}</dt>
+                                <dd>{t('AWS CDK in TypeScript. GitHub Actions with keyless deploys through OIDC.', 'AWS CDK en TypeScript. GitHub Actions con deploys sin claves, por OIDC.')}</dd>
+                            </div>
                         </dl>
                     </details>
                     <a href="https://sardegnaarg.com" target="_blank" rel="noopener noreferrer" class="work-link">
@@ -183,18 +197,30 @@ const twitterHandle = "@fullaidev";
                     <details class="tech" open>
                         <summary>{t('Technical details', 'Detalle técnico')}</summary>
                         <dl>
-                            <dt>{t('Dashboard', 'Panel')}</dt>
-                            <dd>{t('Next.js 16 + React 19, installable (PWA), on AWS Amplify, with Cognito sign-in.', 'Next.js 16 + React 19, instalable (PWA), sobre AWS Amplify, con login de Cognito.')}</dd>
-                            <dt>{t('Backend', 'Backend')}</dt>
-                            <dd>{t('Go on AWS Lambda behind API Gateway. Multi-tenant: every query is scoped to one business.', 'Go sobre AWS Lambda detrás de API Gateway. Multi-tenant: cada consulta queda acotada a un negocio.')}</dd>
-                            <dt>{t('Data', 'Datos')}</dt>
-                            <dd>{t('DynamoDB single-table design, with indexes for the calendar by date and for finding a customer by phone number. Bookings are written in transactions, so two people can\'t take the same slot.', 'DynamoDB con diseño single-table, con índices para la agenda por fecha y para encontrar al cliente por su teléfono. Los turnos se escriben en transacciones, así dos personas no toman el mismo horario.')}</dd>
-                            <dt>{t('WhatsApp', 'WhatsApp')}</dt>
-                            <dd>{t('Python on Lambda, with guided conversation flows. Open questions go to a read-only agent (Strands on Bedrock AgentCore) that holds no booking or database credentials.', 'Python sobre Lambda, con flujos de conversación guiados. Las preguntas abiertas van a un agente de solo lectura (Strands sobre Bedrock AgentCore), sin credenciales de turnos ni de base de datos.')}</dd>
-                            <dt>{t('Events', 'Eventos')}</dt>
-                            <dd>{t('SQS queues keep each conversation in order, retry failures and set aside messages that keep failing. Step Functions runs the reminders for each booking. An outbox recovers notifications that didn\'t go out.', 'Colas SQS mantienen el orden de cada conversación, reintentan los fallos y apartan los mensajes que siguen fallando. Step Functions maneja los recordatorios de cada turno. Un outbox recupera las notificaciones que no salieron.')}</dd>
-                            <dt>{t('Infrastructure', 'Infraestructura')}</dt>
-                            <dd>{t('AWS CDK in TypeScript. GitHub Actions with quality checks, a staging environment and API smoke tests.', 'AWS CDK en TypeScript. GitHub Actions con controles de calidad, un entorno de staging y smoke tests de la API.')}</dd>
+                            <div>
+                                <dt>{t('Dashboard', 'Panel')}</dt>
+                                <dd>{t('Next.js 16 + React 19, installable (PWA), on AWS Amplify, with Cognito sign-in.', 'Next.js 16 + React 19, instalable (PWA), sobre AWS Amplify, con login de Cognito.')}</dd>
+                            </div>
+                            <div>
+                                <dt>{t('Backend', 'Backend')}</dt>
+                                <dd>{t('Go on AWS Lambda behind API Gateway. Multi-tenant: every query is scoped to one business.', 'Go sobre AWS Lambda detrás de API Gateway. Multi-tenant: cada consulta queda acotada a un negocio.')}</dd>
+                            </div>
+                            <div>
+                                <dt>{t('Data', 'Datos')}</dt>
+                                <dd>{t('DynamoDB single-table design, with indexes for the calendar by date and for finding a customer by phone number. Bookings are written in transactions, so two people can\'t take the same slot.', 'DynamoDB con diseño single-table, con índices para la agenda por fecha y para encontrar al cliente por su teléfono. Los turnos se escriben en transacciones, así dos personas no toman el mismo horario.')}</dd>
+                            </div>
+                            <div>
+                                <dt>{t('WhatsApp', 'WhatsApp')}</dt>
+                                <dd>{t('Python on Lambda, with guided conversation flows. Open questions go to a read-only agent (Strands on Bedrock AgentCore) that holds no booking or database credentials.', 'Python sobre Lambda, con flujos de conversación guiados. Las preguntas abiertas van a un agente de solo lectura (Strands sobre Bedrock AgentCore), sin credenciales de turnos ni de base de datos.')}</dd>
+                            </div>
+                            <div>
+                                <dt>{t('Events', 'Eventos')}</dt>
+                                <dd>{t('SQS queues keep each conversation in order, retry failures and set aside messages that keep failing. Step Functions runs the reminders for each booking. An outbox recovers notifications that didn\'t go out.', 'Colas SQS mantienen el orden de cada conversación, reintentan los fallos y apartan los mensajes que siguen fallando. Step Functions maneja los recordatorios de cada turno. Un outbox recupera las notificaciones que no salieron.')}</dd>
+                            </div>
+                            <div>
+                                <dt>{t('Infrastructure', 'Infraestructura')}</dt>
+                                <dd>{t('AWS CDK in TypeScript. GitHub Actions with quality checks, a staging environment and API smoke tests.', 'AWS CDK en TypeScript. GitHub Actions con controles de calidad, un entorno de staging y smoke tests de la API.')}</dd>
+                            </div>
                         </dl>
                     </details>
                     <a href="https://agendaso.com" target="_blank" rel="noopener noreferrer" class="work-link">
@@ -716,7 +742,7 @@ const twitterHandle = "@fullaidev";
 
         .work-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: 1fr;
             gap: 2rem;
         }
 
@@ -861,7 +887,7 @@ const twitterHandle = "@fullaidev";
         }
 
         .tech dt {
-            margin-top: 0.9rem;
+            padding-top: 0.9rem;
             color: var(--color-text);
             font-size: 0.75rem;
             font-weight: 600;
@@ -894,9 +920,20 @@ const twitterHandle = "@fullaidev";
             text-decoration: underline;
         }
 
-        @media (max-width: 968px) {
-            .work-grid {
-                grid-template-columns: 1fr;
+        /* Wide cards: keep lines readable and set the details in two columns */
+        @media (min-width: 969px) {
+            .work-description,
+            .work-points {
+                max-width: 80ch;
+            }
+
+            .tech dl {
+                columns: 2;
+                column-gap: 3rem;
+            }
+
+            .tech dl > div {
+                break-inside: avoid;
             }
         }
 
