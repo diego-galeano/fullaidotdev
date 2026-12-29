@@ -209,6 +209,11 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
                 const htmlEl = el as HTMLElement;
                 htmlEl.textContent = isEnglish ? htmlEl.dataset.en! : htmlEl.dataset.es!;
             });
+
+            // Links to the home page go to its version in the current language
+            document.querySelectorAll<HTMLAnchorElement>('a[data-home]').forEach(link => {
+                link.setAttribute('href', (isEnglish ? '/' : '/es/') + link.dataset.home);
+            });
         }
 
         // Initialize

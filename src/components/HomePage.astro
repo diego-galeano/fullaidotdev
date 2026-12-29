@@ -1,0 +1,1317 @@
+---
+// fullai.dev - Home page, rendered at / (English) and /es/ (Spanish)
+import Navigation from './Navigation.astro';
+import Footer from './Footer.astro';
+import MobileBottomNav from './MobileBottomNav.astro';
+import { homeMeta, homeUrl, services, siteUrl, structuredData, type Lang } from '../data/home';
+
+interface Props {
+    lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = (en: string, es: string) => (lang === 'es' ? es : en);
+
+// SEO Configuration
+const siteName = "fullai.dev";
+const { title: siteTitle, description: siteDescription } = homeMeta[lang];
+const pageUrl = homeUrl[lang];
+const siteImage = `${siteUrl}/og-image.png`;
+const twitterHandle = "@fullaidev";
+---
+
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+    <meta charset="UTF-8">
+    {lang === 'en' && (
+        <script is:inline>
+            // Send Spanish-speaking visitors to /es/, unless they picked English before
+            (function () {
+                var saved = null;
+                try { saved = localStorage.getItem('lang'); } catch (e) {}
+                var wanted = saved || (navigator.language || '').slice(0, 2);
+                if (wanted === 'es') location.replace('/es/' + location.search + location.hash);
+            })();
+        </script>
+    )}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>{siteTitle}</title>
+    <meta name="title" content={siteTitle}>
+    <meta name="description" content={siteDescription}>
+    <meta name="author" content="Diego Galeano">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href={pageUrl}>
+
+    <!-- Language Alternates -->
+    <link rel="alternate" hreflang="en" href={homeUrl.en}>
+    <link rel="alternate" hreflang="es" href={homeUrl.es}>
+    <link rel="alternate" hreflang="x-default" href={homeUrl.en}>
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#0a0e17">
+    <meta name="msapplication-TileColor" content="#0a0e17">
+    <meta name="color-scheme" content="dark">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content={pageUrl}>
+    <meta property="og:title" content={siteTitle}>
+    <meta property="og:description" content={siteDescription}>
+    <meta property="og:image" content={siteImage}>
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="fullai.dev logo">
+    <meta property="og:site_name" content={siteName}>
+    <meta property="og:locale" content={t('en_US', 'es_AR')}>
+    <meta property="og:locale:alternate" content={t('es_AR', 'en_US')}>
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content={pageUrl}>
+    <meta name="twitter:title" content={siteTitle}>
+    <meta name="twitter:description" content={siteDescription}>
+    <meta name="twitter:image" content={siteImage}>
+    <meta name="twitter:image:alt" content="fullai.dev logo">
+    <meta name="twitter:site" content={twitterHandle}>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- JSON-LD Structured Data -->
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData(lang))} />
+</head>
+<body>
+    <Navigation currentPage="home" lang={lang} />
+
+    <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-background">
+            <div class="grid-overlay"></div>
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">{t('Custom software', 'Software a medida')}</div>
+                <h1 id="hero-title" class="hero-title">
+                    <span class="title-line">{t('Apps with', 'Apps con')}</span>
+                    <span class="title-line highlight">{t('AI assistants', 'asistentes de IA')}</span>
+                    <span class="title-line">{t('for your business', 'para tu negocio')}</span>
+                </h1>
+                <p class="hero-description">{t('I\'m Diego Galeano, based in Buenos Aires. I sit with your team, learn how you work and build the tool you need, start to finish. I stay until it\'s running.', 'Soy Diego Galeano, vivo en la Ciudad de Buenos Aires. Me siento con tu equipo, entiendo cómo trabajan y construyo la herramienta que necesitan, de punta a punta. Me quedo hasta que esté funcionando.')}</p>
+                <div class="hero-ctas">
+                    <a href="#contact" class="btn btn-primary">{t('Tell me about your problem', 'Contame tu problema')}</a>
+                    <a href="#work" class="btn btn-secondary">{t('See the work', 'Ver proyectos')}</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Section -->
+    <section id="work" class="work">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">{t('Systems I built', 'Sistemas que construí')}</h2>
+            </div>
+
+            <div class="work-grid">
+                <article class="work-card">
+                    <div class="work-meta">
+                        <span class="work-status live">{t('Up and running', 'En funcionamiento')}</span>
+                        <span class="work-role">{t('Design and development', 'Diseño y desarrollo')}</span>
+                    </div>
+                    <h3>Sardegna.arg</h3>
+                    <p class="work-description">{t('A free app that guides Argentines with Sardinian roots through the move to Sardinia: citizenship, visas, paperwork and relocation, step by step. A project of the Sardinian community in Argentina, funded by the Regione Autonoma della Sardegna.', 'Una app gratuita que acompaña a argentinos con raíces sardas en la mudanza a Sardegna: ciudadanía, visas, papeles y traslado, paso a paso. Un proyecto de la comunidad sarda en Argentina, financiado por la Regione Autonoma della Sardegna.')}</p>
+                    <ul class="work-points">
+                        <li>{t('Tino, an assistant that answers only from the guide and shows which section each answer came from', 'Tino, un asistente que responde solo con lo que dice la guía y muestra de qué sección salió cada respuesta')}</li>
+                        <li>{t('Every step links to the official source behind it', 'Cada paso enlaza a la fuente oficial que lo respalda')}</li>
+                        <li>{t('When a case needs a person, it goes to the team for a consultation', 'Cuando un caso necesita una persona, pasa al equipo para una consulta')}</li>
+                        <li>{t('Spanish and Italian, installable on the phone', 'En español e italiano, instalable en el teléfono')}</li>
+                    </ul>
+                    <details class="tech">
+                        <summary>{t('Technical details', 'Detalle técnico')}</summary>
+                        <dl>
+                            <dt>{t('App', 'App')}</dt>
+                            <dd>{t('React Native + Expo Router, in TypeScript. One codebase for iOS, Android and web, in Spanish and Italian.', 'React Native + Expo Router, en TypeScript. Un solo código para iOS, Android y web, en español e italiano.')}</dd>
+                            <dt>{t('Backend', 'Backend')}</dt>
+                            <dd>{t('Go microservices on AWS Lambda behind one API Gateway, with DynamoDB and Cognito.', 'Microservicios en Go sobre AWS Lambda detrás de un API Gateway, con DynamoDB y Cognito.')}</dd>
+                            <dt>{t('Tino', 'Tino')}</dt>
+                            <dd>{t('Python agent (Strands) on Amazon Bedrock AgentCore, running Claude Sonnet. The whole guide travels in the cached prompt instead of behind a retriever, and each answer ends with its sources.', 'Agente en Python (Strands) sobre Amazon Bedrock AgentCore, con Claude Sonnet. La guía completa viaja en el prompt cacheado en vez de pasar por un retriever, y cada respuesta termina con sus fuentes.')}</dd>
+                            <dt>{t('Safeguards', 'Controles')}</dt>
+                            <dd>{t('A Bedrock guardrail, a daily cap per person, and a 25-question evaluation that has to pass before each release.', 'Un guardrail de Bedrock, un tope diario por persona y una evaluación de 25 preguntas que tiene que pasar antes de cada release.')}</dd>
+                            <dt>{t('Admin', 'Admin')}</dt>
+                            <dd>{t('Next.js (App Router) on AWS Amplify.', 'Next.js (App Router) sobre AWS Amplify.')}</dd>
+                            <dt>{t('Infrastructure', 'Infraestructura')}</dt>
+                            <dd>{t('AWS CDK in TypeScript. GitHub Actions with keyless deploys through OIDC.', 'AWS CDK en TypeScript. GitHub Actions con deploys sin claves, por OIDC.')}</dd>
+                        </dl>
+                    </details>
+                    <a href="https://sardegnaarg.com" target="_blank" rel="noopener noreferrer" class="work-link">
+                        <span>sardegnaarg.com</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+                    </a>
+                </article>
+
+                <article class="work-card">
+                    <div class="work-meta">
+                        <span class="work-status soon">{t('Launching soon', 'Próximamente')}</span>
+                        <span class="work-role">{t('Product & development', 'Producto y desarrollo')}</span>
+                    </div>
+                    <h3>AgendaSO</h3>
+                    <p class="work-description">{t('A booking system that lives in WhatsApp, for small service businesses: barbers, clinics, vets, studios. The customer writes to the business number and the bot takes it from there.', 'Un sistema de turnos que vive en WhatsApp, para negocios de servicios: barberías, consultorios, veterinarias, estudios. El cliente le escribe al número del negocio y el bot se encarga del resto.')}</p>
+                    <ul class="work-points">
+                        <li>{t('The bot offers free slots from the business\'s calendar and services, and confirms on the spot', 'El bot ofrece horarios libres según la agenda y los servicios del negocio, y confirma al instante')}</li>
+                        <li>{t('Automatic reminders with confirm and reschedule buttons', 'Recordatorios automáticos con botones para confirmar o reprogramar')}</li>
+                        <li>{t('One panel for the whole calendar', 'Un panel para toda la agenda')}</li>
+                        <li>{t('Adapts its wording to each trade. Customers install nothing', 'Adapta el vocabulario a cada rubro. El cliente no instala nada')}</li>
+                    </ul>
+                    <details class="tech">
+                        <summary>{t('Technical details', 'Detalle técnico')}</summary>
+                        <dl>
+                            <dt>{t('Dashboard', 'Panel')}</dt>
+                            <dd>{t('Next.js 16 + React 19, installable (PWA), on AWS Amplify, with Cognito sign-in.', 'Next.js 16 + React 19, instalable (PWA), sobre AWS Amplify, con login de Cognito.')}</dd>
+                            <dt>{t('Backend', 'Backend')}</dt>
+                            <dd>{t('Go on AWS Lambda behind API Gateway. Multi-tenant: every query is scoped to one business.', 'Go sobre AWS Lambda detrás de API Gateway. Multi-tenant: cada consulta queda acotada a un negocio.')}</dd>
+                            <dt>{t('Data', 'Datos')}</dt>
+                            <dd>{t('DynamoDB single-table design, with indexes for the calendar by date and for finding a customer by phone number. Bookings are written in transactions, so two people can\'t take the same slot.', 'DynamoDB con diseño single-table, con índices para la agenda por fecha y para encontrar al cliente por su teléfono. Los turnos se escriben en transacciones, así dos personas no toman el mismo horario.')}</dd>
+                            <dt>{t('WhatsApp', 'WhatsApp')}</dt>
+                            <dd>{t('Python on Lambda, with guided conversation flows. Open questions go to a read-only agent (Strands on Bedrock AgentCore) that holds no booking or database credentials.', 'Python sobre Lambda, con flujos de conversación guiados. Las preguntas abiertas van a un agente de solo lectura (Strands sobre Bedrock AgentCore), sin credenciales de turnos ni de base de datos.')}</dd>
+                            <dt>{t('Infrastructure', 'Infraestructura')}</dt>
+                            <dd>{t('AWS CDK in TypeScript. GitHub Actions with quality checks, a staging environment and API smoke tests.', 'AWS CDK en TypeScript. GitHub Actions con controles de calidad, un entorno de staging y smoke tests de la API.')}</dd>
+                        </dl>
+                    </details>
+                    <a href="https://agendaso.com" target="_blank" rel="noopener noreferrer" class="work-link">
+                        <span>agendaso.com</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+                    </a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">{t('What I do', 'Qué hago')}</h2>
+            </div>
+
+            <ul class="service-list">
+                {services.map(({ name, description }) => (
+                    <li>
+                        <h3>{name[lang]}</h3>
+                        <p>{description[lang]}</p>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2 class="section-title">{t('Tell me about the problem', 'Contame el problema')}</h2>
+                <p class="contact-description">{t('In a 30-minute call I\'ll tell you what I\'d build, and where AI helps and where it doesn\'t.', 'En una llamada de 30 minutos te digo qué construiría, y dónde la IA ayuda y dónde no.')}</p>
+                <div class="contact-methods">
+                    <div class="contact-card email-card">
+                        <a href="mailto:hello@fullai.dev" class="contact-card-link">
+                            <div class="contact-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M22 6L12 13L2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="contact-label">{t('Email me', 'Escribime')}</div>
+                                <div class="contact-value">hello@fullai.dev</div>
+                            </div>
+                        </a>
+                        <button class="copy-btn" id="copyEmailBtn" data-email="hello@fullai.dev" data-tooltip={t('Copy', 'Copiar')} data-tooltip-copied={t('Copied!', '¡Copiado!')} aria-label={t('Copy email', 'Copiar email')}>
+                            <svg class="copy-icon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
+                                <path d="M5 15H4C2.9 15 2 14.1 2 13V4C2 2.9 2.9 2 4 2H13C14.1 2 15 2.9 15 4V5" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" style="display: none;">
+                                <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <a href="https://cal.com/diego-galeano-yfvgal" target="_blank" rel="noopener noreferrer" class="contact-card">
+                        <div class="contact-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                                <path d="M16 2V6M8 2V6M3 10H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="contact-label">{t('Schedule a call', 'Agendá una llamada')}</div>
+                            <div class="contact-value">{t('30 minutes, no commitment', '30 minutos, sin compromiso')}</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <MobileBottomNav lang={lang} />
+
+    <!-- Footer -->
+    <Footer lang={lang} />
+
+    <style>
+        :root {
+            --color-bg: #0a0e17;
+            --color-surface: #141821;
+            --color-surface-elevated: #1a1f2e;
+            --color-primary: #00ffa3;
+            --color-primary-dim: #00cc82;
+            --color-accent: #00d4ff;
+            --color-text: #e8edf4;
+            --color-text-dim: #98a2b3;
+            --color-border: #2a3142;
+
+            --font-display: 'Syne', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+            --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-mono);
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Focus Visible Styles */
+        *:focus {
+            outline: none;
+        }
+
+        *:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 3px;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        .btn:focus-visible {
+            outline: 3px solid var(--color-accent);
+            outline-offset: 3px;
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+
+            .gradient-orb,
+            .grid-overlay,
+            .logo-img {
+                animation: none !important;
+            }
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-background {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .grid-overlay {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(var(--color-border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+            animation: gridPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes gridPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.15; }
+        }
+
+        .gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: orbFloat 8s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--color-primary), transparent);
+            top: -200px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--color-accent), transparent);
+            bottom: -100px;
+            right: -50px;
+            animation-delay: 4s;
+        }
+
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.6), transparent);
+            top: 40%;
+            right: 20%;
+            animation-delay: 2s;
+            opacity: 0.25;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero-content {
+            text-align: center;
+            animation: fadeInUp 1s var(--ease-smooth);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 255, 163, 0.1);
+            border: 1px solid var(--color-primary);
+            border-radius: 50px;
+            color: var(--color-primary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s var(--ease-smooth) 0.2s backwards;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5.2vw, 4.75rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .title-line {
+            display: block;
+            animation: fadeInUp 1s var(--ease-smooth) 0.4s backwards;
+        }
+
+        .title-line:last-child {
+            animation-delay: 0.6s;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            color: var(--color-text-dim);
+            margin: 0 auto 2.5rem;
+            max-width: 640px;
+            line-height: 1.8;
+            animation: fadeInUp 1s var(--ease-smooth) 0.8s backwards;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 1s var(--ease-smooth) 1s backwards;
+        }
+
+        .btn {
+            position: relative;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.4s var(--ease-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-mono);
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #00cc82 100%);
+            color: var(--color-bg);
+            box-shadow:
+                0 4px 15px rgba(0, 255, 163, 0.3),
+                0 0 0 0 rgba(0, 255, 163, 0);
+            border: none;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            transition: left 0.5s var(--ease-smooth);
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary::after {
+            content: '→';
+            display: inline-block;
+            transition: transform 0.3s var(--ease-smooth);
+            font-weight: 400;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow:
+                0 8px 30px rgba(0, 255, 163, 0.4),
+                0 0 0 4px rgba(0, 255, 163, 0.15);
+        }
+
+        .btn-primary:hover::after {
+            transform: translateX(4px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        .btn-secondary {
+            background: var(--color-surface-elevated);
+            color: var(--color-text);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s var(--ease-smooth);
+        }
+
+        .btn-secondary::after {
+            content: '↓';
+            display: inline-block;
+            transition: transform 0.3s var(--ease-smooth);
+            font-weight: 400;
+        }
+
+        .btn-secondary:hover {
+            border-color: transparent;
+            color: var(--color-bg);
+            background: var(--color-primary);
+            transform: translateY(-3px);
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.3),
+                0 0 25px rgba(0, 255, 163, 0.4);
+        }
+
+        .btn-secondary:hover::before {
+            opacity: 0;
+        }
+
+        .btn-secondary:hover::after {
+            transform: translateY(3px);
+            color: var(--color-bg);
+        }
+
+        .btn-secondary:active {
+            transform: translateY(-1px);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 8rem 0;
+            background: var(--color-surface);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.15;
+            text-wrap: balance;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--color-text), var(--color-text-dim));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            color: var(--color-text-dim);
+            font-size: 1.15rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .service-list {
+            list-style: none;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        .service-list li {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem 3rem;
+            align-items: baseline;
+            padding: 2rem 0;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .service-list h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .service-list p {
+            color: var(--color-text-dim);
+            line-height: 1.7;
+        }
+
+        @media (max-width: 768px) {
+            .service-list li {
+                grid-template-columns: minmax(0, 1fr);
+                padding: 1.5rem 0;
+            }
+
+            .service-list h3 {
+                font-size: 1.25rem;
+            }
+        }
+
+        /* Work Section */
+        .work {
+            padding: 8rem 0;
+            background: var(--color-bg);
+            position: relative;
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .work-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--color-surface-elevated);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s var(--ease-smooth);
+        }
+
+        .work-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+        }
+
+        .work-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--color-primary);
+            box-shadow: 0 20px 60px rgba(0, 255, 163, 0.1);
+        }
+
+        .work-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+            font-size: 0.8rem;
+        }
+
+        .work-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+            border: 1px solid currentColor;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-size: 0.7rem;
+        }
+
+        .work-status.live {
+            color: var(--color-primary);
+            background: rgba(0, 255, 163, 0.08);
+        }
+
+        .work-status.soon {
+            color: var(--color-accent);
+            background: rgba(0, 212, 255, 0.08);
+        }
+
+        .work-role {
+            color: var(--color-text-dim);
+        }
+
+        .work-card h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--color-text);
+        }
+
+        .work-description {
+            color: var(--color-text-dim);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .work-points {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.75rem;
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .work-points li {
+            position: relative;
+            padding-left: 1.5rem;
+            color: var(--color-text);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .work-points li::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+        }
+
+        /* Technical details: closed by default, for recruiters and technical managers */
+        .tech {
+            margin: 0 0 1.75rem;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+        }
+
+        .tech summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            color: var(--color-primary);
+            font-size: 0.85rem;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .tech summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .tech summary::after {
+            content: '+';
+            font-size: 1.1rem;
+            line-height: 1;
+        }
+
+        .tech[open] summary::after {
+            content: '−';
+        }
+
+        .tech summary:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        .tech dl {
+            margin: 0;
+            padding: 0.25rem 1rem 1rem;
+        }
+
+        .tech dt {
+            margin-top: 0.9rem;
+            color: var(--color-text);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .tech dd {
+            margin: 0.25rem 0 0;
+            color: var(--color-text-dim);
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .work-link {
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            align-self: flex-start;
+            color: var(--color-primary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: gap 0.3s var(--ease-smooth);
+        }
+
+        .work-link:hover,
+        .work-link:focus-visible {
+            gap: 0.85rem;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 968px) {
+            .work-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .work {
+                padding: 4rem 0;
+            }
+
+            .work-grid {
+                gap: 1rem;
+            }
+
+            .work-card {
+                padding: 1.5rem;
+            }
+
+            .work-card h3 {
+                font-size: 1.5rem;
+            }
+
+            .work-description,
+            .work-points li {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 0;
+            background: var(--color-surface);
+        }
+
+        .contact-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-description {
+            color: var(--color-text-dim);
+            font-size: 1.15rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-card {
+            background: var(--color-surface-elevated);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s var(--ease-smooth);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-primary);
+            box-shadow: 0 10px 40px rgba(0, 255, 163, 0.1);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 255, 163, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-primary);
+            flex-shrink: 0;
+        }
+
+        .contact-label {
+            color: var(--color-text-dim);
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-value {
+            color: var(--color-text);
+            font-weight: 500;
+        }
+
+        /* Email card with copy button */
+        .email-card {
+            position: relative;
+        }
+
+        .contact-card-link {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            text-decoration: none;
+            flex: 1;
+        }
+
+        .copy-btn {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 0.6rem;
+            cursor: pointer;
+            color: var(--color-text-dim);
+            transition: all 0.3s var(--ease-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .copy-btn::before {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(5px);
+            background: var(--color-primary);
+            color: var(--color-bg);
+            padding: 0.4rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s var(--ease-smooth);
+            pointer-events: none;
+        }
+
+        .copy-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(9px);
+            border: 5px solid transparent;
+            border-top-color: var(--color-primary);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s var(--ease-smooth);
+            pointer-events: none;
+        }
+
+        .copy-btn:hover::before,
+        .copy-btn:hover::after {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .copy-btn:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+            background: rgba(0, 255, 163, 0.1);
+        }
+
+        .copy-btn.copied {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+            background: rgba(0, 255, 163, 0.2);
+        }
+
+        .copy-btn.copied::before {
+            content: attr(data-tooltip-copied);
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            /* Simplify buttons on tablet/mobile */
+            .btn {
+                justify-content: center;
+            }
+
+            .btn-primary::before,
+            .btn-primary::after,
+            .btn-secondary::before,
+            .btn-secondary::after {
+                display: none;
+            }
+
+            .btn-primary {
+                background: var(--color-primary);
+                box-shadow: 0 0 30px rgba(0, 255, 163, 0.3);
+            }
+
+            .btn-primary:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 40px rgba(0, 255, 163, 0.4);
+            }
+
+            .btn-secondary {
+                background: var(--color-surface-elevated);
+                border: 2px solid rgba(255, 255, 255, 0.15);
+            }
+
+            .btn-secondary:hover {
+                border-color: var(--color-primary);
+                color: var(--color-primary);
+                background: var(--color-surface-elevated);
+                transform: translateY(-3px);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        @media (max-width: 968px) {
+
+            .nav-links {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .hero {
+                padding-top: 20px;
+                padding-bottom: 40px;
+                min-height: calc(100vh - 60px);
+            }
+
+            .hero-content {
+                padding: 0 0.5rem;
+            }
+            .hero-badge {
+                font-size: 0.75rem;
+                padding: 0.25rem 0.75rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero-title {
+                font-size: clamp(1.1rem, 6vw, 2.5rem);
+                margin: 0.75rem 0;
+            }
+
+            .hero-description {
+                font-size: 0.875rem;
+                margin-bottom: 1.6rem;
+                line-height: 1.6;
+            }
+
+            .hero-ctas {
+                flex-direction: column;
+                width: 100%;
+                padding: 0;
+                gap: 1rem;
+            }
+
+            .hero-ctas .btn {
+                width: 100%;
+                text-align: center;
+                padding: 0.75rem 1.25rem;
+                font-size: 0.9rem;
+            }
+
+            /* Services */
+            .services {
+                padding: 4rem 0;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .section-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .section-header {
+                margin-bottom: 2rem;
+            }
+
+            /* Keep section titles clear of the fixed header when jumping to them */
+            .work,
+            .services,
+            .contact {
+                scroll-margin-top: 1.5rem;
+            }
+
+            /* Contact */
+            .contact {
+                padding: 4rem 0;
+            }
+
+            .contact-methods {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .contact-card {
+                padding: 1.25rem;
+            }
+
+            .contact-description {
+                font-size: 0.9rem;
+                margin-bottom: 2rem;
+            }
+
+            /* Nav */
+            .nav-links a:not(.nav-cta) {
+                display: none;
+            }
+
+            .nav-links .nav-cta {
+                display: none;
+            }
+
+            .nav-container {
+                padding: 0.75rem 1rem;
+            }
+
+            .logo-img {
+                width: 32px;
+                height: 32px;
+            }
+
+            .logo-text {
+                font-size: 1.25rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            /* Leave room for the copy button next to the email */
+            .contact-card,
+            .contact-card-link {
+                gap: 0.75rem;
+            }
+
+            .contact-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .copy-btn {
+                right: 1rem;
+            }
+
+            .hero-title {
+                font-size: clamp(1.1rem, 6vw, 2rem);
+            }
+
+            .hero-badge {
+                font-size: 0.7rem;
+            }
+
+            .hero-description {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Landscape mobile - limited height */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .hero {
+                min-height: auto;
+                padding: 100px 0 60px;
+            }
+
+            .hero-badge {
+                margin-bottom: 1rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+                margin-bottom: 0.75rem;
+            }
+
+            .hero-description {
+                font-size: 0.9rem;
+                margin-bottom: 1.5rem;
+            }
+        }
+
+    </style>
+
+    <script>
+        // Remember the language of this page, so the blog opens in the same one
+        const pageLang = document.documentElement.lang;
+        localStorage.setItem('lang', pageLang);
+
+        // Remember the choice before following the language link
+        document.getElementById('langSwitch')?.addEventListener('click', () => {
+            localStorage.setItem('lang', pageLang === 'es' ? 'en' : 'es');
+        });
+
+        // Copy email functionality
+        const copyEmailBtn = document.getElementById('copyEmailBtn') as HTMLElement | null;
+        if (copyEmailBtn) {
+            copyEmailBtn.addEventListener('click', async (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const email = copyEmailBtn.dataset.email;
+                const copyIcon = copyEmailBtn.querySelector('.copy-icon') as HTMLElement | null;
+                const checkIcon = copyEmailBtn.querySelector('.check-icon') as HTMLElement | null;
+
+                if (!email || !copyIcon || !checkIcon) return;
+
+                try {
+                    await navigator.clipboard.writeText(email);
+
+                    // Show success state
+                    copyIcon.style.display = 'none';
+                    checkIcon.style.display = 'block';
+                    copyEmailBtn.classList.add('copied');
+
+                    // Reset after 2 seconds
+                    setTimeout(() => {
+                        copyIcon.style.display = 'block';
+                        checkIcon.style.display = 'none';
+                        copyEmailBtn.classList.remove('copied');
+                    }, 2000);
+                } catch (err) {
+                    console.error('Failed to copy email:', err);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

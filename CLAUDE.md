@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current State
 
-The project is now a fully configured Astro.js application. The main page is `src/pages/index.astro` containing the complete website with inline styles. The original `index.html` is preserved for reference.
+The project is now a fully configured Astro.js application. The home page is `src/components/HomePage.astro`, with inline styles. It renders in English at `/` and in Spanish at `/es/`: write visible copy as `t('English', 'Español')`. Services, page titles and search engine data are in `src/data/home.ts`. The blog has one URL for both languages and swaps text in the browser through `data-en`/`data-es`. The original `index.html` is preserved for reference.
 
 ## Design System
 
@@ -70,8 +70,14 @@ The project is now a fully configured Astro.js application. The main page is `sr
 ```
 fullaidotdev/
 ├── src/
+│   ├── components/
+│   │   └── HomePage.astro       # Home page, in both languages
+│   ├── data/
+│   │   └── home.ts              # Services, titles, search engine data
 │   └── pages/
-│       └── index.astro          # Main website page
+│       ├── index.astro          # English home (/)
+│       ├── es/index.astro       # Spanish home (/es/)
+│       └── blog/
 ├── public/
 │   ├── favicon.svg
 │   └── fullaidevhighresolutionlogo.png  # Logo (needs to be added)
