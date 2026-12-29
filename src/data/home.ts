@@ -39,21 +39,29 @@ export const howIWork: {
                 name: { en: 'Start with the user', es: 'Empezar por el usuario' },
                 terms: 'UX/UI · Discovery',
                 description: {
-                    en: 'Before choosing any technology, I find out who will use it, what they need to get done and where they get stuck today. If a screen needs a manual, I redesign it.',
-                    es: 'Antes de elegir una tecnología, averiguo quién la va a usar, qué necesita hacer y dónde se traba hoy. Si una pantalla necesita un manual, la rediseño.',
+                    en: 'Before choosing any technology, I find out who will use it, what they need to get done and what they want to solve. From there I design screens that need no explanation.',
+                    es: 'Antes de elegir una tecnología, averiguo quién la va a usar, qué necesita hacer y qué le interesa resolver. Con eso diseño pantallas que se entienden sin explicación.',
                 },
             },
             {
                 name: { en: 'Choose the tool for the problem', es: 'Elegir la herramienta según el problema' },
-                terms: 'Trade-offs',
+                terms: 'Trade-offs · Serverless · Autoscaling · Go',
                 description: {
-                    en: 'Every technology is good at something and costs you something else. I often use Go for APIs because it starts fast and uses little memory, and Python for AI because most AI tools support it first. If the problem changes, so does the choice.',
-                    es: 'Toda tecnología es buena para algo y tiene su costo en otra cosa. Suelo usar Go para las APIs porque arranca rápido y usa poca memoria, y Python para la IA porque la mayoría de las herramientas salen primero ahí. Si cambia el problema, cambia la elección.',
+                    en: 'It is hard to know how many people will use a product, so I often choose serverless: AWS Lambda scales automatically and drops to zero when nobody is there. In exchange, the first response is a little slower, the cold start. That is why I use Go, which starts fast. If use were high and steady, I would compare it with an always-on server.',
+                    es: 'Es difícil saber cuánta gente va a usar un producto, por eso suelo elegir serverless: AWS Lambda escala de forma automática y baja a cero cuando no hay nadie. A cambio, la primera respuesta tarda un poco más, el cold start. Por eso uso Go, que arranca rápido. Con un uso alto y parejo, lo compararía con un servidor siempre prendido.',
+                },
+            },
+            {
+                name: { en: 'Design for a business that changes', es: 'Diseñar para que el negocio cambie' },
+                terms: 'Microservices · Event-driven · Distributed systems',
+                description: {
+                    en: "I separate the parts that change for different reasons and connect them with events. If invoicing is needed tomorrow, it can be added without touching the rest. I don't split everything from the start, because every new part also has to be maintained.",
+                    es: 'Separo las partes que cambian por motivos distintos y las conecto con eventos. Si mañana hace falta sumar facturación, se agrega sin tocar lo demás. No separo todo desde el principio, porque cada parte nueva también hay que mantenerla.',
                 },
             },
             {
                 name: { en: 'Treat cost as part of the design', es: 'Pensar el costo desde el diseño' },
-                terms: 'FinOps · Serverless',
+                terms: 'FinOps · Pay-as-you-go',
                 description: {
                     en: 'I estimate what a system will cost before building it, and prefer services that charge for what you use. If few people use it one month, the bill should show it.',
                     es: 'Estimo cuánto va a costar un sistema antes de construirlo y prefiero servicios que cobran por lo que se usa. Si un mes lo usa poca gente, se tiene que notar en la factura.',
@@ -86,7 +94,7 @@ export const howIWork: {
                 terms: 'Specs · Domain-Driven Design',
                 description: {
                     en: 'I describe what the system must do before any code exists, using the same words the business uses.',
-                    es: 'Describo qué tiene que hacer el sistema antes de que exista el código, con las mismas palabras que usa el negocio.',
+                    es: 'Escribo las specs antes que el código: qué tiene que hacer el sistema, con las mismas palabras que usa el negocio.',
                 },
             },
             {
@@ -94,23 +102,15 @@ export const howIWork: {
                 terms: 'Coding agents · TDD',
                 description: {
                     en: 'The tests come first and define what "working" means. AI agents help write the code, and I review it and answer for it.',
-                    es: 'Primero van las pruebas, que definen qué significa que algo funcione. Los agentes de IA ayudan a escribir el código, y yo lo reviso y respondo por él.',
+                    es: 'Primero van los tests, que definen qué significa que algo funcione. Los agentes de IA ayudan a escribir el código, y yo lo reviso y respondo por él.',
                 },
             },
             {
-                name: { en: 'Connect the parts through events', es: 'Conectar las partes con eventos' },
-                terms: 'Event-driven architecture',
-                description: {
-                    en: 'When someone places an order, the email, the stock and the report each react on their own. If one fails, the others carry on.',
-                    es: 'Cuando alguien hace un pedido, el correo, el stock y el reporte reaccionan cada uno por su cuenta. Si uno falla, los demás siguen.',
-                },
-            },
-            {
-                name: { en: 'Release in small steps', es: 'Publicar de a poco' },
+                name: { en: 'Release in small steps', es: 'Hacer releases chicos' },
                 terms: 'CI/CD',
                 description: {
                     en: 'Every change is tested and published automatically, so improvements arrive often and problems are easier to find.',
-                    es: 'Cada cambio se prueba y se publica de forma automática. Así las mejoras llegan seguido y los problemas son más fáciles de encontrar.',
+                    es: 'Cada cambio pasa por los tests y el deploy es automático. Así las mejoras llegan seguido y los problemas son más fáciles de encontrar.',
                 },
             },
             {

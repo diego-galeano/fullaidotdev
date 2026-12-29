@@ -49,8 +49,8 @@ The project is now a fully configured Astro.js application. The home page is `sr
    - Sardegna.arg (sardegnaarg.com)
    - AgendaSO (agendaso.com)
 4. **How I work** (`#services`): how Diego thinks on any project, not tied to the two case studies. Plain words a non-technical reader follows, with the technical terms in small text under each name
-   - How I decide: user, tool for the problem, cost, where AI helps
-   - How I build (numbered, in project order): research, specs, AI agents with tests first, events, small releases, monitoring
+   - How I decide: user, tool for the problem (serverless and autoscaling), design for change (events, microservices), cost, where AI helps
+   - How I build (numbered, in project order): research, specs, AI agents with tests first, small releases, monitoring
 5. **Contact**: Email (hello@fullai.dev) and scheduling cards
 6. **Footer**: Branding and navigation links
 
@@ -110,6 +110,7 @@ This would improve maintainability while keeping the same visual design.
 - The readers are companies hiring an engineer, recruiters and technical teams. Technical terms are fine when they are specific and true; explain what a system does for the people who use it, too
 - Project descriptions and bullets stay in plain language. The stack goes in "Technical details" on each project card, open by default. Its facts come from each project's own repository, not from memory
 - The job title and the specialties line stay in English in both languages
+- In the Spanish copy, keep technical terms in English, as developers say them: test, deploy, release, specs, queue, retry, cache. Everyday words stay in Spanish
 - The blog is hidden while all posts are drafts. The two existing posts are drafts because they are generic: publish posts based on real work
 - Avoid generic corporate language
 - Focus on AI implementation, not just strategy

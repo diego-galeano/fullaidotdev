@@ -151,19 +151,19 @@ const twitterHandle = "@fullaidev";
                             </div>
                             <div>
                                 <dt>{t('Backend', 'Backend')}</dt>
-                                <dd>{t('Go microservices on AWS Lambda behind one API Gateway, with DynamoDB and Cognito.', 'Microservicios en Go sobre AWS Lambda detrás de un API Gateway, con DynamoDB y Cognito.')}</dd>
+                                <dd>{t('Go microservices on AWS Lambda behind one API Gateway, with DynamoDB and Cognito.', 'Microservices en Go sobre AWS Lambda detrás de un API Gateway, con DynamoDB y Cognito.')}</dd>
                             </div>
                             <div>
                                 <dt>{t('Tino', 'Tino')}</dt>
                                 <dd>{t('Python agent (Strands) on Amazon Bedrock AgentCore, running Claude Sonnet. The whole guide travels in the cached prompt instead of behind a retriever, and each answer ends with its sources.', 'Agente en Python (Strands) sobre Amazon Bedrock AgentCore, con Claude Sonnet. La guía completa viaja en el prompt cacheado en vez de pasar por un retriever, y cada respuesta termina con sus fuentes.')}</dd>
                             </div>
                             <div>
-                                <dt>{t('Safeguards', 'Controles')}</dt>
-                                <dd>{t('A Bedrock guardrail, and a 25-question evaluation that has to pass before each release.', 'Un guardrail de Bedrock y una evaluación de 25 preguntas que tiene que pasar antes de cada release.')}</dd>
+                                <dt>{t('Safeguards', 'Guardrails')}</dt>
+                                <dd>{t('A Bedrock guardrail, and a 25-question evaluation that has to pass before each release.', 'Un guardrail de Bedrock y un eval de 25 preguntas que tiene que pasar antes de cada release.')}</dd>
                             </div>
                             <div>
                                 <dt>{t('Cost', 'Costo')}</dt>
-                                <dd>{t('The guide is cached, so it isn\'t paid for in full on every message. A daily cap per person is checked before calling the model.', 'La guía queda en caché, así no se paga completa en cada mensaje. Un tope diario por persona se controla antes de llamar al modelo.')}</dd>
+                                <dd>{t('The guide is cached, so it isn\'t paid for in full on every message. A daily cap per person is checked before calling the model.', 'La guía queda en cache, así no se paga completa en cada mensaje. Un tope diario por persona se controla antes de llamar al modelo.')}</dd>
                             </div>
                             <div>
                                 <dt>{t('Admin', 'Admin')}</dt>
@@ -215,11 +215,11 @@ const twitterHandle = "@fullaidev";
                             </div>
                             <div>
                                 <dt>{t('Events', 'Eventos')}</dt>
-                                <dd>{t('SQS queues keep each conversation in order, retry failures and set aside messages that keep failing. Step Functions runs the reminders for each booking. An outbox recovers notifications that didn\'t go out.', 'Colas SQS mantienen el orden de cada conversación, reintentan los fallos y apartan los mensajes que siguen fallando. Step Functions maneja los recordatorios de cada turno. Un outbox recupera las notificaciones que no salieron.')}</dd>
+                                <dd>{t('SQS queues keep each conversation in order, retry failures and set aside messages that keep failing. Step Functions runs the reminders for each booking. An outbox recovers notifications that didn\'t go out.', 'Las queues de SQS mantienen el orden de cada conversación, hacen los retries y apartan en una dead-letter queue los mensajes que siguen fallando. Step Functions maneja los recordatorios de cada turno. Un outbox recupera las notificaciones que no salieron.')}</dd>
                             </div>
                             <div>
                                 <dt>{t('Infrastructure', 'Infraestructura')}</dt>
-                                <dd>{t('AWS CDK in TypeScript. GitHub Actions with quality checks, a staging environment and API smoke tests.', 'AWS CDK en TypeScript. GitHub Actions con controles de calidad, un entorno de staging y smoke tests de la API.')}</dd>
+                                <dd>{t('AWS CDK in TypeScript. GitHub Actions with quality checks, a staging environment and API smoke tests.', 'AWS CDK en TypeScript. GitHub Actions con quality gates, un entorno de staging y smoke tests de la API.')}</dd>
                             </div>
                         </dl>
                     </details>
