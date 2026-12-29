@@ -3,7 +3,7 @@
 import Navigation from './Navigation.astro';
 import Footer from './Footer.astro';
 import MobileBottomNav from './MobileBottomNav.astro';
-import { homeMeta, homeUrl, jobTitle, principles, siteUrl, structuredData, type Lang } from '../data/home';
+import { homeMeta, homeUrl, howIWork, jobTitle, siteUrl, structuredData, type Lang } from '../data/home';
 
 interface Props {
     lang: Lang;
@@ -239,14 +239,25 @@ const twitterHandle = "@fullaidev";
                 <h2 class="section-title">{t('How I work', 'Cómo trabajo')}</h2>
             </div>
 
-            <ul class="service-list">
-                {principles.map(({ name, description }) => (
-                    <li>
-                        <h3>{name[lang]}</h3>
-                        <p>{description[lang]}</p>
-                    </li>
-                ))}
-            </ul>
+            {howIWork.map(({ title, ordered, items }) => {
+                const List = ordered ? 'ol' : 'ul';
+                return (
+                    <div class="service-group">
+                        <h3 class="service-group-title">{title[lang]}</h3>
+                        <List class:list={['service-list', { ordered }]}>
+                            {items.map(({ name, terms, description }) => (
+                                <li>
+                                    <div>
+                                        <h4>{name[lang]}</h4>
+                                        <p class="service-terms">{terms}</p>
+                                    </div>
+                                    <p>{description[lang]}</p>
+                                </li>
+                            ))}
+                        </List>
+                    </div>
+                );
+            })}
         </div>
     </section>
 
@@ -694,11 +705,39 @@ const twitterHandle = "@fullaidev";
             margin: 0 auto;
         }
 
-        .service-list {
-            list-style: none;
+        .service-group {
             max-width: 1000px;
             margin: 0 auto;
+        }
+
+        .service-group + .service-group {
+            margin-top: 4rem;
+        }
+
+        .service-group-title {
+            margin-bottom: 1.5rem;
+            color: var(--color-primary);
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        .service-list {
+            list-style: none;
+            margin: 0;
             padding: 0;
+        }
+
+        /* "How I build" follows the order of a project, so its steps are numbered */
+        .service-list.ordered {
+            counter-reset: step;
+        }
+
+        .service-list.ordered h4::before {
+            counter-increment: step;
+            content: counter(step) '. ';
+            color: var(--color-primary);
+            font-family: 'JetBrains Mono', monospace;
         }
 
         .service-list li {
@@ -710,16 +749,22 @@ const twitterHandle = "@fullaidev";
             border-top: 1px solid var(--color-border);
         }
 
-        .service-list h3 {
+        .service-list h4 {
             font-family: var(--font-display);
-            font-size: 1.5rem;
+            font-size: 1.25rem;
             font-weight: 700;
-            line-height: 1.25;
+            line-height: 1.3;
         }
 
         .service-list p {
             color: var(--color-text-dim);
             line-height: 1.7;
+        }
+
+        .service-list .service-terms {
+            margin-top: 0.5rem;
+            color: var(--color-accent);
+            font-size: 0.8rem;
         }
 
         @media (max-width: 768px) {
@@ -728,8 +773,8 @@ const twitterHandle = "@fullaidev";
                 padding: 1.5rem 0;
             }
 
-            .service-list h3 {
-                font-size: 1.25rem;
+            .service-list h4 {
+                font-size: 1.15rem;
             }
         }
 

@@ -37,7 +37,7 @@ The project is now a fully configured Astro.js application. The home page is `sr
 - Animated floating gradient orbs with blur effects
 - Pulsing grid overlay on hero section
 - macOS-style code window with syntax-highlighted Python example
-- "How I work" as a plain list: name on the left, one sentence on the right, hairline dividers
+- "How I work" as two plain lists: name and technical terms on the left, a short explanation on the right, hairline dividers
 - Smooth scroll-triggered animations
 
 ## Site Structure
@@ -48,12 +48,9 @@ The project is now a fully configured Astro.js application. The home page is `sr
 3. **Work** (`#work`): two full-width case study cards, one above the other
    - Sardegna.arg (sardegnaarg.com)
    - AgendaSO (agendaso.com)
-4. **How I work** (`#services`): plain 5-row list
-   - Understanding the problem
-   - Experience and architecture together
-   - An AI agent or a fixed workflow
-   - Designing for failure
-   - Cost to run
+4. **How I work** (`#services`): how Diego thinks on any project, not tied to the two case studies. Plain words a non-technical reader follows, with the technical terms in small text under each name
+   - How I decide: user, tool for the problem, cost, where AI helps
+   - How I build (numbered, in project order): research, specs, AI agents with tests first, events, small releases, monitoring
 5. **Contact**: Email (hello@fullai.dev) and scheduling cards
 6. **Footer**: Branding and navigation links
 

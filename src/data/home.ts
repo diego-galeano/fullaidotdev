@@ -23,42 +23,105 @@ export const homeMeta: Record<Lang, { title: string; description: string }> = {
     },
 };
 
-// Shown in the "How I work" section
-export const principles: { name: Record<Lang, string>; description: Record<Lang, string> }[] = [
+type Text = Record<Lang, string>;
+
+// Shown in the "How I work" section. Plain words in the description, technical terms in `terms`
+export const howIWork: {
+    title: Text;
+    ordered: boolean;
+    items: { name: Text; terms: string; description: Text }[];
+}[] = [
     {
-        name: { en: 'Understanding the problem', es: 'Entender el problema' },
-        description: {
-            en: "I talk with the people who do the work and map how it's done today. That decides what to build, and what not to.",
-            es: 'Hablo con la gente que hace el trabajo y relevo cómo se hace hoy. Eso define qué construir y qué no.',
-        },
+        title: { en: 'How I decide', es: 'Cómo decido' },
+        ordered: false,
+        items: [
+            {
+                name: { en: 'Start with the user', es: 'Empezar por el usuario' },
+                terms: 'UX/UI · Discovery',
+                description: {
+                    en: 'Before choosing any technology, I find out who will use it, what they need to get done and where they get stuck today. If a screen needs a manual, I redesign it.',
+                    es: 'Antes de elegir una tecnología, averiguo quién la va a usar, qué necesita hacer y dónde se traba hoy. Si una pantalla necesita un manual, la rediseño.',
+                },
+            },
+            {
+                name: { en: 'Choose the tool for the problem', es: 'Elegir la herramienta según el problema' },
+                terms: 'Trade-offs',
+                description: {
+                    en: 'Every technology is good at something and costs you something else. I often use Go for APIs because it starts fast and uses little memory, and Python for AI because most AI tools support it first. If the problem changes, so does the choice.',
+                    es: 'Toda tecnología es buena para algo y tiene su costo en otra cosa. Suelo usar Go para las APIs porque arranca rápido y usa poca memoria, y Python para la IA porque la mayoría de las herramientas salen primero ahí. Si cambia el problema, cambia la elección.',
+                },
+            },
+            {
+                name: { en: 'Treat cost as part of the design', es: 'Pensar el costo desde el diseño' },
+                terms: 'FinOps · Serverless',
+                description: {
+                    en: 'I estimate what a system will cost before building it, and prefer services that charge for what you use. If few people use it one month, the bill should show it.',
+                    es: 'Estimo cuánto va a costar un sistema antes de construirlo y prefiero servicios que cobran por lo que se usa. Si un mes lo usa poca gente, se tiene que notar en la factura.',
+                },
+            },
+            {
+                name: { en: 'Use AI where it helps', es: 'Usar IA donde ayuda' },
+                terms: 'Agents · Workflows',
+                description: {
+                    en: 'AI is good with open questions and messy text. When the result must be the same every time, ordinary code is cheaper and safer.',
+                    es: 'La IA es buena con preguntas abiertas y textos desordenados. Cuando el resultado tiene que ser siempre el mismo, el código común es más barato y más seguro.',
+                },
+            },
+        ],
     },
     {
-        name: { en: 'Experience and architecture together', es: 'Experiencia y arquitectura juntas' },
-        description: {
-            en: 'I design what the person sees, how the data moves and what happens when something fails, as one product.',
-            es: 'Diseño lo que ve la persona, cómo se mueven los datos y qué pasa cuando algo falla, como un solo producto.',
-        },
-    },
-    {
-        name: { en: 'An AI agent or a fixed workflow', es: 'Un agente de IA o un flujo fijo' },
-        description: {
-            en: 'An agent fits open questions. Fixed steps fit what has to come out the same every time. In AgendaSO, guided flows take the booking and a read-only agent answers the open questions.',
-            es: 'Un agente sirve para preguntas abiertas. Los pasos fijos, para lo que tiene que salir siempre igual. En AgendaSO, los flujos guiados toman el turno y un agente de solo lectura contesta las preguntas abiertas.',
-        },
-    },
-    {
-        name: { en: 'Designing for failure', es: 'Diseñar para los fallos' },
-        description: {
-            en: 'Retries, alarms and checks that have to pass before each release are part of the first design, not a later fix.',
-            es: 'Los reintentos, las alarmas y los controles que hay que pasar antes de cada release son parte del primer diseño, no un arreglo posterior.',
-        },
-    },
-    {
-        name: { en: 'Cost to run', es: 'Costo de operación' },
-        description: {
-            en: 'I use serverless services, so the cost follows the usage, and put a limit on what the AI can spend.',
-            es: 'Uso servicios serverless, así el costo acompaña al uso, y le pongo un límite a lo que puede gastar la IA.',
-        },
+        title: { en: 'How I build', es: 'Cómo construyo' },
+        ordered: true,
+        items: [
+            {
+                name: { en: 'Research the business and the options', es: 'Investigar el negocio y las opciones' },
+                terms: 'Parallel.ai · Perplexity',
+                description: {
+                    en: 'I use AI research agents to understand the business I\'m going to work with and to compare technical options. I check their sources before deciding.',
+                    es: 'Uso agentes de investigación con IA para entender el negocio con el que voy a trabajar y para comparar opciones técnicas. Reviso las fuentes antes de decidir.',
+                },
+            },
+            {
+                name: { en: 'Write it down first', es: 'Escribirlo primero' },
+                terms: 'Specs · Domain-Driven Design',
+                description: {
+                    en: 'I describe what the system must do before any code exists, using the same words the business uses.',
+                    es: 'Describo qué tiene que hacer el sistema antes de que exista el código, con las mismas palabras que usa el negocio.',
+                },
+            },
+            {
+                name: { en: 'Build with AI agents', es: 'Construir con agentes de IA' },
+                terms: 'Coding agents · TDD',
+                description: {
+                    en: 'The tests come first and define what "working" means. AI agents help write the code, and I review it and answer for it.',
+                    es: 'Primero van las pruebas, que definen qué significa que algo funcione. Los agentes de IA ayudan a escribir el código, y yo lo reviso y respondo por él.',
+                },
+            },
+            {
+                name: { en: 'Connect the parts through events', es: 'Conectar las partes con eventos' },
+                terms: 'Event-driven architecture',
+                description: {
+                    en: 'When someone places an order, the email, the stock and the report each react on their own. If one fails, the others carry on.',
+                    es: 'Cuando alguien hace un pedido, el correo, el stock y el reporte reaccionan cada uno por su cuenta. Si uno falla, los demás siguen.',
+                },
+            },
+            {
+                name: { en: 'Release in small steps', es: 'Publicar de a poco' },
+                terms: 'CI/CD',
+                description: {
+                    en: 'Every change is tested and published automatically, so improvements arrive often and problems are easier to find.',
+                    es: 'Cada cambio se prueba y se publica de forma automática. Así las mejoras llegan seguido y los problemas son más fáciles de encontrar.',
+                },
+            },
+            {
+                name: { en: 'Watch it once it is live', es: 'Seguirlo cuando ya está en uso' },
+                terms: 'Monitoring · Alerts',
+                description: {
+                    en: 'Things will fail at some point. The system retries on its own, and if that is not enough, an alert tells me so I can look into it.',
+                    es: 'En algún momento algo va a fallar. El sistema reintenta solo y, si no alcanza, me llega una alerta para que lo revise.',
+                },
+            },
+        ],
     },
 ];
 
