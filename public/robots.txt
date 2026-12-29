@@ -9,4 +9,3 @@ Sitemap: https://fullai.dev/sitemap.xml
 # Block common bot traps
 User-agent: *
 Disallow: /api/
-Disallow: /_astro/

@@ -3,12 +3,11 @@
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import MobileBottomNav from '../components/MobileBottomNav.astro';
+import { homeMeta, services, siteUrl, structuredData } from '../data/home';
 
 // SEO Configuration
-const siteUrl = "https://fullai.dev";
 const siteName = "fullai.dev";
-const siteTitle = "Diego Galeano - Apps with AI assistants for your business | fullai.dev";
-const siteDescription = "Diego Galeano, based in Buenos Aires. I build custom software with AI for businesses, start to finish: apps, assistants that answer from your information, and customer service on WhatsApp. Recent work: Sardegna.arg and AgendaSO.";
+const { title: siteTitle, description: siteDescription } = homeMeta.en;
 const siteImage = `${siteUrl}/og-image.png`;
 const twitterHandle = "@fullaidev";
 ---
@@ -23,7 +22,6 @@ const twitterHandle = "@fullaidev";
     <title>{siteTitle}</title>
     <meta name="title" content={siteTitle}>
     <meta name="description" content={siteDescription}>
-    <meta name="keywords" content="AI forward deployed engineer, forward deployed engineering, FDE, AI engineer, AI agents, RAG systems, grounded assistants, LLM integration, Claude AI, WhatsApp automation, conversational AI, AI deployment, AI in production, applied AI, AI consulting, Diego Galeano, fullai.dev">
     <meta name="author" content="Diego Galeano">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href={siteUrl}>
@@ -71,127 +69,7 @@ const twitterHandle = "@fullaidev";
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 
     <!-- JSON-LD Structured Data -->
-    <script is:inline type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "Person",
-                "@id": "https://fullai.dev/#person",
-                "name": "Diego Galeano",
-                "jobTitle": "AI Forward Deployed Engineer",
-                "url": "https://fullai.dev",
-                "email": "hello@fullai.dev",
-                "address": {
-                    "@type": "PostalAddress",
-                    "addressLocality": "Ciudad Autónoma de Buenos Aires",
-                    "addressCountry": "AR"
-                },
-                "worksFor": { "@id": "https://fullai.dev/#organization" },
-                "knowsAbout": ["Forward Deployed Engineering", "End-to-End Product Development", "AI Agents", "RAG Systems", "LLM Integration", "Conversational Automation", "WhatsApp Automation", "Software Architecture"]
-            },
-            {
-                "@type": "Organization",
-                "@id": "https://fullai.dev/#organization",
-                "name": "fullai.dev",
-                "alternateName": "Full AI Dev",
-                "url": "https://fullai.dev",
-                "logo": {
-                    "@type": "ImageObject",
-                    "url": "https://fullai.dev/logo.png",
-                    "width": 800,
-                    "height": 800
-                },
-                "image": "https://fullai.dev/og-image.png",
-                "description": "AI Forward Deployed Engineering by Diego Galeano: end-to-end systems with AI agents, grounded assistants and conversational automation, built inside the customer's operation and shipped to production.",
-                "email": "hello@fullai.dev",
-                "founder": { "@id": "https://fullai.dev/#person" },
-                "sameAs": []
-            },
-            {
-                "@type": "WebSite",
-                "@id": "https://fullai.dev/#website",
-                "url": "https://fullai.dev",
-                "name": "fullai.dev",
-                "description": "AI Forward Deployed Engineering",
-                "publisher": {
-                    "@id": "https://fullai.dev/#organization"
-                },
-                "inLanguage": ["en", "es"]
-            },
-            {
-                "@type": "ProfessionalService",
-                "@id": "https://fullai.dev/#service",
-                "name": "fullai.dev - AI Forward Deployed Engineering",
-                "url": "https://fullai.dev",
-                "description": "Forward deployed AI engineering: embedded discovery, end-to-end systems, grounded agents and RAG, conversational automation, and production deployment with handoff.",
-                "provider": {
-                    "@id": "https://fullai.dev/#organization"
-                },
-                "serviceType": [
-                    "End-to-End System Development",
-                    "AI Forward Deployed Engineering",
-                    "AI Agent Development",
-                    "RAG System Development",
-                    "LLM Integration",
-                    "Conversational Automation",
-                    "WhatsApp Automation",
-                    "AI Deployment"
-                ],
-                "areaServed": {
-                    "@type": "Place",
-                    "name": "Worldwide"
-                },
-                "hasOfferCatalog": {
-                    "@type": "OfferCatalog",
-                    "name": "AI Forward Deployed Engineering",
-                    "itemListElement": [
-                        {
-                            "@type": "Offer",
-                            "itemOffered": {
-                                "@type": "Service",
-                                "name": "Understanding the problem",
-                                "description": "Working alongside the people who do the job to map the real workflow and define what to build and where AI is worth deploying"
-                            }
-                        },
-                        {
-                            "@type": "Offer",
-                            "itemOffered": {
-                                "@type": "Service",
-                                "name": "End-to-end systems",
-                                "description": "Customer app, admin panel, backend and integrations built as one product, with AI inside"
-                            }
-                        },
-                        {
-                            "@type": "Offer",
-                            "itemOffered": {
-                                "@type": "Service",
-                                "name": "Assistants that answer from your information",
-                                "description": "Assistants that answer from the customer's own content and show the source of each answer"
-                            }
-                        },
-                        {
-                            "@type": "Offer",
-                            "itemOffered": {
-                                "@type": "Service",
-                                "name": "Customer service on WhatsApp",
-                                "description": "Bots on WhatsApp and chat connected to calendars, bookings and reminders"
-                            }
-                        },
-                        {
-                            "@type": "Offer",
-                            "itemOffered": {
-                                "@type": "Service",
-                                "name": "Launch and handover",
-                                "description": "Deployment, iteration on real usage, and handoff of code and documentation to the customer's team"
-                            }
-                        }
-                    ]
-                }
-            }
-        ]
-    }
-    </script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData('en'))} />
 </head>
 <body>
     <Navigation currentPage="home" />
@@ -311,26 +189,12 @@ const twitterHandle = "@fullaidev";
             </div>
 
             <ul class="service-list">
-                <li>
-                    <h3 data-en="Understanding the problem" data-es="Entender el problema">Understanding the problem</h3>
-                    <p data-en="I sit with the people who do the work and map how it's done today. That tells us what to build and where AI is worth it." data-es="Me siento con la gente que hace el trabajo y relevo cómo se hace hoy. De ahí sale qué construir y dónde la IA vale la pena.">I sit with the people who do the work and map how it's done today. That tells us what to build and where AI is worth it.</p>
-                </li>
-                <li>
-                    <h3 data-en="End-to-end systems" data-es="Sistemas completos">End-to-end systems</h3>
-                    <p data-en="The app your customers use, the screen your team runs everything from, and the connection to the tools you already use. All built as one product." data-es="La app que usan tus clientes, la pantalla desde donde tu equipo maneja todo y la conexión con las herramientas que ya usás. Todo como un solo producto.">The app your customers use, the screen your team runs everything from, and the connection to the tools you already use. All built as one product.</p>
-                </li>
-                <li>
-                    <h3 data-en="Assistants that answer from your information" data-es="Asistentes que responden con tu información">Assistants that answer from your information</h3>
-                    <p data-en="An assistant that answers your customers' or your team's questions using only your information, and shows where each answer came from. When that isn't enough, the case goes to a person." data-es="Un asistente que contesta las preguntas de tus clientes o de tu equipo usando solo tu información, y muestra de dónde sacó cada respuesta. Cuando eso no alcanza, el caso pasa a una persona.">An assistant that answers your customers' or your team's questions using only your information, and shows where each answer came from. When that isn't enough, the case goes to a person.</p>
-                </li>
-                <li>
-                    <h3 data-en="Customer service on WhatsApp" data-es="Atención por WhatsApp">Customer service on WhatsApp</h3>
-                    <p data-en="An assistant on your business's WhatsApp: your customers book, ask questions and get reminders there. They install nothing." data-es="Un asistente en el WhatsApp de tu negocio: tus clientes reservan, consultan y reciben recordatorios ahí. No instalan nada.">An assistant on your business's WhatsApp: your customers book, ask questions and get reminders there. They install nothing.</p>
-                </li>
-                <li>
-                    <h3 data-en="Launch and handover" data-es="Puesta en marcha y entrega">Launch and handover</h3>
-                    <p data-en="I get it running with your people, improve it with real use, and leave your team everything they need to run it." data-es="Lo pongo a funcionar con tu gente, lo mejoro con el uso real y le dejo a tu equipo todo lo necesario para manejarlo.">I get it running with your people, improve it with real use, and leave your team everything they need to run it.</p>
-                </li>
+                {services.map(({ name, description }) => (
+                    <li>
+                        <h3 data-en={name.en} data-es={name.es}>{name.en}</h3>
+                        <p data-en={description.en} data-es={description.es}>{description.en}</p>
+                    </li>
+                ))}
             </ul>
         </div>
     </section>

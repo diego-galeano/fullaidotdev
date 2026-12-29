@@ -1,7 +1,7 @@
 {
-  "name": "fullai.dev - AI Forward Deployed Engineering",
+  "name": "fullai.dev - Custom software with AI",
   "short_name": "fullai.dev",
-  "description": "Diego Galeano, AI Forward Deployed Engineer. AI agents, grounded assistants and conversational automation, shipped to production.",
+  "description": "Apps with AI assistants for your business, by Diego Galeano.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0e17",

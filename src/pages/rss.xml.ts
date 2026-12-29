@@ -8,7 +8,7 @@ export async function GET(context: APIContext) {
 
     return rss({
         title: 'fullai.dev Blog',
-        description: 'Insights on AI strategy, engineering, and software development from the fullai.dev team.',
+        description: 'Notes on building systems with AI, by Diego Galeano.',
         site: context.site || 'https://fullai.dev',
         items: sortedPosts.map((post) => ({
             title: post.data.title,
