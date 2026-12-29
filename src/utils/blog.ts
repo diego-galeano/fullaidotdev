@@ -47,6 +47,7 @@ export function formatDate(date: Date, lang: string = 'en'): string {
     return date.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', {
         year: 'numeric',
         month: 'long',
-        day: 'numeric'
+        day: 'numeric',
+        timeZone: 'UTC' // pubDate is a plain date, parsed as UTC midnight
     });
 }

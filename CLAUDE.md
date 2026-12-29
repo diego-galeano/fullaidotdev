@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **fullai.dev** - Profile site of Diego Galeano, AI Forward Deployed Engineer, with a bold, futuristic design aesthetic. Copy is first person singular ("I", not "we"). Currently implemented as a standalone HTML file, designed to be converted to Astro.js framework.
 
 **Domain**: fullai.dev
-**Tagline**: "Digital Backbone"
+**Headline**: "Apps with AI assistants for your business" / "Apps con asistentes de IA para tu negocio"
 **Design Philosophy**: Modern, technical aesthetic that breaks away from typical AI consulting sites using neon accents, dark themes, and developer-focused typography.
 
 ## Current State
@@ -37,22 +37,23 @@ The project is now a fully configured Astro.js application. The main page is `sr
 - Animated floating gradient orbs with blur effects
 - Pulsing grid overlay on hero section
 - macOS-style code window with syntax-highlighted Python example
-- Service cards with gradient top borders and hover effects
+- Services as a plain list: name on the left, one sentence on the right, hairline dividers
 - Smooth scroll-triggered animations
 
 ## Site Structure
 
 ### Sections
 1. **Navigation**: Fixed header with logo and CTA
-2. **Hero**: Full-screen with "Digital Backbone" headline, "AI Forward Deployed Engineer" badge, animated background
+2. **Hero**: Full-screen with "Apps with AI assistants for your business" headline, "Custom software" badge, animated background
 3. **Work** (`#work`): 2-card grid of case studies
    - Sardegna.arg (sardegnaarg.com)
    - AgendaSO (agendaso.com)
-4. **Services** (`#services`): 4-card grid
-   - Embedded Discovery
-   - Grounded Agents & RAG
-   - Conversational Automation
-   - Production & Handoff
+4. **Services** (`#services`): plain 5-row list
+   - Understanding the problem
+   - End-to-end systems
+   - Assistants that answer from your information
+   - Customer service on WhatsApp
+   - Launch and handover
 5. **Contact**: Email (hello@fullai.dev) and scheduling cards
 6. **Footer**: Branding and navigation links
 
@@ -94,7 +95,6 @@ npm run preview      # Preview production build
 ## Future Improvements
 
 Consider breaking out reusable components:
-- ServiceCard component for the 4 service cards
 - CodeWindow component for the Python code display
 - ContactCard component for contact methods
 - Navigation component
@@ -104,9 +104,8 @@ This would improve maintainability while keeping the same visual design.
 
 ## Content Guidelines
 
-- Maintain "Digital Backbone" branding throughout
-- Keep technical, developer-focused tone
-- Use code examples and technical metaphors
+- The readers are business owners and managers, not developers. No technical terms in visible copy: no API, backend, integration, RAG, deploy, or job titles like "Forward Deployed Engineer". Say what the client's people will see and use
+- The exception is the "Technical details" dropdown on each project card, for recruiters and technical managers. It is closed by default and names the real stack. Its facts come from each project's own repository, not from memory
 - Avoid generic corporate language
 - Focus on AI implementation, not just strategy
 - Every section and line must say something concrete: no slogans, no decorative tags, no copy that repeats another section (the old Approach section was removed for this)
@@ -116,7 +115,6 @@ This would improve maintainability while keeping the same visual design.
 
 All animations should be smooth and purposeful:
 - Hero elements: Staggered fade-in-up (1s delays)
-- Service cards: Lift on hover with border glow
 - Code window: Static but visually prominent
 - Logo: Subtle float animation (3s infinite)
 - Grid overlay: Gentle pulse (4s infinite)

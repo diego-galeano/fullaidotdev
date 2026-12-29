@@ -1,5 +1,5 @@
 ---
-// fullai.dev - Digital Backbone
+// fullai.dev - Home
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import MobileBottomNav from '../components/MobileBottomNav.astro';
@@ -7,8 +7,8 @@ import MobileBottomNav from '../components/MobileBottomNav.astro';
 // SEO Configuration
 const siteUrl = "https://fullai.dev";
 const siteName = "fullai.dev";
-const siteTitle = "Diego Galeano - AI Forward Deployed Engineer | fullai.dev";
-const siteDescription = "Diego Galeano, AI Forward Deployed Engineer based in Buenos Aires. I work inside your team and ship AI agents, grounded assistants and conversational automation to production. Recent work: Sardegna.arg and AgendaSO.";
+const siteTitle = "Diego Galeano - Apps with AI assistants for your business | fullai.dev";
+const siteDescription = "Diego Galeano, based in Buenos Aires. I build custom software with AI for businesses, start to finish: apps, assistants that answer from your information, and customer service on WhatsApp. Recent work: Sardegna.arg and AgendaSO.";
 const siteImage = `${siteUrl}/og-image.png`;
 const twitterHandle = "@fullaidev";
 ---
@@ -52,7 +52,7 @@ const twitterHandle = "@fullaidev";
     <meta property="og:image" content={siteImage}>
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="fullai.dev - Your Digital Backbone">
+    <meta property="og:image:alt" content="fullai.dev logo">
     <meta property="og:site_name" content={siteName}>
     <meta property="og:locale" content="en_US">
 
@@ -62,7 +62,7 @@ const twitterHandle = "@fullaidev";
     <meta name="twitter:title" content={siteTitle}>
     <meta name="twitter:description" content={siteDescription}>
     <meta name="twitter:image" content={siteImage}>
-    <meta name="twitter:image:alt" content="fullai.dev - Your Digital Backbone">
+    <meta name="twitter:image:alt" content="fullai.dev logo">
     <meta name="twitter:site" content={twitterHandle}>
 
     <!-- Fonts -->
@@ -88,7 +88,7 @@ const twitterHandle = "@fullaidev";
                     "addressCountry": "AR"
                 },
                 "worksFor": { "@id": "https://fullai.dev/#organization" },
-                "knowsAbout": ["Forward Deployed Engineering", "AI Agents", "RAG Systems", "LLM Integration", "Conversational Automation", "WhatsApp Automation", "Software Architecture"]
+                "knowsAbout": ["Forward Deployed Engineering", "End-to-End Product Development", "AI Agents", "RAG Systems", "LLM Integration", "Conversational Automation", "WhatsApp Automation", "Software Architecture"]
             },
             {
                 "@type": "Organization",
@@ -103,7 +103,7 @@ const twitterHandle = "@fullaidev";
                     "height": 800
                 },
                 "image": "https://fullai.dev/og-image.png",
-                "description": "AI Forward Deployed Engineering by Diego Galeano: AI agents, grounded assistants and conversational automation, built inside the customer's operation and shipped to production.",
+                "description": "AI Forward Deployed Engineering by Diego Galeano: end-to-end systems with AI agents, grounded assistants and conversational automation, built inside the customer's operation and shipped to production.",
                 "email": "hello@fullai.dev",
                 "founder": { "@id": "https://fullai.dev/#person" },
                 "sameAs": []
@@ -113,7 +113,7 @@ const twitterHandle = "@fullaidev";
                 "@id": "https://fullai.dev/#website",
                 "url": "https://fullai.dev",
                 "name": "fullai.dev",
-                "description": "Your Digital Backbone - AI Forward Deployed Engineering",
+                "description": "AI Forward Deployed Engineering",
                 "publisher": {
                     "@id": "https://fullai.dev/#organization"
                 },
@@ -124,11 +124,12 @@ const twitterHandle = "@fullaidev";
                 "@id": "https://fullai.dev/#service",
                 "name": "fullai.dev - AI Forward Deployed Engineering",
                 "url": "https://fullai.dev",
-                "description": "Forward deployed AI engineering: embedded discovery, grounded agents and RAG, conversational automation, and production deployment with handoff.",
+                "description": "Forward deployed AI engineering: embedded discovery, end-to-end systems, grounded agents and RAG, conversational automation, and production deployment with handoff.",
                 "provider": {
                     "@id": "https://fullai.dev/#organization"
                 },
                 "serviceType": [
+                    "End-to-End System Development",
                     "AI Forward Deployed Engineering",
                     "AI Agent Development",
                     "RAG System Development",
@@ -149,15 +150,23 @@ const twitterHandle = "@fullaidev";
                             "@type": "Offer",
                             "itemOffered": {
                                 "@type": "Service",
-                                "name": "Embedded Discovery",
-                                "description": "Working alongside the people who do the job to map the real workflow and find where AI is worth deploying"
+                                "name": "Understanding the problem",
+                                "description": "Working alongside the people who do the job to map the real workflow and define what to build and where AI is worth deploying"
                             }
                         },
                         {
                             "@type": "Offer",
                             "itemOffered": {
                                 "@type": "Service",
-                                "name": "Grounded Agents & RAG",
+                                "name": "End-to-end systems",
+                                "description": "Customer app, admin panel, backend and integrations built as one product, with AI inside"
+                            }
+                        },
+                        {
+                            "@type": "Offer",
+                            "itemOffered": {
+                                "@type": "Service",
+                                "name": "Assistants that answer from your information",
                                 "description": "Assistants that answer from the customer's own content and show the source of each answer"
                             }
                         },
@@ -165,7 +174,7 @@ const twitterHandle = "@fullaidev";
                             "@type": "Offer",
                             "itemOffered": {
                                 "@type": "Service",
-                                "name": "Conversational Automation",
+                                "name": "Customer service on WhatsApp",
                                 "description": "Bots on WhatsApp and chat connected to calendars, bookings and reminders"
                             }
                         },
@@ -173,7 +182,7 @@ const twitterHandle = "@fullaidev";
                             "@type": "Offer",
                             "itemOffered": {
                                 "@type": "Service",
-                                "name": "Production & Handoff",
+                                "name": "Launch and handover",
                                 "description": "Deployment, iteration on real usage, and handoff of code and documentation to the customer's team"
                             }
                         }
@@ -198,49 +207,17 @@ const twitterHandle = "@fullaidev";
         </div>
         <div class="hero-container">
             <div class="hero-content">
-                <div class="hero-badge" data-en="AI Forward Deployed Engineer" data-es="AI Forward Deployed Engineer">AI Forward Deployed Engineer</div>
+                <div class="hero-badge" data-en="Custom software" data-es="Software a medida">Custom software</div>
                 <h1 id="hero-title" class="hero-title">
-                    <span class="title-line" data-en="Your" data-es="Tu">Your</span>
-                    <span class="title-line highlight" data-en="Digital" data-es="Columna">Digital</span>
-                    <span class="title-line highlight" data-en="Backbone" data-es="Digital">Backbone</span>
+                    <span class="title-line" data-en="Apps with" data-es="Apps con">Apps with</span>
+                    <span class="title-line highlight" data-en="AI assistants" data-es="asistentes de IA">AI assistants</span>
+                    <span class="title-line" data-en="for your business" data-es="para tu negocio">for your business</span>
                 </h1>
-                <p class="hero-description" data-en="I'm Diego Galeano, based in Buenos Aires. I work inside your team, learn the problem where it happens, and ship AI systems that people use every day." data-es="Soy Diego Galeano, vivo en la Ciudad de Buenos Aires. Trabajo dentro de tu equipo, entiendo el problema donde ocurre y pongo en producción sistemas de IA que la gente usa todos los días.">I'm Diego Galeano, based in Buenos Aires. I work inside your team, learn the problem where it happens, and ship AI systems that people use every day.</p>
+                <p class="hero-description" data-en="I'm Diego Galeano, based in Buenos Aires. I sit with your team, learn how you work and build the tool you need, start to finish. I stay until it's running." data-es="Soy Diego Galeano, vivo en la Ciudad de Buenos Aires. Me siento con tu equipo, entiendo cómo trabajan y construyo la herramienta que necesitan, de punta a punta. Me quedo hasta que esté funcionando.">I'm Diego Galeano, based in Buenos Aires. I sit with your team, learn how you work and build the tool you need, start to finish. I stay until it's running.</p>
                 <div class="hero-ctas">
-                    <a href="#contact" class="btn btn-primary" data-en="Let's Talk" data-es="Hablemos">Let's Talk</a>
-                    <a href="#work" class="btn btn-secondary" data-en="See the Work" data-es="Ver Proyectos">See the Work</a>
+                    <a href="#contact" class="btn btn-primary" data-en="Tell me about your problem" data-es="Contame tu problema">Tell me about your problem</a>
+                    <a href="#work" class="btn btn-secondary" data-en="See the work" data-es="Ver proyectos">See the work</a>
                 </div>
-            </div>
-            <div class="hero-visual">
-                <div class="hero-terminal">
-                    <div class="terminal-header">
-                        <div class="terminal-dots">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </div>
-                        <span class="terminal-title">fullai.dev</span>
-                    </div>
-                    <div class="terminal-body">
-                        <div class="terminal-line">
-                            <span class="prompt">$</span>
-                            <span class="command typing">fullai deploy --embedded</span>
-                        </div>
-                        <div class="terminal-line output">
-                            <span class="success">✓</span> Workflow mapped on site
-                        </div>
-                        <div class="terminal-line output">
-                            <span class="success">✓</span> Agent grounded in your data
-                        </div>
-                        <div class="terminal-line output">
-                            <span class="success">✓</span> Live with real users
-                        </div>
-                        <div class="terminal-line">
-                            <span class="prompt">$</span>
-                            <span class="cursor">_</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="glow-ring"></div>
             </div>
         </div>
     </section>
@@ -249,14 +226,14 @@ const twitterHandle = "@fullaidev";
     <section id="work" class="work">
         <div class="container">
             <div class="section-header">
-                <h2 class="section-title" data-en="Field Work" data-es="Trabajo en Campo">Field Work</h2>
+                <h2 class="section-title" data-en="Systems I built" data-es="Sistemas que construí">Systems I built</h2>
             </div>
 
             <div class="work-grid">
                 <article class="work-card">
                     <div class="work-meta">
-                        <span class="work-status live" data-en="Live" data-es="En producción">Live</span>
-                        <span class="work-role" data-en="Architecture & development" data-es="Arquitectura y desarrollo">Architecture & development</span>
+                        <span class="work-status live" data-en="Up and running" data-es="En funcionamiento">Up and running</span>
+                        <span class="work-role" data-en="Design and development" data-es="Diseño y desarrollo">Design and development</span>
                     </div>
                     <h3>Sardegna.arg</h3>
                     <p class="work-description" data-en="A free app that guides Argentines with Sardinian roots through the move to Sardinia: citizenship, visas, paperwork and relocation, step by step. A project of the Sardinian community in Argentina, funded by the Regione Autonoma della Sardegna." data-es="Una app gratuita que acompaña a argentinos con raíces sardas en la mudanza a Sardegna: ciudadanía, visas, papeles y traslado, paso a paso. Un proyecto de la comunidad sarda en Argentina, financiado por la Regione Autonoma della Sardegna.">A free app that guides Argentines with Sardinian roots through the move to Sardinia: citizenship, visas, paperwork and relocation, step by step. A project of the Sardinian community in Argentina, funded by the Regione Autonoma della Sardegna.</p>
@@ -266,6 +243,23 @@ const twitterHandle = "@fullaidev";
                         <li data-en="When a case needs a person, it goes to the team for a consultation" data-es="Cuando un caso necesita una persona, pasa al equipo para una consulta">When a case needs a person, it goes to the team for a consultation</li>
                         <li data-en="Spanish and Italian, installable on the phone" data-es="En español e italiano, instalable en el teléfono">Spanish and Italian, installable on the phone</li>
                     </ul>
+                    <details class="tech">
+                        <summary data-en="Technical details" data-es="Detalle técnico">Technical details</summary>
+                        <dl>
+                            <dt data-en="App" data-es="App">App</dt>
+                            <dd data-en="React Native + Expo Router, in TypeScript. One codebase for iOS, Android and web, in Spanish and Italian." data-es="React Native + Expo Router, en TypeScript. Un solo código para iOS, Android y web, en español e italiano.">React Native + Expo Router, in TypeScript. One codebase for iOS, Android and web, in Spanish and Italian.</dd>
+                            <dt data-en="Backend" data-es="Backend">Backend</dt>
+                            <dd data-en="Go microservices on AWS Lambda behind one API Gateway, with DynamoDB and Cognito." data-es="Microservicios en Go sobre AWS Lambda detrás de un API Gateway, con DynamoDB y Cognito.">Go microservices on AWS Lambda behind one API Gateway, with DynamoDB and Cognito.</dd>
+                            <dt data-en="Tino" data-es="Tino">Tino</dt>
+                            <dd data-en="Python agent (Strands) on Amazon Bedrock AgentCore, running Claude Sonnet. The whole guide travels in the cached prompt instead of behind a retriever, and each answer ends with its sources." data-es="Agente en Python (Strands) sobre Amazon Bedrock AgentCore, con Claude Sonnet. La guía completa viaja en el prompt cacheado en vez de pasar por un retriever, y cada respuesta termina con sus fuentes.">Python agent (Strands) on Amazon Bedrock AgentCore, running Claude Sonnet. The whole guide travels in the cached prompt instead of behind a retriever, and each answer ends with its sources.</dd>
+                            <dt data-en="Safeguards" data-es="Controles">Safeguards</dt>
+                            <dd data-en="A Bedrock guardrail, a daily cap per person, and a 25-question evaluation that has to pass before each release." data-es="Un guardrail de Bedrock, un tope diario por persona y una evaluación de 25 preguntas que tiene que pasar antes de cada release.">A Bedrock guardrail, a daily cap per person, and a 25-question evaluation that has to pass before each release.</dd>
+                            <dt data-en="Admin" data-es="Admin">Admin</dt>
+                            <dd data-en="Next.js (App Router) on AWS Amplify." data-es="Next.js (App Router) sobre AWS Amplify.">Next.js (App Router) on AWS Amplify.</dd>
+                            <dt data-en="Infrastructure" data-es="Infraestructura">Infrastructure</dt>
+                            <dd data-en="AWS CDK in TypeScript. GitHub Actions with keyless deploys through OIDC." data-es="AWS CDK en TypeScript. GitHub Actions con deploys sin claves, por OIDC.">AWS CDK in TypeScript. GitHub Actions with keyless deploys through OIDC.</dd>
+                        </dl>
+                    </details>
                     <a href="https://sardegnaarg.com" target="_blank" rel="noopener noreferrer" class="work-link">
                         <span>sardegnaarg.com</span>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
@@ -285,6 +279,21 @@ const twitterHandle = "@fullaidev";
                         <li data-en="One panel for the whole calendar" data-es="Un panel para toda la agenda">One panel for the whole calendar</li>
                         <li data-en="Adapts its wording to each trade. Customers install nothing" data-es="Adapta el vocabulario a cada rubro. El cliente no instala nada">Adapts its wording to each trade. Customers install nothing</li>
                     </ul>
+                    <details class="tech">
+                        <summary data-en="Technical details" data-es="Detalle técnico">Technical details</summary>
+                        <dl>
+                            <dt data-en="Dashboard" data-es="Panel">Dashboard</dt>
+                            <dd data-en="Next.js 16 + React 19, installable (PWA), on AWS Amplify, with Cognito sign-in." data-es="Next.js 16 + React 19, instalable (PWA), sobre AWS Amplify, con login de Cognito.">Next.js 16 + React 19, installable (PWA), on AWS Amplify, with Cognito sign-in.</dd>
+                            <dt data-en="Backend" data-es="Backend">Backend</dt>
+                            <dd data-en="Go on AWS Lambda behind API Gateway. Multi-tenant: every query is scoped to one business." data-es="Go sobre AWS Lambda detrás de API Gateway. Multi-tenant: cada consulta queda acotada a un negocio.">Go on AWS Lambda behind API Gateway. Multi-tenant: every query is scoped to one business.</dd>
+                            <dt data-en="Data" data-es="Datos">Data</dt>
+                            <dd data-en="DynamoDB single-table design, with indexes for the calendar by date and for finding a customer by phone number. Bookings are written in transactions, so two people can't take the same slot." data-es="DynamoDB con diseño single-table, con índices para la agenda por fecha y para encontrar al cliente por su teléfono. Los turnos se escriben en transacciones, así dos personas no toman el mismo horario.">DynamoDB single-table design, with indexes for the calendar by date and for finding a customer by phone number. Bookings are written in transactions, so two people can't take the same slot.</dd>
+                            <dt data-en="WhatsApp" data-es="WhatsApp">WhatsApp</dt>
+                            <dd data-en="Python on Lambda, with guided conversation flows. Open questions go to a read-only agent (Strands on Bedrock AgentCore) that holds no booking or database credentials." data-es="Python sobre Lambda, con flujos de conversación guiados. Las preguntas abiertas van a un agente de solo lectura (Strands sobre Bedrock AgentCore), sin credenciales de turnos ni de base de datos.">Python on Lambda, with guided conversation flows. Open questions go to a read-only agent (Strands on Bedrock AgentCore) that holds no booking or database credentials.</dd>
+                            <dt data-en="Infrastructure" data-es="Infraestructura">Infrastructure</dt>
+                            <dd data-en="AWS CDK in TypeScript. GitHub Actions with quality checks, a staging environment and API smoke tests." data-es="AWS CDK en TypeScript. GitHub Actions con controles de calidad, un entorno de staging y smoke tests de la API.">AWS CDK in TypeScript. GitHub Actions with quality checks, a staging environment and API smoke tests.</dd>
+                        </dl>
+                    </details>
                     <a href="https://agendaso.com" target="_blank" rel="noopener noreferrer" class="work-link">
                         <span>agendaso.com</span>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
@@ -298,43 +307,31 @@ const twitterHandle = "@fullaidev";
     <section id="services" class="services">
         <div class="container">
             <div class="section-header">
-                <h2 class="section-title" data-en="What I Do" data-es="Qué Hago">What I Do</h2>
-                <p class="section-subtitle" data-en="Forward deployed means I work on your problem, inside your operation, until it's running" data-es="Forward deployed es trabajar sobre tu problema, dentro de tu operación, hasta que esté funcionando">Forward deployed means I work on your problem, inside your operation, until it's running</p>
+                <h2 class="section-title" data-en="What I do" data-es="Qué hago">What I do</h2>
             </div>
 
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="8" stroke="currentColor" stroke-width="2"/><path d="M20 20L27 27" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-                    </div>
-                    <h3 data-en="Embedded Discovery" data-es="Descubrimiento en Campo">Embedded Discovery</h3>
-                    <p data-en="I sit with the people who do the work, map the real workflow and find where AI is worth it." data-es="Me siento con la gente que hace el trabajo, relevo el flujo real y busco dónde la IA vale la pena.">I sit with the people who do the work, map the real workflow and find where AI is worth it.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="5" y="5" width="22" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M10 11H22M10 15H18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 21V27L18 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </div>
-                    <h3 data-en="Grounded Agents &amp; RAG" data-es="Agentes y RAG con Fuentes">Grounded Agents &amp; RAG</h3>
-                    <p data-en="Assistants that answer from your own content and show where each answer came from. Built so that what isn't in your data doesn't get made up." data-es="Asistentes que responden con tu propio contenido y muestran de dónde salió cada respuesta. Pensados para que lo que no está en tus datos no se invente.">Assistants that answer from your own content and show where each answer came from. Built so that what isn't in your data doesn't get made up.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 8C5 6.9 5.9 6 7 6H25C26.1 6 27 6.9 27 8V20C27 21.1 26.1 22 25 22H13L7 27V22C5.9 22 5 21.1 5 20V8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M11 14H11.01M16 14H16.01M21 14H21.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
-                    </div>
-                    <h3 data-en="Conversational Automation" data-es="Automatización Conversacional">Conversational Automation</h3>
-                    <p data-en="Bots on WhatsApp and chat connected to your real systems: calendars, bookings, reminders. Your customers keep using the channel they already have." data-es="Bots en WhatsApp y chat conectados a tus sistemas reales: agendas, reservas, recordatorios. Tus clientes siguen usando el canal que ya tienen.">Bots on WhatsApp and chat connected to your real systems: calendars, bookings, reminders. Your customers keep using the channel they already have.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">
-                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 4L27 10V22L16 28L5 22V10L16 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 10L16 16L27 10M16 16V28" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-                    </div>
-                    <h3 data-en="Production &amp; Handoff" data-es="Producción y Traspaso">Production &amp; Handoff</h3>
-                    <p data-en="I deploy, watch how people use it and iterate. Once it's stable, your team gets the code, the docs and what it takes to run it." data-es="Pongo en producción, miro cómo se usa e itero. Cuando está estable, tu equipo recibe el código, la documentación y lo necesario para operarlo.">I deploy, watch how people use it and iterate. Once it's stable, your team gets the code, the docs and what it takes to run it.</p>
-                </div>
-            </div>
+            <ul class="service-list">
+                <li>
+                    <h3 data-en="Understanding the problem" data-es="Entender el problema">Understanding the problem</h3>
+                    <p data-en="I sit with the people who do the work and map how it's done today. That tells us what to build and where AI is worth it." data-es="Me siento con la gente que hace el trabajo y relevo cómo se hace hoy. De ahí sale qué construir y dónde la IA vale la pena.">I sit with the people who do the work and map how it's done today. That tells us what to build and where AI is worth it.</p>
+                </li>
+                <li>
+                    <h3 data-en="End-to-end systems" data-es="Sistemas completos">End-to-end systems</h3>
+                    <p data-en="The app your customers use, the screen your team runs everything from, and the connection to the tools you already use. All built as one product." data-es="La app que usan tus clientes, la pantalla desde donde tu equipo maneja todo y la conexión con las herramientas que ya usás. Todo como un solo producto.">The app your customers use, the screen your team runs everything from, and the connection to the tools you already use. All built as one product.</p>
+                </li>
+                <li>
+                    <h3 data-en="Assistants that answer from your information" data-es="Asistentes que responden con tu información">Assistants that answer from your information</h3>
+                    <p data-en="An assistant that answers your customers' or your team's questions using only your information, and shows where each answer came from. When that isn't enough, the case goes to a person." data-es="Un asistente que contesta las preguntas de tus clientes o de tu equipo usando solo tu información, y muestra de dónde sacó cada respuesta. Cuando eso no alcanza, el caso pasa a una persona.">An assistant that answers your customers' or your team's questions using only your information, and shows where each answer came from. When that isn't enough, the case goes to a person.</p>
+                </li>
+                <li>
+                    <h3 data-en="Customer service on WhatsApp" data-es="Atención por WhatsApp">Customer service on WhatsApp</h3>
+                    <p data-en="An assistant on your business's WhatsApp: your customers book, ask questions and get reminders there. They install nothing." data-es="Un asistente en el WhatsApp de tu negocio: tus clientes reservan, consultan y reciben recordatorios ahí. No instalan nada.">An assistant on your business's WhatsApp: your customers book, ask questions and get reminders there. They install nothing.</p>
+                </li>
+                <li>
+                    <h3 data-en="Launch and handover" data-es="Puesta en marcha y entrega">Launch and handover</h3>
+                    <p data-en="I get it running with your people, improve it with real use, and leave your team everything they need to run it." data-es="Lo pongo a funcionar con tu gente, lo mejoro con el uso real y le dejo a tu equipo todo lo necesario para manejarlo.">I get it running with your people, improve it with real use, and leave your team everything they need to run it.</p>
+                </li>
+            </ul>
         </div>
     </section>
 
@@ -342,8 +339,8 @@ const twitterHandle = "@fullaidev";
     <section id="contact" class="contact">
         <div class="container">
             <div class="contact-content">
-                <h2 class="section-title" data-en="Ready to Build?" data-es="¿Listo para Construir?">Ready to Build?</h2>
-                <p class="contact-description" data-en="Tell me about the problem. I'll tell you whether AI is the right tool and how I'd deploy it." data-es="Contame el problema. Te digo si la IA es la herramienta correcta y cómo la pondría en producción.">Tell me about the problem. I'll tell you whether AI is the right tool and how I'd deploy it.</p>
+                <h2 class="section-title" data-en="Tell me about the problem" data-es="Contame el problema">Tell me about the problem</h2>
+                <p class="contact-description" data-en="In a 30-minute call I'll tell you what I'd build, and where AI helps and where it doesn't." data-es="En una llamada de 30 minutos te digo qué construiría, y dónde la IA ayuda y dónde no.">In a 30-minute call I'll tell you what I'd build, and where AI helps and where it doesn't.</p>
                 <div class="contact-methods">
                     <div class="contact-card email-card">
                         <a href="mailto:hello@fullai.dev" class="contact-card-link">
@@ -377,7 +374,7 @@ const twitterHandle = "@fullaidev";
                         </div>
                         <div>
                             <div class="contact-label" data-en="Schedule a call" data-es="Agendá una llamada">Schedule a call</div>
-                            <div class="contact-value" data-en="30-minute intro call" data-es="Llamada de 30 minutos">30-minute intro call</div>
+                            <div class="contact-value" data-en="30 minutes, no commitment" data-es="30 minutos, sin compromiso">30 minutes, no commitment</div>
                         </div>
                     </a>
                 </div>
@@ -461,7 +458,6 @@ const twitterHandle = "@fullaidev";
 
             .gradient-orb,
             .grid-overlay,
-            .glow-ring,
             .logo-img {
                 animation: none !important;
             }
@@ -564,14 +560,10 @@ const twitterHandle = "@fullaidev";
             width: 100%;
             margin: 0 auto;
             padding: 0 2rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
         }
 
         .hero-content {
-            text-align: left;
+            text-align: center;
             animation: fadeInUp 1s var(--ease-smooth);
         }
 
@@ -601,7 +593,7 @@ const twitterHandle = "@fullaidev";
 
         .hero-title {
             font-family: var(--font-display);
-            font-size: clamp(3rem, 5vw, 5rem);
+            font-size: clamp(2rem, 5.2vw, 4.75rem);
             font-weight: 800;
             line-height: 1.1;
             margin-bottom: 1.5rem;
@@ -627,8 +619,8 @@ const twitterHandle = "@fullaidev";
         .hero-description {
             font-size: 1.15rem;
             color: var(--color-text-dim);
-            margin-bottom: 2.5rem;
-            max-width: 520px;
+            margin: 0 auto 2.5rem;
+            max-width: 640px;
             line-height: 1.8;
             animation: fadeInUp 1s var(--ease-smooth) 0.8s backwards;
         }
@@ -637,151 +629,8 @@ const twitterHandle = "@fullaidev";
             display: flex;
             gap: 1rem;
             flex-wrap: wrap;
-            animation: fadeInUp 1s var(--ease-smooth) 1s backwards;
-        }
-
-        /* Hero Visual (Desktop) */
-        .hero-visual {
-            position: relative;
-            height: 500px;
-            display: flex;
-            align-items: center;
             justify-content: center;
-            animation: fadeInUp 1s var(--ease-smooth) 0.5s backwards;
-        }
-
-        .glow-ring {
-            position: absolute;
-            width: 350px;
-            height: 350px;
-            border-radius: 50%;
-            border: 2px solid rgba(0, 255, 163, 0.15);
-            animation: ringPulse 3s ease-in-out infinite;
-        }
-
-        .glow-ring::before {
-            content: '';
-            position: absolute;
-            inset: -20px;
-            border-radius: 50%;
-            border: 1px solid rgba(0, 212, 255, 0.1);
-            animation: ringPulse 3s ease-in-out infinite 0.5s;
-        }
-
-        .glow-ring::after {
-            content: '';
-            position: absolute;
-            inset: 20px;
-            border-radius: 50%;
-            border: 1px solid rgba(0, 255, 163, 0.1);
-            animation: ringPulse 3s ease-in-out infinite 1s;
-        }
-
-        @keyframes ringPulse {
-            0%, 100% {
-                transform: scale(1);
-                opacity: 0.5;
-            }
-            50% {
-                transform: scale(1.05);
-                opacity: 0.8;
-            }
-        }
-
-        /* Hero Terminal */
-        .hero-terminal {
-            position: relative;
-            width: 320px;
-            background: var(--color-surface-elevated);
-            border: 1px solid var(--color-border);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
-            z-index: 1;
-        }
-
-        .terminal-header {
-            background: var(--color-surface);
-            padding: 0.75rem 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            border-bottom: 1px solid var(--color-border);
-        }
-
-        .terminal-dots {
-            display: flex;
-            gap: 6px;
-        }
-
-        .terminal-dots span {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-        }
-
-        .terminal-dots span:nth-child(1) { background: #ff5f57; }
-        .terminal-dots span:nth-child(2) { background: #ffbd2e; }
-        .terminal-dots span:nth-child(3) { background: #28ca42; }
-
-        .terminal-title {
-            flex: 1;
-            text-align: center;
-            color: var(--color-text-dim);
-            font-size: 0.8rem;
-            margin-right: 2rem;
-        }
-
-        .terminal-body {
-            padding: 1rem;
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-        }
-
-        .terminal-line {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .terminal-line.output {
-            color: var(--color-text-dim);
-            padding-left: 1rem;
-        }
-
-        .prompt {
-            color: var(--color-primary);
-            font-weight: 600;
-        }
-
-        .command {
-            color: var(--color-text);
-        }
-
-        .success {
-            color: var(--color-primary);
-        }
-
-        .cursor {
-            color: var(--color-primary);
-            animation: blink 1s step-end infinite;
-        }
-
-        @keyframes blink {
-            50% { opacity: 0; }
-        }
-
-        .typing {
-            overflow: hidden;
-            white-space: nowrap;
-            animation: typing 2s steps(20) 1s forwards;
-            width: 0;
-        }
-
-        @keyframes typing {
-            from { width: 0; }
-            to { width: 100%; }
+            animation: fadeInUp 1s var(--ease-smooth) 1s backwards;
         }
 
         .btn {
@@ -914,6 +763,8 @@ const twitterHandle = "@fullaidev";
             font-family: var(--font-display);
             font-size: clamp(2.5rem, 5vw, 4rem);
             font-weight: 700;
+            line-height: 1.15;
+            text-wrap: balance;
             margin-bottom: 1rem;
             background: linear-gradient(135deg, var(--color-text), var(--color-text-dim));
             -webkit-background-clip: text;
@@ -928,76 +779,43 @@ const twitterHandle = "@fullaidev";
             margin: 0 auto;
         }
 
-        .services-grid {
+        .service-list {
+            list-style: none;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        .service-list li {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem 3rem;
+            align-items: baseline;
+            padding: 2rem 0;
+            border-top: 1px solid var(--color-border);
         }
 
-        .service-card {
-            background: var(--color-surface-elevated);
-            border: 1px solid var(--color-border);
-            border-radius: 12px;
-            padding: 2rem;
-            transition: all 0.4s var(--ease-smooth);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.4s var(--ease-smooth);
-        }
-
-        .service-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .service-card:hover {
-            transform: translateY(-8px);
-            border-color: var(--color-primary);
-            box-shadow: 0 20px 60px rgba(0, 255, 163, 0.1);
-        }
-
-        .service-icon {
-            width: 60px;
-            height: 60px;
-            background: rgba(0, 255, 163, 0.1);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1.5rem;
-            color: var(--color-primary);
-            transition: all 0.4s var(--ease-smooth);
-        }
-
-        .service-card:hover .service-icon {
-            background: var(--color-primary);
-            color: var(--color-bg);
-            transform: rotate(5deg) scale(1.1);
-        }
-
-        .service-card h3 {
+        .service-list h3 {
             font-family: var(--font-display);
             font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            color: var(--color-text);
+            font-weight: 700;
+            line-height: 1.25;
         }
 
-        .service-card p {
+        .service-list p {
             color: var(--color-text-dim);
-            font-size: 0.95rem;
             line-height: 1.7;
+        }
+
+        @media (max-width: 768px) {
+            .service-list li {
+                grid-template-columns: minmax(0, 1fr);
+                padding: 1.5rem 0;
+            }
+
+            .service-list h3 {
+                font-size: 1.25rem;
+            }
         }
 
         /* Work Section */
@@ -1109,6 +927,64 @@ const twitterHandle = "@fullaidev";
             position: absolute;
             left: 0;
             color: var(--color-primary);
+        }
+
+        /* Technical details: closed by default, for recruiters and technical managers */
+        .tech {
+            margin: 0 0 1.75rem;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+        }
+
+        .tech summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            color: var(--color-primary);
+            font-size: 0.85rem;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .tech summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .tech summary::after {
+            content: '+';
+            font-size: 1.1rem;
+            line-height: 1;
+        }
+
+        .tech[open] summary::after {
+            content: '−';
+        }
+
+        .tech summary:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        .tech dl {
+            margin: 0;
+            padding: 0.25rem 1rem 1rem;
+        }
+
+        .tech dt {
+            margin-top: 0.9rem;
+            color: var(--color-text);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .tech dd {
+            margin: 0.25rem 0 0;
+            color: var(--color-text-dim);
+            font-size: 0.85rem;
+            line-height: 1.6;
         }
 
         .work-link {
@@ -1311,29 +1187,6 @@ const twitterHandle = "@fullaidev";
 
         /* Responsive */
         @media (max-width: 1100px) {
-            .hero-container {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-                text-align: center;
-            }
-
-            .hero-content {
-                text-align: center;
-            }
-
-            .hero-description {
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .hero-ctas {
-                justify-content: center;
-            }
-
-            .hero-visual {
-                display: none;
-            }
-
             /* Simpli        .logo {
             text-decoration: none;
         }buttons on tablet/mobile */
@@ -1400,7 +1253,7 @@ const twitterHandle = "@fullaidev";
             }
 
             .hero-title {
-                font-size: clamp(1.75rem, 8vw, 2.5rem);
+                font-size: clamp(1.1rem, 6vw, 2.5rem);
                 margin: 0.75rem 0;
             }
 
@@ -1440,31 +1293,6 @@ const twitterHandle = "@fullaidev";
 
             .section-header {
                 margin-bottom: 2rem;
-            }
-
-            .services-grid {
-                grid-template-columns: 1fr;
-                gap: 1rem;
-            }
-
-            .service-card {
-                padding: 1.25rem;
-            }
-
-            .service-card h3 {
-                font-size: 1.15rem;
-                margin-bottom: 0.5rem;
-            }
-
-            .service-card p {
-                font-size: 0.85rem;
-                line-height: 1.6;
-            }
-
-            .service-icon {
-                width: 48px;
-                height: 48px;
-                margin-bottom: 1rem;
             }
 
             /* Contact */
@@ -1511,7 +1339,7 @@ const twitterHandle = "@fullaidev";
 
         @media (max-width: 380px) {
             .hero-title {
-                font-size: 2rem;
+                font-size: clamp(1.1rem, 6vw, 2rem);
             }
 
             .hero-badge {

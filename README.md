@@ -2,7 +2,7 @@
 
 Source of [fullai.dev](https://fullai.dev), the site of Diego Galeano, AI Forward Deployed Engineer based in Buenos Aires, Argentina.
 
-I work inside a team, learn the problem where it happens, and ship AI systems to production. Recent work:
+I work inside a team, learn the problem where it happens, and ship end-to-end systems powered by AI. Recent work:
 
 - [Sardegna.arg](https://sardegnaarg.com): a free app that guides Argentines with Sardinian roots through the move to Sardinia. It includes an assistant that answers only from the guide and shows the section each answer came from.
 - [AgendaSO](https://agendaso.com): a booking system that lives in WhatsApp for small service businesses.
