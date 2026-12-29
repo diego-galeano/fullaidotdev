@@ -1,12 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GradientOrbs from '../../components/GradientOrbs.astro';
 import BlogCard from '../../components/BlogCard.astro';
-import { calculateReadingTime } from '../../utils/blog';
+import { calculateReadingTime, getPublishedPosts } from '../../utils/blog';
 
-const allPosts = await getCollection('blog', ({ data }) => !data.draft);
-const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const sortedPosts = await getPublishedPosts();
 
 // Collect all unique tags (grouped by language)
 const englishTags = new Set<string>();
@@ -26,7 +24,7 @@ const pageTitle = "Blog | fullai.dev";
 const pageDescription = "Notes on building systems with AI, by Diego Galeano.";
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} currentPage="blog">
+<BaseLayout title={pageTitle} description={pageDescription} currentPage="blog" noIndex={sortedPosts.length === 0}>
     <section class="blog-header">
         <GradientOrbs variant="section" />
         <div class="container">
@@ -35,6 +33,7 @@ const pageDescription = "Notes on building systems with AI, by Diego Galeano.";
         </div>
     </section>
 
+    {sortedPosts.length > 0 && (
     <section class="blog-filters">
         <div class="container">
             <div class="tag-filters" id="tagFilters">
@@ -54,6 +53,7 @@ const pageDescription = "Notes on building systems with AI, by Diego Galeano.";
             </div>
         </div>
     </section>
+    )}
 
     <section class="blog-grid-section">
         <div class="container">
@@ -78,7 +78,7 @@ const pageDescription = "Notes on building systems with AI, by Diego Galeano.";
                     ))}
                 </div>
             )}
-            <div class="no-results hidden" id="noResults">
+            <div class="no-results hidden" id="noResults" hidden={sortedPosts.length === 0}>
                 <p data-en="No posts with this filter." data-es="No hay publicaciones con este filtro.">No posts with this filter.</p>
             </div>
         </div>

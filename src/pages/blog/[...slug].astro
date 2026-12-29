@@ -1,11 +1,11 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GradientOrbs from '../../components/GradientOrbs.astro';
-import { calculateReadingTime, formatReadingTime, formatDate } from '../../utils/blog';
+import { calculateReadingTime, formatReadingTime, formatDate, getPublishedPosts } from '../../utils/blog';
 
 export async function getStaticPaths() {
-    const posts = await getCollection('blog');
+    const posts = await getPublishedPosts();
     return posts.map(post => ({
         params: { slug: post.slug },
         props: { post },
@@ -21,7 +21,7 @@ const readingTime = calculateReadingTime(post.body);
 // Get translation if exists
 let translationPost = null;
 if (post.data.translationSlug) {
-    const allPosts = await getCollection('blog');
+    const allPosts = await getPublishedPosts();
     translationPost = allPosts.find(p => p.slug === post.data.translationSlug);
 }
 

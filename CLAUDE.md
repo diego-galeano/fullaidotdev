@@ -4,15 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**fullai.dev** - Profile site of Diego Galeano, AI Forward Deployed Engineer, with a bold, futuristic design aesthetic. Copy is first person singular ("I", not "we"). Currently implemented as a standalone HTML file, designed to be converted to Astro.js framework.
+**fullai.dev** - Profile site of Diego Galeano, Product-Minded Full-Stack & AI Engineer, with a bold, futuristic design aesthetic. Copy is first person singular ("I", not "we"). Currently implemented as a standalone HTML file, designed to be converted to Astro.js framework.
 
 **Domain**: fullai.dev
-**Headline**: "Apps with AI assistants for your business" / "Apps con asistentes de IA para tu negocio"
+**Headline**: "I build AI products end to end" / "Construyo productos con IA de punta a punta"
 **Design Philosophy**: Modern, technical aesthetic that breaks away from typical AI consulting sites using neon accents, dark themes, and developer-focused typography.
 
 ## Current State
 
-The project is now a fully configured Astro.js application. The home page is `src/components/HomePage.astro`, with inline styles. It renders in English at `/` and in Spanish at `/es/`: write visible copy as `t('English', 'Español')`. Services, page titles and search engine data are in `src/data/home.ts`. The blog has one URL for both languages and swaps text in the browser through `data-en`/`data-es`. The original `index.html` is preserved for reference.
+The project is now a fully configured Astro.js application. The home page is `src/components/HomePage.astro`, with inline styles. It renders in English at `/` and in Spanish at `/es/`: write visible copy as `t('English', 'Español')`. The job title, "How I work" text, page titles and search engine data are in `src/data/home.ts`. The blog has one URL for both languages and swaps text in the browser through `data-en`/`data-es`. The original `index.html` is preserved for reference.
 
 ## Design System
 
@@ -37,23 +37,23 @@ The project is now a fully configured Astro.js application. The home page is `sr
 - Animated floating gradient orbs with blur effects
 - Pulsing grid overlay on hero section
 - macOS-style code window with syntax-highlighted Python example
-- Services as a plain list: name on the left, one sentence on the right, hairline dividers
+- "How I work" as a plain list: name on the left, one sentence on the right, hairline dividers
 - Smooth scroll-triggered animations
 
 ## Site Structure
 
 ### Sections
 1. **Navigation**: Fixed header with logo and CTA
-2. **Hero**: Full-screen with "Apps with AI assistants for your business" headline, "Custom software" badge, animated background
+2. **Hero**: Full-screen with the headline, job title as badge, specialties line, animated background
 3. **Work** (`#work`): 2-card grid of case studies
    - Sardegna.arg (sardegnaarg.com)
    - AgendaSO (agendaso.com)
-4. **Services** (`#services`): plain 5-row list
+4. **How I work** (`#services`): plain 5-row list
    - Understanding the problem
-   - End-to-end systems
-   - Assistants that answer from your information
-   - Customer service on WhatsApp
-   - Launch and handover
+   - Experience and architecture together
+   - An AI agent or a fixed workflow
+   - Designing for failure
+   - Cost to run
 5. **Contact**: Email (hello@fullai.dev) and scheduling cards
 6. **Footer**: Branding and navigation links
 
@@ -73,7 +73,7 @@ fullaidotdev/
 │   ├── components/
 │   │   └── HomePage.astro       # Home page, in both languages
 │   ├── data/
-│   │   └── home.ts              # Services, titles, search engine data
+│   │   └── home.ts              # Job title, "How I work" text, search engine data
 │   └── pages/
 │       ├── index.astro          # English home (/)
 │       ├── es/index.astro       # Spanish home (/es/)
@@ -110,12 +110,14 @@ This would improve maintainability while keeping the same visual design.
 
 ## Content Guidelines
 
-- The readers are business owners and managers, not developers. No technical terms in visible copy: no API, backend, integration, RAG, deploy, or job titles like "Forward Deployed Engineer". Say what the client's people will see and use
-- The exception is the "Technical details" dropdown on each project card, for recruiters and technical managers. It is closed by default and names the real stack. Its facts come from each project's own repository, not from memory
+- The readers are companies hiring an engineer, recruiters and technical teams. Technical terms are fine when they are specific and true; explain what a system does for the people who use it, too
+- Project descriptions and bullets stay in plain language. The stack goes in "Technical details" on each project card, open by default. Its facts come from each project's own repository, not from memory
+- The job title and the specialties line stay in English in both languages
+- The blog is hidden while all posts are drafts. The two existing posts are drafts because they are generic: publish posts based on real work
 - Avoid generic corporate language
 - Focus on AI implementation, not just strategy
 - Every section and line must say something concrete: no slogans, no decorative tags, no copy that repeats another section (the old Approach section was removed for this)
-- Only state facts about case-study projects that their own public sites support; no invented metrics
+- Only state facts about case-study projects that their own public sites or repositories support; no invented metrics
 
 ## Animation Philosophy
 

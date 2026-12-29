@@ -1,5 +1,6 @@
 ---
-import type { Lang } from '../data/home';
+import { jobTitle, type Lang } from '../data/home';
+import { getPublishedPosts } from '../utils/blog';
 
 interface Props {
     lang?: Lang;
@@ -9,6 +10,8 @@ const { lang = 'en' } = Astro.props;
 const t = (en: string, es: string) => (lang === 'es' ? es : en);
 // The blog has one URL for both languages and updates data-home links in the browser (see BaseLayout)
 const home = lang === 'es' ? '/es/' : '/';
+// The blog is only linked while it has published posts
+const hasPosts = (await getPublishedPosts()).length > 0;
 const currentYear = new Date().getFullYear();
 ---
 
@@ -20,15 +23,18 @@ const currentYear = new Date().getFullYear();
                     <img src="/logo.png" alt="fullai.dev" class="logo-img-small">
                     <span class="logo-text-small">fullai<span class="dot">.</span>dev</span>
                 </div>
-                <p class="footer-tagline" data-en="Custom software with AI" data-es="Software a medida con IA">{t('Custom software with AI', 'Software a medida con IA')}</p>
+                <p class="footer-tagline">{jobTitle}</p>
             </div>
             <div class="footer-links">
                 <div class="footer-column">
                     <h4 data-en="Site" data-es="Sitio">{t('Site', 'Sitio')}</h4>
-                    <a href={`${home}#work`} data-home="#work" data-en="Work" data-es="Proyectos">{t('Work', 'Proyectos')}</a>
-                    <a href={`${home}#services`} data-home="#services" data-en="Services" data-es="Servicios">{t('Services', 'Servicios')}</a>
+                    <a href={`${home}#work`} data-home="#work" data-en="Projects" data-es="Proyectos">{t('Projects', 'Proyectos')}</a>
+                    <a href={`${home}#services`} data-home="#services" data-en="How I work" data-es="Cómo trabajo">{t('How I work', 'Cómo trabajo')}</a>
+                    {hasPosts && (
                     <a href="/blog" data-en="Blog" data-es="Blog">Blog</a>
+                    )}
                     <a href={`${home}#contact`} data-home="#contact" data-en="Contact" data-es="Contacto">{t('Contact', 'Contacto')}</a>
+                    {hasPosts && (
                     <a href="/rss.xml" class="rss-link">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                             <circle cx="6.18" cy="17.82" r="2.18"/>
@@ -36,6 +42,7 @@ const currentYear = new Date().getFullYear();
                         </svg>
                         RSS Feed
                     </a>
+                    )}
                 </div>
             </div>
         </div>

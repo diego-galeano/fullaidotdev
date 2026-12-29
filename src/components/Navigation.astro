@@ -1,5 +1,6 @@
 ---
 import type { Lang } from '../data/home';
+import { getPublishedPosts } from '../utils/blog';
 
 interface Props {
     currentPage?: string;
@@ -10,7 +11,8 @@ const { currentPage = 'home', lang = 'en' } = Astro.props;
 const t = (en: string, es: string) => (lang === 'es' ? es : en);
 // The blog has one URL for both languages and updates data-home links in the browser (see BaseLayout)
 const home = lang === 'es' ? '/es/' : '/';
-
+// The blog is only linked while it has published posts
+const hasPosts = (await getPublishedPosts()).length > 0;
 
 // On the home page, link straight to the section
 const linkPrefix = currentPage === 'home' ? '' : home;
@@ -29,9 +31,11 @@ const linkPrefix = currentPage === 'home' ? '' : home;
             </div>
         </a>
         <div class="nav-links">
-            <a href={`${linkPrefix}#work`} data-home="#work" data-en="Work" data-es="Proyectos">{t('Work', 'Proyectos')}</a>
-            <a href={`${linkPrefix}#services`} data-home="#services" data-en="Services" data-es="Servicios">{t('Services', 'Servicios')}</a>
+            <a href={`${linkPrefix}#work`} data-home="#work" data-en="Projects" data-es="Proyectos">{t('Projects', 'Proyectos')}</a>
+            <a href={`${linkPrefix}#services`} data-home="#services" data-en="How I work" data-es="Cómo trabajo">{t('How I work', 'Cómo trabajo')}</a>
+            {hasPosts && (
             <a href="/blog" class:list={[{ active: currentPage === 'blog' }]} data-en="Blog" data-es="Blog">Blog</a>
+            )}
             <a href={`${linkPrefix}#contact`} data-home="#contact" class="nav-cta" data-en="Let's talk" data-es="Hablemos">{t('Let\'s talk', 'Hablemos')}</a>
             {currentPage === 'home' ? (
                 <a href={t('/es/', '/')} hreflang={t('es', 'en')} class="lang-switch" id="langSwitch" aria-label={t('Ver en español', 'View in English')}>

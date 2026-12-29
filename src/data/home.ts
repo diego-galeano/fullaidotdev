@@ -7,121 +7,98 @@ export const homeUrl: Record<Lang, string> = {
     es: `${siteUrl}/es/`,
 };
 
+// Same in both languages: it is how the role is searched for
+export const jobTitle = 'Product-Minded Full-Stack & AI Engineer';
+
 export const homeMeta: Record<Lang, { title: string; description: string }> = {
     en: {
-        title: 'Diego Galeano - Apps with AI assistants for your business | fullai.dev',
+        title: `Diego Galeano - ${jobTitle}`,
         description:
-            'Diego Galeano, based in Buenos Aires. I build custom software with AI for businesses, start to finish: apps, assistants that answer from your information, and customer service on WhatsApp. Recent work: Sardegna.arg and AgendaSO.',
+            'I build AI products end to end, from understanding the problem to running them on AWS. Based in Buenos Aires. Projects: Sardegna.arg and AgendaSO.',
     },
     es: {
-        title: 'Diego Galeano - Apps con asistentes de IA para tu negocio | fullai.dev',
+        title: `Diego Galeano - ${jobTitle}`,
         description:
-            'Soy Diego Galeano, vivo en Buenos Aires. Construyo software a medida con IA para negocios, de punta a punta: apps, asistentes que responden con tu información y atención por WhatsApp. Trabajos recientes: Sardegna.arg y AgendaSO.',
+            'Construyo productos con IA de punta a punta, desde entender el problema hasta operarlos en AWS. Vivo en Buenos Aires. Proyectos: Sardegna.arg y AgendaSO.',
     },
 };
 
-// Shown in the Services section and in the structured data for search engines
-export const services: { name: Record<Lang, string>; description: Record<Lang, string> }[] = [
+// Shown in the "How I work" section
+export const principles: { name: Record<Lang, string>; description: Record<Lang, string> }[] = [
     {
-        name: { en: "Understanding the problem", es: "Entender el problema" },
+        name: { en: 'Understanding the problem', es: 'Entender el problema' },
         description: {
-            en: "I sit with the people who do the work and map how it's done today. That tells us what to build and where AI is worth it.",
-            es: "Me siento con la gente que hace el trabajo y relevo cómo se hace hoy. De ahí sale qué construir y dónde la IA vale la pena.",
+            en: "I talk with the people who do the work and map how it's done today. That decides what to build, and what not to.",
+            es: 'Hablo con la gente que hace el trabajo y relevo cómo se hace hoy. Eso define qué construir y qué no.',
         },
     },
     {
-        name: { en: "End-to-end systems", es: "Sistemas completos" },
+        name: { en: 'Experience and architecture together', es: 'Experiencia y arquitectura juntas' },
         description: {
-            en: "The app your customers use, the screen your team runs everything from, and the connection to the tools you already use. All built as one product.",
-            es: "La app que usan tus clientes, la pantalla desde donde tu equipo maneja todo y la conexión con las herramientas que ya usás. Todo como un solo producto.",
+            en: 'I design what the person sees, how the data moves and what happens when something fails, as one product.',
+            es: 'Diseño lo que ve la persona, cómo se mueven los datos y qué pasa cuando algo falla, como un solo producto.',
         },
     },
     {
-        name: { en: "Assistants that answer from your information", es: "Asistentes que responden con tu información" },
+        name: { en: 'An AI agent or a fixed workflow', es: 'Un agente de IA o un flujo fijo' },
         description: {
-            en: "An assistant that answers your customers' or your team's questions using only your information, and shows where each answer came from. When that isn't enough, the case goes to a person.",
-            es: "Un asistente que contesta las preguntas de tus clientes o de tu equipo usando solo tu información, y muestra de dónde sacó cada respuesta. Cuando eso no alcanza, el caso pasa a una persona.",
+            en: 'An agent fits open questions. Fixed steps fit what has to come out the same every time. In AgendaSO, guided flows take the booking and a read-only agent answers the open questions.',
+            es: 'Un agente sirve para preguntas abiertas. Los pasos fijos, para lo que tiene que salir siempre igual. En AgendaSO, los flujos guiados toman el turno y un agente de solo lectura contesta las preguntas abiertas.',
         },
     },
     {
-        name: { en: "Customer service on WhatsApp", es: "Atención por WhatsApp" },
+        name: { en: 'Designing for failure', es: 'Diseñar para los fallos' },
         description: {
-            en: "An assistant on your business's WhatsApp: your customers book, ask questions and get reminders there. They install nothing.",
-            es: "Un asistente en el WhatsApp de tu negocio: tus clientes reservan, consultan y reciben recordatorios ahí. No instalan nada.",
+            en: 'Retries, alarms and checks that have to pass before each release are part of the first design, not a later fix.',
+            es: 'Los reintentos, las alarmas y los controles que hay que pasar antes de cada release son parte del primer diseño, no un arreglo posterior.',
         },
     },
     {
-        name: { en: "Launch and handover", es: "Puesta en marcha y entrega" },
+        name: { en: 'Cost to run', es: 'Costo de operación' },
         description: {
-            en: "I get it running with your people, improve it with real use, and leave your team everything they need to run it.",
-            es: "Lo pongo a funcionar con tu gente, lo mejoro con el uso real y le dejo a tu equipo todo lo necesario para manejarlo.",
+            en: 'I use serverless services, so the cost follows the usage, and put a limit on what the AI can spend.',
+            es: 'Uso servicios serverless, así el costo acompaña al uso, y le pongo un límite a lo que puede gastar la IA.',
         },
     },
 ];
 
 // schema.org data for search engines
 export function structuredData(lang: Lang) {
-    const t = (en: string, es: string) => (lang === 'es' ? es : en);
-    const tagline = t('Custom software with AI', 'Software a medida con IA');
-
     return {
         '@context': 'https://schema.org',
         '@graph': [
             {
+                '@type': 'ProfilePage',
+                '@id': `${homeUrl[lang]}#page`,
+                url: homeUrl[lang],
+                name: homeMeta[lang].title,
+                description: homeMeta[lang].description,
+                inLanguage: lang,
+                isPartOf: { '@id': `${siteUrl}/#website` },
+                mainEntity: { '@id': `${siteUrl}/#person` },
+            },
+            {
                 '@type': 'Person',
                 '@id': `${siteUrl}/#person`,
                 name: 'Diego Galeano',
-                jobTitle: 'AI Forward Deployed Engineer',
-                url: siteUrl,
+                jobTitle,
+                description: homeMeta[lang].description,
+                url: `${siteUrl}/`,
                 email: 'hello@fullai.dev',
                 address: {
                     '@type': 'PostalAddress',
                     addressLocality: 'Ciudad Autónoma de Buenos Aires',
                     addressCountry: 'AR',
                 },
-                worksFor: { '@id': `${siteUrl}/#organization` },
-            },
-            {
-                '@type': 'Organization',
-                '@id': `${siteUrl}/#organization`,
-                name: 'fullai.dev',
-                alternateName: 'Full AI Dev',
-                url: siteUrl,
-                logo: { '@type': 'ImageObject', url: `${siteUrl}/logo.png`, width: 800, height: 800 },
-                image: `${siteUrl}/og-image.png`,
-                description: homeMeta[lang].description,
-                email: 'hello@fullai.dev',
-                founder: { '@id': `${siteUrl}/#person` },
+                knowsAbout: ['AWS Serverless', 'Agentic Systems', 'Distributed Systems'],
             },
             {
                 '@type': 'WebSite',
                 '@id': `${siteUrl}/#website`,
-                url: siteUrl,
+                url: `${siteUrl}/`,
                 name: 'fullai.dev',
-                description: tagline,
-                publisher: { '@id': `${siteUrl}/#organization` },
+                publisher: { '@id': `${siteUrl}/#person` },
                 inLanguage: ['en', 'es'],
-            },
-            {
-                '@type': 'ProfessionalService',
-                '@id': `${siteUrl}/#service`,
-                name: `fullai.dev - ${tagline}`,
-                url: homeUrl[lang],
-                description: homeMeta[lang].description,
-                parentOrganization: { '@id': `${siteUrl}/#organization` },
-                areaServed: { '@type': 'Place', name: 'Worldwide' },
-                hasOfferCatalog: {
-                    '@type': 'OfferCatalog',
-                    name: t('What I do', 'Qué hago'),
-                    itemListElement: services.map((service) => ({
-                        '@type': 'Offer',
-                        itemOffered: {
-                            '@type': 'Service',
-                            name: service.name[lang],
-                            description: service.description[lang],
-                        },
-                    })),
-                },
             },
         ],
     };

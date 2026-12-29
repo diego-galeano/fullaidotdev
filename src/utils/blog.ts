@@ -1,3 +1,11 @@
+import { getCollection } from 'astro:content';
+
+/** Published posts, newest first. Drafts are left out. */
+export async function getPublishedPosts() {
+    const posts = await getCollection('blog', ({ data }) => !data.draft);
+    return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+}
+
 /**
  * Calculate estimated reading time for a blog post
  * @param content - The markdown/text content of the post
