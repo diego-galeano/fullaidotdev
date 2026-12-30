@@ -41,7 +41,7 @@ export const sardegnaDiagram: DiagramSpec = {
     id: 'sardegna',
     title: {
         en: 'System architecture & request flow',
-        es: 'Arquitectura del sistema y flujo',
+        es: 'Architecture y request flow',
     },
     views: [
         {
@@ -68,12 +68,12 @@ export const sardegnaDiagram: DiagramSpec = {
             },
             description: {
                 en: 'One mobile/web codebase talks to Go microservices on Lambda. Tino skips vector retrieval and keeps the full guide in a cached prompt behind a daily per-person cap and a Bedrock guardrail.',
-                es: 'Un solo código mobile y web habla con microservices en Go sobre Lambda. Tino evita un retriever y lleva la guía completa en un prompt cacheado detrás de un tope diario por persona y un guardrail de Bedrock.',
+                es: 'Un solo codebase mobile y web habla con microservices en Go sobre Lambda. Tino evita un retriever y lleva la guía completa en prompt cache detrás de un tope diario por persona y un Bedrock Guardrail.',
             },
         },
         {
             id: 'tino',
-            label: { en: 'Ask Tino flow', es: 'Flujo de Tino' },
+            label: { en: 'Ask Tino flow', es: 'Flow de Tino' },
             activeNodes: [
                 's-expo',
                 's-apigw',
@@ -90,7 +90,7 @@ export const sardegnaDiagram: DiagramSpec = {
             },
             description: {
                 en: 'The guide fits in context, so the whole document travels in the model’s cached prompt. Every answer names the exact guide sections it came from—or routes to the human team when a case needs a consultation.',
-                es: 'La guía entra en contexto, así que viaja entera en el prompt cacheado del modelo. Cada respuesta indica de qué secciones salió o deriva al equipo humano si hace falta una consulta.',
+                es: 'La guía entra en contexto, así que viaja entera en el prompt cache del modelo. Cada respuesta indica de qué secciones salió o hace handoff al equipo cuando un caso necesita consulta.',
             },
         },
         {
@@ -103,7 +103,7 @@ export const sardegnaDiagram: DiagramSpec = {
             },
             description: {
                 en: 'A daily per-user cap in DynamoDB is checked before calling the model, prompt caching avoids paying for the full guide on each turn, and a 36-question eval must pass before GitHub Actions deploys via keyless OIDC.',
-                es: 'Se controla un tope diario por persona en DynamoDB antes de llamar al modelo, el prompt cacheado evita pagar la guía entera en cada mensaje y un eval de 36 preguntas valida cada deploy por OIDC sin claves.',
+                es: 'Se chequea un tope diario por persona en DynamoDB antes de llamar al modelo, el prompt cache evita pagar la guía entera en cada request y un eval de 36 preguntas valida cada deploy vía OIDC sin credenciales estáticas.',
             },
         },
     ],
@@ -111,32 +111,32 @@ export const sardegnaDiagram: DiagramSpec = {
         {
             id: 'clients',
             step: '01',
-            title: { en: 'Clients', es: 'Clientes' },
+            title: { en: 'Clients', es: 'Clients' },
             nodes: [
                 {
                     id: 's-expo',
-                    label: { en: 'Mobile & Web App', es: 'App Mobile y Web' },
+                    label: { en: 'Mobile & Web App', es: 'App Mobile & Web' },
                     tech: 'React Native · Expo Router · TS',
                     summary: {
                         en: 'Single codebase for iOS, Android, and installable web in Spanish and Italian.',
-                        es: 'Un solo código para iOS, Android y web instalable, en español e italiano.',
+                        es: 'Un solo codebase para iOS, Android y web instalable, en español e italiano.',
                     },
                     rationale: {
                         en: 'Avoids maintaining three separate frontends for a community project while supporting phone installation.',
-                        es: 'Evita mantener tres frontends separados en un proyecto comunitario y permite instalarla en el teléfono.',
+                        es: 'Evita mantener tres frontends distintos para un proyecto comunitario y permite instalarla en el teléfono.',
                     },
                 },
                 {
                     id: 's-admin',
-                    label: { en: 'Admin Panel', es: 'Panel Admin' },
+                    label: { en: 'Admin Panel', es: 'Admin Panel' },
                     tech: 'Next.js App Router · AWS Amplify',
                     summary: {
                         en: 'Internal interface for managing guide content and consultation requests.',
-                        es: 'Interfaz interna para gestionar la guía y las solicitudes de consulta.',
+                        es: 'Panel interno para administrar la guía y las solicitudes de consulta.',
                     },
                     rationale: {
                         en: 'Decoupled from the public mobile/web app so team workflows iterate independently.',
-                        es: 'Separado de la app pública para iterar los flujos internos de forma independiente.',
+                        es: 'Separado de la app pública para iterar los workflows internos por separado.',
                     },
                 },
             ],
@@ -144,24 +144,24 @@ export const sardegnaDiagram: DiagramSpec = {
         {
             id: 'edge',
             step: '02',
-            title: { en: 'Edge & API', es: 'Edge y API' },
+            title: { en: 'Edge & API', es: 'Edge & API' },
             nodes: [
                 {
                     id: 's-apigw',
-                    label: { en: 'Gateway & Auth', es: 'Gateway y Auth' },
+                    label: { en: 'Gateway & Auth', es: 'Gateway & Auth' },
                     tech: 'API Gateway · Cognito',
                     summary: {
                         en: 'Single entry point authenticating users and routing requests to Go services.',
-                        es: 'Punto único de entrada que autentica usuarios y enruta a los servicios en Go.',
+                        es: 'Entry point único que autentica usuarios y rutea requests a los services en Go.',
                     },
                     rationale: {
                         en: 'Centralizes JWT verification and rate/identity context before any compute runs.',
-                        es: 'Centraliza la verificación de identidad antes de ejecutar compute.',
+                        es: 'Centraliza la validación de JWT y la identidad antes de invocar cualquier Lambda.',
                     },
                 },
                 {
                     id: 's-go',
-                    label: { en: 'Go Microservices', es: 'Microservices en Go' },
+                    label: { en: 'Go Microservices', es: 'Go Microservices' },
                     tech: 'Go · AWS Lambda',
                     summary: {
                         en: 'Serverless backend handling guide endpoints, user state, and consultation requests.',
@@ -174,15 +174,15 @@ export const sardegnaDiagram: DiagramSpec = {
                 },
                 {
                     id: 's-dynamo',
-                    label: { en: 'Application State', es: 'Estado de la App' },
+                    label: { en: 'Application State', es: 'Application State' },
                     tech: 'Amazon DynamoDB',
                     summary: {
                         en: 'Stores user profiles, daily message counters, and consultation handoffs.',
-                        es: 'Guarda perfiles, contadores diarios de uso y derivaciones a consulta.',
+                        es: 'Guarda perfiles, contadores diarios de uso y handoffs a consulta.',
                     },
                     rationale: {
                         en: 'Predictable single-digit millisecond reads for quota checks with pay-per-request pricing.',
-                        es: 'Lecturas rápidas para chequear topes diarios con costo por uso real.',
+                        es: 'Reads de pocos milisegundos para chequear topes diarios con pricing pay-per-request.',
                     },
                     tone: 'data',
                 },
@@ -191,47 +191,47 @@ export const sardegnaDiagram: DiagramSpec = {
         {
             id: 'ai',
             step: '03',
-            title: { en: 'Tino Safeguards & Agent', es: 'Guardrails y Agente Tino' },
+            title: { en: 'Tino Safeguards & Agent', es: 'Guardrails & Tino Agent' },
             nodes: [
                 {
                     id: 's-cap',
-                    label: { en: 'Daily Cap Check', es: 'Tope Diario' },
+                    label: { en: 'Daily Cap Check', es: 'Daily Cap Check' },
                     tech: 'Pre-model Lambda Guard',
                     summary: {
-                        en: 'Checks the per-person daily quota before any Bedrock model call is made.',
-                        es: 'Controla el tope diario por persona antes de llamar al modelo.',
+                        en: 'Enforces a daily per-user limit in the Go proxy before calling Bedrock.',
+                        es: 'El proxy en Go aplica un límite diario por usuario antes de llamar a Bedrock.',
                     },
                     rationale: {
                         en: 'Hard cost boundary for a free public app—abuse stops before token spend occurs.',
-                        es: 'Límite duro de costo para una app gratuita: corta el exceso antes de gastar tokens.',
+                        es: 'Límite duro de costo para una app gratuita: corta el exceso antes de consumir tokens.',
                     },
                     tone: 'guard',
                 },
                 {
                     id: 's-guardrail',
-                    label: { en: 'Bedrock Guardrail', es: 'Guardrail de Bedrock' },
+                    label: { en: 'Bedrock Guardrail', es: 'Bedrock Guardrail' },
                     tech: 'Amazon Bedrock Guardrails',
                     summary: {
                         en: 'Enforces topic boundaries and safety policies on inputs and model outputs.',
-                        es: 'Aplica límites de tema y políticas de seguridad en entradas y respuestas.',
+                        es: 'Aplica topic boundaries y políticas de seguridad sobre inputs y outputs del modelo.',
                     },
                     rationale: {
                         en: 'Keeps Tino scoped to Sardinian relocation topics instead of acting as a general chatbot.',
-                        es: 'Mantiene a Tino acotado a la mudanza a Sardegna en lugar de responder cualquier tema.',
+                        es: 'Mantiene a Tino acotado a la mudanza a Sardegna en vez de responder como un chatbot general.',
                     },
                     tone: 'guard',
                 },
                 {
                     id: 's-strands',
-                    label: { en: 'Tino Agent', es: 'Agente Tino' },
+                    label: { en: 'Tino Agent', es: 'Tino Agent' },
                     tech: 'Python · Strands · Bedrock AgentCore',
                     summary: {
                         en: 'Runs the grounded conversation loop and formats section citations.',
-                        es: 'Ejecuta el flujo conversacional con fuentes y formatea las citas por sección.',
+                        es: 'Corre el loop conversacional grounded y formatea las citations por sección.',
                     },
                     rationale: {
                         en: 'Python + Strands fits agent orchestration cleanly while Go handles fast CRUD endpoints.',
-                        es: 'Python con Strands resuelve la orquestación del agente mientras Go atiende los endpoints CRUD.',
+                        es: 'Python con Strands resuelve limpio el orchestration del agent mientras Go atiende los endpoints CRUD.',
                     },
                     tone: 'ai',
                 },
@@ -240,33 +240,33 @@ export const sardegnaDiagram: DiagramSpec = {
         {
             id: 'grounding',
             step: '04',
-            title: { en: 'Grounding & Handoff', es: 'Fuentes y Derivación' },
+            title: { en: 'Grounding & Handoff', es: 'Grounding & Handoff' },
             nodes: [
                 {
                     id: 's-llm',
-                    label: { en: 'Bedrock LLM + Prompt Cache', es: 'LLM en Bedrock + Prompt Cache' },
+                    label: { en: 'Bedrock LLM + Prompt Cache', es: 'Bedrock LLM + Prompt Cache' },
                     tech: 'Cached Full Guide · Source Citations',
                     summary: {
                         en: 'Holds the complete guide in the cached prompt and ends every reply with exact sections.',
-                        es: 'Lleva la guía completa en el prompt cacheado y termina cada respuesta citando las secciones.',
+                        es: 'Lleva la guía completa en prompt cache y cierra cada respuesta citando las secciones.',
                     },
                     rationale: {
                         en: 'Skipping a vector retriever avoids missing context across chunks and cuts repeated input-token cost.',
-                        es: 'Evitar un retriever elimina cortes de contexto entre chunks y reduce el costo repetido de tokens.',
+                        es: 'Evitar un retriever elimina cortes de contexto entre chunks y reduce el costo repetido de input tokens.',
                     },
                     tone: 'ai',
                 },
                 {
                     id: 's-human',
-                    label: { en: 'Human Consultation', es: 'Consulta con el Equipo' },
+                    label: { en: 'Human Consultation', es: 'Handoff al Equipo' },
                     tech: 'Structured Escalation',
                     summary: {
                         en: 'Passes complex personal citizenship or visa cases straight to the team.',
-                        es: 'Pasa los casos particulares de ciudadanía o visas directamente al equipo.',
+                        es: 'Deriva los casos particulares de ciudadanía o visas directo al equipo.',
                     },
                     rationale: {
                         en: 'AI guides standard rules; people handle edge cases that carry legal consequences.',
-                        es: 'La IA orienta sobre reglas generales; las personas atienden casos particulares.',
+                        es: 'La IA orienta sobre reglas generales; el equipo atiende los edge cases.',
                     },
                 },
             ],
@@ -274,39 +274,39 @@ export const sardegnaDiagram: DiagramSpec = {
     ],
     pipelineLabel: {
         en: 'Verification & deployment pipeline',
-        es: 'Pipeline de verificación y deploy',
+        es: 'Pipeline de evals y deploy',
     },
     pipeline: [
         {
             id: 's-eval',
-            label: { en: '36-Question Eval', es: 'Eval de 36 Preguntas' },
+            label: { en: '36-Question Eval', es: '36-Question Eval' },
             tech: 'Pre-release Regression Gate',
             summary: {
-                en: 'Automated 36-case suite (ES & IT) checking grounding, verdict refusals, prompt injections, hand-offs, and pet-travel rules before release.',
-                es: 'Suite automática de 36 casos (ES e IT) que valida fuentes, rechazo de veredictos, prompt injections, derivaciones y viajes con mascotas antes del release.',
+                en: 'Automated 36-case suite (ES & IT) checking grounding against the guide, verdict refusals, prompt injections, and hand-offs before release.',
+                es: 'Suite automática de 36 casos (ES e IT) que valida grounding en la guía, rechazo de veredictos, prompt injections y handoffs antes de cada release.',
             },
             rationale: {
                 en: 'Prevents prompt or model updates from silently breaking grounding or citations.',
-                es: 'Evita que cambios de prompt o modelo rompan el grounding o las citas.',
+                es: 'Evita que cambios de prompt o de modelo rompan el grounding o las citations.',
             },
             tone: 'guard',
         },
         {
             id: 's-oidc',
-            label: { en: 'Keyless CI/CD', es: 'CI/CD sin Claves' },
+            label: { en: 'Keyless CI/CD', es: 'Keyless CI/CD' },
             tech: 'GitHub Actions · AWS OIDC',
             summary: {
                 en: 'Deploys using short-lived federated tokens with zero stored AWS keys.',
-                es: 'Despliega con tokens temporales federados, sin credenciales estáticas de AWS.',
+                es: 'Hace deploy con tokens temporales vía OIDC, sin guardar credenciales estáticas de AWS.',
             },
             rationale: {
                 en: 'Eliminates long-lived IAM secrets in CI.',
-                es: 'Elimina secretos permanentes de IAM en el repositorio.',
+                es: 'Elimina secrets permanentes de IAM en CI.',
             },
         },
         {
             id: 's-cdk',
-            label: { en: 'Infrastructure as Code', es: 'Infraestructura como Código' },
+            label: { en: 'Infrastructure as Code', es: 'Infrastructure as Code' },
             tech: 'AWS CDK (TypeScript)',
             summary: {
                 en: 'Defines Lambda, API Gateway, DynamoDB, Cognito, and AgentCore stacks reproducibly.',
@@ -314,7 +314,7 @@ export const sardegnaDiagram: DiagramSpec = {
             },
             rationale: {
                 en: 'Versioned infrastructure keeps environments consistent and auditable.',
-                es: 'La infraestructura versionada mantiene entornos reproducibles y auditables.',
+                es: 'La IaC versionada mantiene los environments consistentes y auditables.',
             },
         },
     ],
@@ -324,7 +324,7 @@ export const agendasoDiagram: DiagramSpec = {
     id: 'agendaso',
     title: {
         en: 'Event-driven booking & AI isolation',
-        es: 'Turnos por eventos e aislamiento de IA',
+        es: 'Turnos event-driven y AI isolation',
     },
     views: [
         {
@@ -345,11 +345,11 @@ export const agendasoDiagram: DiagramSpec = {
             ],
             title: {
                 en: 'Deterministic core, isolated AI',
-                es: 'Núcleo determinista, IA aislada',
+                es: 'Core determinístico, IA aislada',
             },
             description: {
                 en: 'WhatsApp traffic enters ordered SQS queues. Guided Python flows and Go transactions own booking correctness; the Strands agent answers open questions in read-only mode without database or booking credentials.',
-                es: 'Los mensajes de WhatsApp entran por queues SQS en orden. Los flujos guiados en Python y las transacciones en Go aseguran los turnos; el agente Strands responde dudas abiertas en solo lectura, sin credenciales de base ni de reservas.',
+                es: 'El tráfico de WhatsApp entra por SQS queues ordenadas. Flows guiados en Python y transactions en Go aseguran cada turno; el Strands agent responde dudas abiertas en modo read-only, sin credenciales de DB ni de reservas.',
             },
         },
         {
@@ -358,24 +358,24 @@ export const agendasoDiagram: DiagramSpec = {
             activeNodes: ['a-wa', 'a-sqs', 'a-flow', 'a-go', 'a-dynamo', 'a-pwa'],
             title: {
                 en: 'Zero double-booking under concurrent chats',
-                es: 'Sin doble reserva ante mensajes simultáneos',
+                es: 'Cero doble reserva ante chats concurrentes',
             },
             description: {
                 en: 'SQS serializes each conversation in order. Guided flows validate free slots and call the multi-tenant Go API, which writes bookings inside DynamoDB transactions so two customers cannot claim the same slot.',
-                es: 'SQS ordena cada conversación. El flujo guiado valida horarios libres y llama a la API multi-tenant en Go, que escribe cada turno en una transacción de DynamoDB para impedir dobles reservas.',
+                es: 'SQS serializa cada conversación en orden. Los flows guiados validan horarios libres y llaman a la API multi-tenant en Go, que escribe turnos en DynamoDB transactions para evitar dobles reservas.',
             },
         },
         {
             id: 'isolation',
-            label: { en: 'Read-only AI isolation', es: 'IA aislada (solo lectura)' },
+            label: { en: 'Read-only AI isolation', es: 'IA aislada (read-only)' },
             activeNodes: ['a-wa', 'a-sqs', 'a-flow', 'a-agent'],
             title: {
                 en: 'Why the LLM holds zero write credentials',
-                es: 'Por qué el modelo no tiene acceso de escritura',
+                es: 'Por qué el LLM no tiene permisos de escritura',
             },
             description: {
                 en: 'Only open-ended questions route to the Strands agent on Bedrock AgentCore. Because it holds no booking or database credentials, an LLM mistake can never alter a schedule or leak another business’s data.',
-                es: 'Solo las preguntas abiertas pasan al agente Strands en Bedrock AgentCore. Al no tener credenciales de turnos ni de base de datos, un error del modelo nunca puede modificar una agenda ni mezclar negocios.',
+                es: 'Solo las preguntas abiertas rutean al Strands agent en Bedrock AgentCore. Al no tener credenciales de reservas ni de DB, un error del modelo nunca puede alterar una agenda ni filtrar datos de otro negocio.',
             },
         },
         {
@@ -388,7 +388,7 @@ export const agendasoDiagram: DiagramSpec = {
             },
             description: {
                 en: 'Step Functions schedules automatic confirm/reschedule reminders per booking, an outbox pattern recovers missed notifications, and SQS dead-letter queues isolate messages that keep failing.',
-                es: 'Step Functions programa recordatorios automáticos con botones para confirmar o reprogramar, un outbox recupera notificaciones pendientes y una dead-letter queue aparta mensajes que siguen fallando.',
+                es: 'Step Functions programa recordatorios con botones para confirmar o reprogramar, un outbox pattern recupera notificaciones fallidas y una dead-letter queue (DLQ) aísla mensajes que siguen fallando.',
             },
         },
     ],
@@ -408,12 +408,12 @@ export const agendasoDiagram: DiagramSpec = {
                     },
                     rationale: {
                         en: 'Removing app downloads removes friction for local barbers, clinics, vets, and studios.',
-                        es: 'Eliminar descargas quita fricción para barberías, consultorios, veterinarias y estudios.',
+                        es: 'Evitar descargas saca fricción para barberías, consultorios, veterinarias y estudios.',
                     },
                 },
                 {
                     id: 'a-pwa',
-                    label: { en: 'Owner Dashboard PWA', es: 'Panel del Negocio (PWA)' },
+                    label: { en: 'Owner Dashboard PWA', es: 'Dashboard PWA' },
                     tech: 'Next.js 16 · React 19 · Amplify · Cognito',
                     summary: {
                         en: 'Installable calendar control panel where businesses manage slots and services.',
@@ -421,7 +421,7 @@ export const agendasoDiagram: DiagramSpec = {
                     },
                     rationale: {
                         en: 'Single calendar view gives owners manual control alongside automated WhatsApp bookings.',
-                        es: 'Un panel único le da al dueño control manual junto a los turnos por WhatsApp.',
+                        es: 'Un solo panel le da al dueño control manual junto a los turnos por WhatsApp.',
                     },
                 },
             ],
@@ -429,19 +429,19 @@ export const agendasoDiagram: DiagramSpec = {
         {
             id: 'ingress',
             step: '02',
-            title: { en: 'Ordered Ingress', es: 'Ingreso Ordenado' },
+            title: { en: 'Ordered Ingress', es: 'Queue & Ingesta' },
             nodes: [
                 {
                     id: 'a-sqs',
-                    label: { en: 'SQS Queues + DLQ', es: 'Queues SQS + DLQ' },
+                    label: { en: 'SQS Queues + DLQ', es: 'SQS Queues + DLQ' },
                     tech: 'Ordering · Retries · Dead-Letter Queue',
                     summary: {
                         en: 'Keeps each conversation in order, retries transient errors, and quarantines persistent failures.',
-                        es: 'Mantiene el orden de cada conversación, reintenta fallos y aparta en DLQ lo que sigue fallando.',
+                        es: 'Mantiene el orden por conversación, hace retries y aparta en DLQ lo que sigue fallando.',
                     },
                     rationale: {
                         en: 'Decouples webhook bursts from processing so rapid consecutive customer texts never race.',
-                        es: 'Desacopla los picos de webhooks para que mensajes seguidos del cliente no compitan entre sí.',
+                        es: 'Desacopla picos de webhooks para que mensajes seguidos del mismo usuario no generen race conditions.',
                     },
                     tone: 'guard',
                 },
@@ -450,11 +450,11 @@ export const agendasoDiagram: DiagramSpec = {
         {
             id: 'routing',
             step: '03',
-            title: { en: 'Flow vs AI Boundary', es: 'Flujo Guiado vs IA' },
+            title: { en: 'Flow vs AI Boundary', es: 'Flows vs AI Boundary' },
             nodes: [
                 {
                     id: 'a-flow',
-                    label: { en: 'Guided Flow Engine', es: 'Flujos de Conversación' },
+                    label: { en: 'Guided Flow Engine', es: 'Guided Flow Engine' },
                     tech: 'Python · AWS Lambda · Deterministic',
                     summary: {
                         en: 'Drives slot selection, confirmations, and rescheduling deterministically.',
@@ -462,20 +462,20 @@ export const agendasoDiagram: DiagramSpec = {
                     },
                     rationale: {
                         en: 'State transitions and booking confirmations belong in ordinary code—cheaper and predictable.',
-                        es: 'Las transiciones de estado y confirmaciones van en código común: más barato y predecible.',
+                        es: 'Las transiciones de estado y confirmaciones van en código tradicional: más barato y predecible.',
                     },
                 },
                 {
                     id: 'a-agent',
-                    label: { en: 'Read-Only Strands Agent', es: 'Agente Strands Solo Lectura' },
+                    label: { en: 'Read-Only Strands Agent', es: 'Strands Agent (Read-Only)' },
                     tech: 'Strands · Bedrock AgentCore · No DB Creds',
                     summary: {
                         en: 'Handles open customer questions without holding booking or database credentials.',
-                        es: 'Responde preguntas abiertas sin credenciales de turnos ni de base de datos.',
+                        es: 'Responde preguntas abiertas sin credenciales de reservas ni de DB.',
                     },
                     rationale: {
                         en: 'Strict privilege boundary: AI helps with messy text while remaining incapable of mutating state.',
-                        es: 'Límite estricto de privilegios: la IA ayuda con texto libre sin poder alterar el estado.',
+                        es: 'Boundary estricto de permisos: la IA resuelve texto libre sin poder mutar el estado.',
                     },
                     tone: 'ai',
                 },
@@ -484,32 +484,32 @@ export const agendasoDiagram: DiagramSpec = {
         {
             id: 'state',
             step: '04',
-            title: { en: 'Multi-Tenant State & Reminders', es: 'Estado Multi-Tenant y Eventos' },
+            title: { en: 'Multi-Tenant State & Reminders', es: 'Multi-Tenant State & Eventos' },
             nodes: [
                 {
                     id: 'a-go',
-                    label: { en: 'Multi-Tenant Go API', es: 'API Multi-Tenant en Go' },
+                    label: { en: 'Multi-Tenant Go API', es: 'Multi-Tenant Go API' },
                     tech: 'Go · Lambda · API Gateway',
                     summary: {
                         en: 'Scopes every read and write strictly to one business tenant.',
-                        es: 'Acota cada consulta y escritura estrictamente a un solo negocio.',
+                        es: 'Acota cada read y write estrictamente a un solo tenant.',
                     },
                     rationale: {
                         en: 'Tenant scoping at the API boundary + Go’s low latency keeps multi-business operations clean.',
-                        es: 'Acotar por tenant en la API junto con la baja latencia de Go mantiene el aislamiento limpio.',
+                        es: 'Aislar por tenant en la API junto con la baja latencia de Go mantiene limpio el entorno multi-tenant.',
                     },
                 },
                 {
                     id: 'a-dynamo',
-                    label: { en: 'Single-Table DynamoDB', es: 'DynamoDB Single-Table' },
+                    label: { en: 'Single-Table DynamoDB', es: 'Single-Table DynamoDB' },
                     tech: 'Date & Phone GSIs · Atomic Transactions',
                     summary: {
                         en: 'Indexes calendars by date and customers by phone; writes bookings in transactions.',
-                        es: 'Índices para agenda por fecha y cliente por teléfono; turnos escritos en transacciones.',
+                        es: 'GSIs para agenda por fecha y cliente por teléfono; turnos escritos con transactions.',
                     },
                     rationale: {
                         en: 'Transactional writes prevent two users from claiming the same appointment slot simultaneously.',
-                        es: 'Las transacciones evitan que dos personas tomen el mismo horario al mismo tiempo.',
+                        es: 'Las transactions evitan que dos personas tomen el mismo horario al mismo tiempo.',
                     },
                     tone: 'data',
                 },
@@ -523,7 +523,7 @@ export const agendasoDiagram: DiagramSpec = {
                     },
                     rationale: {
                         en: 'Time-based workflows and an outbox ensure reminders aren’t silently lost on temporary outages.',
-                        es: 'Los flujos temporizados y el outbox evitan que se pierdan recordatorios ante caídas.',
+                        es: 'Step Functions y el outbox pattern evitan perder recordatorios si algún servicio falla.',
                     },
                     tone: 'guard',
                 },
@@ -532,7 +532,7 @@ export const agendasoDiagram: DiagramSpec = {
     ],
     pipelineLabel: {
         en: 'Quality gates & delivery pipeline',
-        es: 'Quality gates y pipeline de entrega',
+        es: 'Quality gates & delivery pipeline',
     },
     pipeline: [
         {
@@ -541,11 +541,11 @@ export const agendasoDiagram: DiagramSpec = {
             tech: 'GitHub Actions · Automated Checks',
             summary: {
                 en: 'Runs tests and static checks on every change before promotion.',
-                es: 'Ejecuta tests y validaciones automáticas en cada cambio antes de promoverlo.',
+                es: 'Corre tests y checks estáticos en cada cambio antes de promoverlo.',
             },
             rationale: {
                 en: 'Small, verified releases isolate regressions early.',
-                es: 'Releases chicos y verificados aíslan regresiones rápido.',
+                es: 'Releases chicos y validados detectan regresiones rápido.',
             },
             tone: 'guard',
         },
@@ -555,16 +555,16 @@ export const agendasoDiagram: DiagramSpec = {
             tech: 'Staging Env · Live API Smoke Suite',
             summary: {
                 en: 'Verifies end-to-end API endpoints in staging before production rollout.',
-                es: 'Verifica los endpoints de la API en staging antes de pasar a producción.',
+                es: 'Verifica los endpoints de la API en staging antes del deploy a producción.',
             },
             rationale: {
                 en: 'Catches integration, IAM, and gateway wiring issues that unit tests miss.',
-                es: 'Detecta errores de integración, permisos o gateway que los unit tests no ven.',
+                es: 'Detecta errores de integración, IAM o gateway que los unit tests no cubren.',
             },
         },
         {
             id: 'a-cdk',
-            label: { en: 'AWS CDK Stacks', es: 'Stacks en AWS CDK' },
+            label: { en: 'AWS CDK Stacks', es: 'AWS CDK Stacks' },
             tech: 'TypeScript · Serverless Infra',
             summary: {
                 en: 'Provisions Lambda, SQS, Step Functions, DynamoDB, API Gateway, and AgentCore.',
@@ -572,7 +572,7 @@ export const agendasoDiagram: DiagramSpec = {
             },
             rationale: {
                 en: 'Identical IaC blueprints keep staging and production in sync.',
-                es: 'El mismo código de infraestructura mantiene staging y producción alineados.',
+                es: 'La misma IaC mantiene staging y producción alineados.',
             },
         },
     ],

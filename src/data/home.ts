@@ -40,31 +40,31 @@ export const howIWork: {
                 terms: 'Discovery · User persona',
                 description: {
                     en: 'I start working with my clients to understand their business. Every business has a target audience, so we create a user persona together.',
-                    es: 'Empiezo trabajando con mis clientes para entender su negocio. Cada negocio tiene una audiencia concreta, así que creamos juntos un user persona.',
+                    es: 'Empiezo trabajando con mis clientes para entender su negocio. Cada negocio tiene su público, así que definimos juntos un user persona.',
                 },
             },
             {
-                name: { en: 'Build a spec and slice the work', es: 'Armar una spec y cortar en slices' },
+                name: { en: 'Build a spec and slice the work', es: 'Armar una spec y dividir en slices' },
                 terms: 'Specs · Vertical slices · Async teamwork',
                 description: {
                     en: 'Based on that work, I build a spec and slice the system to deliver small, working pieces early—clear enough for an async team to review without waiting on meetings.',
-                    es: 'Con ese trabajo armo una spec y divido el sistema en slices para entregar piezas chicas y funcionales desde el arranque, claras para que un equipo asincrónico las revise sin esperar reuniones.',
+                    es: 'Con esa base armo una spec y divido el sistema en vertical slices para entregar partes funcionales desde el arranque, claras para revisar de forma asincrónica sin depender de reuniones.',
                 },
             },
             {
-                name: { en: 'Communicate throughout the process', es: 'Comunicar durante todo el proceso' },
+                name: { en: 'Communicate throughout the process', es: 'Comunicación continua' },
                 terms: 'Client feedback · Coding agents · CI/CD',
                 description: {
                     en: 'I stay in close communication throughout the process to ensure what I build solves their problem, using tests, coding agents, and small automated releases.',
-                    es: 'Me comunico con mis clientes durante todo el proceso para asegurar que lo que construyo resuelva su problema, apoyándome en tests, coding agents y releases chicos y automáticos.',
+                    es: 'Hablo con mis clientes durante todo el proceso para asegurarme de que lo que construyo resuelva su problema, usando tests, coding agents y releases chicos con deploy automático.',
                 },
             },
             {
-                name: { en: 'Watch it once it is live', es: 'Seguirlo cuando ya está en uso' },
+                name: { en: 'Watch it once it is live', es: 'Monitoreo en producción' },
                 terms: 'Retries · Monitoring · Alerts',
                 description: {
                     en: 'When something fails in production, the system retries on its own and alerts me if it needs attention.',
-                    es: 'Cuando algo falla en producción, el sistema reintenta solo y me alerta si necesita atención.',
+                    es: 'Cuando algo falla en producción, el sistema hace retry automático y me envía un alert si requiere atención.',
                 },
             },
         ],
@@ -78,7 +78,7 @@ export const howIWork: {
                 terms: 'AWS Lambda · Autoscaling · Go · FinOps',
                 description: {
                     en: 'I often choose serverless technology that scales automatically and drops to zero when idle. I use Go because it stands out for its minimal memory usage and fast cold start.',
-                    es: 'Suelo elegir tecnología serverless que escala de forma automática y baja a cero cuando no hay uso. Uso Go porque se destaca por su mínimo consumo de memoria y cold start rápido.',
+                    es: 'Suelo elegir tecnología serverless con autoscaling que baja a cero cuando no hay uso. Uso Go porque destaca por su mínimo consumo de memoria y cold start rápido.',
                 },
             },
             {
@@ -86,15 +86,15 @@ export const howIWork: {
                 terms: 'DDD · TDD · Microservices · EDA · Hexagonal architecture',
                 description: {
                     en: 'I structure software around domain boundaries, tests, and decoupled events—using DDD, TDD, microservices, EDA, and hexagonal architecture so new needs fit without rewriting the core.',
-                    es: 'Diseño sistemas preparados para cambiar con DDD, TDD, microservices, arquitectura orientada a eventos (EDA) y arquitectura hexagonal, para sumar nuevas necesidades sin reescribir el núcleo.',
+                    es: 'Diseño sistemas preparados para cambiar usando DDD, TDD, microservices, EDA y hexagonal architecture, para sumar nuevas reglas de negocio sin reescribir el core.',
                 },
             },
             {
-                name: { en: 'Help clients understand AI—and when to skip it', es: 'Ayudar a entender la IA y cuándo no usarla' },
-                terms: 'AI literacy · Agents · Ordinary code',
+                name: { en: 'Help clients understand AI—and when to skip it', es: 'Cuándo usar IA y cuándo no' },
+                terms: 'AI literacy · Agents · Trade-offs',
                 description: {
-                    en: "I help clients understand AI and when it's not worth using. Agents fit open questions; predictable rules belong in ordinary code.",
-                    es: 'Ayudo a mis clientes a entender la IA y cuándo no vale la pena usarla. Los agentes sirven para preguntas abiertas; las reglas predecibles van en código común.',
+                    en: "I help clients understand AI and when it's not worth using. I give them a sense for what AI really is, how these technologies work, what their strengths are, and what their limitations are.",
+                    es: 'Ayudo a mis clientes a entender la IA y cuándo no conviene usarla. Les doy una idea clara de qué es realmente la IA, cómo funcionan estas tecnologías, cuáles son sus fortalezas y sus limitaciones.',
                 },
             },
         ],
@@ -113,7 +113,7 @@ export const about: Text[] = [
     },
     {
         en: 'Before software, I taught music and conducted youth orchestras. Years of teaching and managing teams—along with experience in asynchronous teamwork—gave me practical habits in collaboration, resolving conflicts, building resilience, and analytical thinking, while fostering creativity and curiosity for new technologies.',
-        es: 'Antes del software, di clases de música y dirigí orquestas juveniles. Años enseñando y gestionando equipos, sumados a la experiencia en trabajo asincrónico en equipo, me dieron práctica real en colaboración, resolución de conflictos, resiliencia y pensamiento analítico, fomentando además la creatividad y la curiosidad por las nuevas tecnologías.',
+        es: 'Antes del software, di clases de música y dirigí orquestas juveniles. Años enseñando, gestionando equipos y trabajando de forma asincrónica me dieron experiencia sólida en colaboración, resolución de conflictos, resiliencia y pensamiento analítico, impulsando también la creatividad y la curiosidad por nuevas tecnologías.',
     },
 ];
 

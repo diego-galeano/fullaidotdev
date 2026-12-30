@@ -23,7 +23,7 @@ const allNodes = [...spec.lanes.flatMap(l => l.nodes), ...spec.pipeline];
         <div class="arch-heading">
             <span class="arch-kicker">{spec.title[lang]}</span>
             <span class="arch-hint">
-                {lang === 'es' ? 'Elegí un flujo o tocá un bloque' : 'Pick a flow or inspect a node'}
+                {lang === 'es' ? 'Elegí un flow o inspeccioná un nodo' : 'Pick a flow or inspect a node'}
             </span>
         </div>
 
@@ -520,7 +520,7 @@ const allNodes = [...spec.lanes.flatMap(l => l.nodes), ...spec.pipeline];
             if (titleEl) titleEl.textContent = node.label[lang];
             if (bodyEl) bodyEl.textContent = node.summary[lang];
             if (rationaleEl) {
-                const prefix = lang === 'es' ? 'Decisión: ' : 'Why: ';
+                const prefix = lang === 'es' ? 'Por qué: ' : 'Why: ';
                 rationaleEl.textContent = `${prefix}${node.rationale[lang]}`;
                 rationaleEl.classList.remove('hidden');
             }

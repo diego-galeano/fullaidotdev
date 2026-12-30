@@ -89,21 +89,21 @@ export const projects: ProjectSpec[] = [
                 label: { en: 'Tino', es: 'Tino' },
                 value: {
                     en: 'Python agent (Strands) on Amazon Bedrock AgentCore. The whole guide travels in the cached prompt instead of behind a retriever, and each answer ends with its sources.',
-                    es: 'Agente en Python (Strands) sobre Amazon Bedrock AgentCore. La guía completa viaja en el prompt cacheado en vez de pasar por un retriever, y cada respuesta termina con sus fuentes.',
+                    es: 'Agent en Python (Strands) sobre Amazon Bedrock AgentCore. La guía completa viaja en prompt cache en vez de usar un retriever, y cada respuesta termina con sus fuentes.',
                 },
             },
             {
                 label: { en: 'Safeguards', es: 'Guardrails' },
                 value: {
-                    en: 'A Bedrock guardrail, and a 36-question evaluation covering Spanish and Italian edge cases—citizenship rules, refusals, prompt injections, consultation hand-offs, and pet travel—that has to pass before each release.',
-                    es: 'Un guardrail de Bedrock y un eval de 36 preguntas en español e italiano—reforma y cortes históricos, rechazos, prompt injections, derivaciones a consulta y traslado con mascotas—que tiene que pasar antes de cada release.',
+                    en: 'A Bedrock guardrail, and a 36-question evaluation in Spanish and Italian—checking guide rules, verdict refusals, prompt injections, and consultation hand-offs—that has to pass before each release.',
+                    es: 'Un Bedrock Guardrail y un eval de 36 preguntas en español e italiano—reglas clave de la guía, rechazo de veredictos, prompt injections y handoffs a consulta—que tiene que pasar antes de cada release.',
                 },
             },
             {
                 label: { en: 'Cost', es: 'Costo' },
                 value: {
-                    en: "The guide is cached, so it isn't paid for in full on every message. A daily cap per person is checked before calling the model.",
-                    es: 'La guía queda en cache, así no se paga completa en cada mensaje. Un tope diario por persona se controla antes de llamar al modelo.',
+                    en: 'Prompt caching avoids paying for the full guide on every request, and the Go proxy enforces a daily per-user limit before calling the model.',
+                    es: 'Prompt caching evita pagar toda la guía en cada request, y el proxy en Go aplica un límite diario por usuario antes de llamar al modelo.',
                 },
             },
             {
@@ -117,7 +117,7 @@ export const projects: ProjectSpec[] = [
                 label: { en: 'Infrastructure', es: 'Infraestructura' },
                 value: {
                     en: 'AWS CDK in TypeScript. GitHub Actions with keyless deploys through OIDC.',
-                    es: 'AWS CDK en TypeScript. GitHub Actions con deploys sin claves, por OIDC.',
+                    es: 'AWS CDK en TypeScript. GitHub Actions con deploys keyless vía OIDC.',
                 },
             },
         ],
@@ -137,7 +137,7 @@ export const projects: ProjectSpec[] = [
         },
         shortSummary: {
             en: 'WhatsApp · SQS · DynamoDB Transactions · Isolated AI',
-            es: 'WhatsApp · SQS · Transacciones DynamoDB · IA aislada',
+            es: 'WhatsApp · SQS · DynamoDB Transactions · Read-only AI',
         },
         description: {
             en: 'A booking system that lives in WhatsApp, for small service businesses: barbers, clinics, vets, studios. The customer writes to the business number and the bot takes it from there.',
@@ -185,21 +185,21 @@ export const projects: ProjectSpec[] = [
                 label: { en: 'Data', es: 'Datos' },
                 value: {
                     en: "DynamoDB single-table design, with indexes for the calendar by date and for finding a customer by phone number. Bookings are written in transactions, so two people can't take the same slot.",
-                    es: 'DynamoDB con diseño single-table, con índices para la agenda por fecha y para encontrar al cliente por su teléfono. Los turnos se escriben en transacciones, así dos personas no toman el mismo horario.',
+                    es: 'DynamoDB single-table design, con GSIs para la agenda por fecha y búsqueda por teléfono. Los turnos se escriben en transactions para evitar que dos personas tomen el mismo horario.',
                 },
             },
             {
                 label: { en: 'WhatsApp', es: 'WhatsApp' },
                 value: {
                     en: 'Python on Lambda, with guided conversation flows. Open questions go to a read-only agent (Strands on Bedrock AgentCore) that holds no booking or database credentials.',
-                    es: 'Python sobre Lambda, con flujos de conversación guiados. Las preguntas abiertas van a un agente de solo lectura (Strands sobre Bedrock AgentCore), sin credenciales de turnos ni de base de datos.',
+                    es: 'Python sobre Lambda con flows guiados. Las preguntas abiertas van a un agent read-only (Strands sobre Bedrock AgentCore), sin credenciales de turnos ni de base de datos.',
                 },
             },
             {
                 label: { en: 'Events', es: 'Eventos' },
                 value: {
                     en: "SQS queues keep each conversation in order, retry failures and set aside messages that keep failing. Step Functions runs the reminders for each booking. An outbox recovers notifications that didn't go out.",
-                    es: 'Las queues de SQS mantienen el orden de cada conversación, hacen los retries y apartan en una dead-letter queue los mensajes que siguen fallando. Step Functions maneja los recordatorios de cada turno. Un outbox recupera las notificaciones que no salieron.',
+                    es: 'SQS queues mantienen el orden por conversación, hacen retries y mandan a una dead-letter queue (DLQ) los mensajes que siguen fallando. Step Functions orquesta los recordatorios de cada turno y un outbox pattern recupera notificaciones pendientes.',
                 },
             },
             {

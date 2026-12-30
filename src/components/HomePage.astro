@@ -136,7 +136,7 @@ const decisionsCount = howIWork.find(g => !g.ordered)?.items.length ?? 0;
 
                 <aside class="hero-index" aria-label={t('Work index', 'Índice de proyectos')}>
                     <div class="index-header">
-                        <span class="index-kicker">{t('Systems shipped & shipping', 'Sistemas en producción y en curso')}</span>
+                        <span class="index-kicker">{t('Systems shipped & shipping', 'Proyectos activos')}</span>
                         <span class="index-count">02</span>
                     </div>
 
@@ -176,7 +176,7 @@ const decisionsCount = howIWork.find(g => !g.ordered)?.items.length ?? 0;
                         <p class="section-lead">
                             {t(
                                 'Explore each system’s request flow, boundaries, and architectural trade-offs.',
-                                'El flujo de cada sistema, sus límites y las decisiones detrás de la arquitectura.'
+                                'El request flow de cada sistema, sus límites y las decisiones de arquitectura detrás.'
                             )}
                         </p>
                     </div>
@@ -262,13 +262,13 @@ const decisionsCount = howIWork.find(g => !g.ordered)?.items.length ?? 0;
         <section id="services" class="section mindset">
             <div class="container">
                 <div class="section-head">
-                    <span class="section-tag">02 / {t('Engineering Mindset', 'Criterio de Ingeniería')}</span>
+                    <span class="section-tag">02 / {t('Engineering Mindset', 'Criterio Técnico')}</span>
                     <div class="section-head-row">
                         <h2 class="section-title">{t('How I work', 'Cómo trabajo')}</h2>
                         <p class="section-lead">
                             {t(
                                 'How I take a product from discovery to production and make the technical calls along the way.',
-                                'Cómo llevo un producto desde entender el negocio hasta producción, y qué decisiones técnicas tomo en el camino.'
+                                'Cómo llevo un producto desde entender el negocio hasta producción y qué decisiones técnicas tomo en el camino.'
                             )}
                         </p>
                     </div>
@@ -281,8 +281,8 @@ const decisionsCount = howIWork.find(g => !g.ordered)?.items.length ?? 0;
                                 <h3 class="split-title">{group.title[lang]}</h3>
                                 <p class="split-caption">
                                     {group.ordered
-                                        ? t('In project order, from problem to production.', 'En el orden del proyecto, del problema a producción.')
-                                        : t('Principles that guide every architecture call.', 'Principios detrás de cada decisión técnica.')}
+                                        ? t('In project order, from problem to production.', 'Paso a paso, desde entender el problema hasta producción.')
+                                        : t('Principles that guide every architecture call.', 'Criterios detrás de cada decisión de arquitectura.')}
                                 </p>
                             </div>
 
@@ -332,7 +332,7 @@ const decisionsCount = howIWork.find(g => !g.ordered)?.items.length ?? 0;
                         <h2 class="section-title about-title">{t('About me', 'Sobre mí')}</h2>
                         <dl class="about-facts">
                             <div>
-                                <dt>{t('Base', 'Ciudad')}</dt>
+                                <dt>{t('Base', 'Base')}</dt>
                                 <dd>Buenos Aires, AR</dd>
                             </div>
                             <div>
