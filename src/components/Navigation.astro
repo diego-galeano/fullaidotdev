@@ -33,6 +33,7 @@ const linkPrefix = currentPage === 'home' ? '' : home;
         <div class="nav-links">
             <a href={`${linkPrefix}#work`} data-home="#work" data-en="Projects" data-es="Proyectos">{t('Projects', 'Proyectos')}</a>
             <a href={`${linkPrefix}#services`} data-home="#services" data-en="How I work" data-es="Cómo trabajo">{t('How I work', 'Cómo trabajo')}</a>
+            <a href={`${linkPrefix}#about`} data-home="#about" data-en="About me" data-es="Sobre mí">{t('About me', 'Sobre mí')}</a>
             {hasPosts && (
             <a href="/blog" class:list={[{ active: currentPage === 'blog' }]} data-en="Blog" data-es="Blog">Blog</a>
             )}

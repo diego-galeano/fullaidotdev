@@ -51,8 +51,9 @@ The project is now a fully configured Astro.js application. The home page is `sr
 4. **How I work** (`#services`): how Diego thinks on any project, not tied to the two case studies. Plain words a non-technical reader follows, with the technical terms in small text under each name
    - How I decide: user, tool for the problem (serverless and autoscaling), design for change (events, microservices), cost, where AI helps
    - How I build (numbered, in project order): research, specs, AI agents with tests first, small releases, monitoring
-5. **Contact**: Email (hello@fullai.dev) and scheduling cards
-6. **Footer**: Branding and navigation links
+5. **About me** (`#about`): three short paragraphs about his path in software. Music is one line at the end, on purpose: do not lead with it. Text in `about` in `home.ts`
+6. **Contact**: Email (hello@fullai.dev) and scheduling cards
+7. **Footer**: Branding and navigation links
 
 ## Assets
 

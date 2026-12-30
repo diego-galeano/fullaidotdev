@@ -3,7 +3,7 @@
 import Navigation from './Navigation.astro';
 import Footer from './Footer.astro';
 import MobileBottomNav from './MobileBottomNav.astro';
-import { homeMeta, homeUrl, howIWork, jobTitle, siteUrl, structuredData, type Lang } from '../data/home';
+import { about, homeMeta, homeUrl, howIWork, jobTitle, siteUrl, structuredData, type Lang } from '../data/home';
 
 interface Props {
     lang: Lang;
@@ -258,6 +258,18 @@ const twitterHandle = "@fullaidev";
                     </div>
                 );
             })}
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">{t('About me', 'Sobre mí')}</h2>
+            </div>
+            <div class="about-text">
+                {about.map((paragraph) => <p>{paragraph[lang]}</p>)}
+            </div>
         </div>
     </section>
 
@@ -1005,6 +1017,27 @@ const twitterHandle = "@fullaidev";
             }
         }
 
+        /* About Section */
+        .about {
+            padding: 8rem 0;
+            background: var(--color-bg);
+        }
+
+        .about-text {
+            display: grid;
+            gap: 1.5rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--color-text-dim);
+            line-height: 1.8;
+        }
+
+        @media (max-width: 640px) {
+            .about {
+                padding: 4rem 0;
+            }
+        }
+
         /* Contact Section */
         .contact {
             padding: 6rem 0;
@@ -1272,6 +1305,7 @@ const twitterHandle = "@fullaidev";
             /* Keep section titles clear of the fixed header when jumping to them */
             .work,
             .services,
+            .about,
             .contact {
                 scroll-margin-top: 1.5rem;
             }

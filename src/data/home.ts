@@ -125,6 +125,22 @@ export const howIWork: {
     },
 ];
 
+// Shown in the "About me" section. Facts come from Diego's own bio
+export const about: Text[] = [
+    {
+        en: 'I started with web development in 2020, on the side the user sees: UX/UI, accessibility and performance. Then I wanted to understand the whole system, and that took me to full-stack, cloud and, more recently, AI engineering.',
+        es: 'Empecé con el desarrollo web en 2020, por el lado que ve el usuario: UX/UI, accesibilidad y performance. Después quise entender el sistema completo, y eso me llevó a full-stack, cloud y, más recientemente, AI engineering.',
+    },
+    {
+        en: "The more I build, the more I see that the hardest part isn't choosing the technology. It's understanding the problem.",
+        es: 'Cuanto más construyo, más veo que lo más difícil no es elegir la tecnología. Es entender el problema.',
+    },
+    {
+        en: 'Before software, I taught music and conducted youth orchestras.',
+        es: 'Antes del software, di clases de música y dirigí orquestas juveniles.',
+    },
+];
+
 // schema.org data for search engines
 export function structuredData(lang: Lang) {
     return {
