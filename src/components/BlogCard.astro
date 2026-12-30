@@ -18,23 +18,22 @@ function formatDate(date: Date, language: string = 'en'): string {
     return date.toLocaleDateString(language === 'es' ? 'es-ES' : 'en-US', {
         year: 'numeric',
         month: 'short',
-        day: 'numeric'
+        day: 'numeric',
+        timeZone: 'UTC'
     });
 }
 
 const maxTags = variant === 'preview' ? 2 : 3;
 ---
 
-<article class:list={['blog-card', { 'preview': variant === 'preview' }]} data-lang={lang}>
+<article class:list={['blog-card', { preview: variant === 'preview' }]} data-lang={lang}>
     <div class="blog-card-inner">
         <div class="blog-card-header">
             <span class="blog-lang-badge">{lang.toUpperCase()}</span>
             <div class="blog-card-meta">
-                <time datetime={pubDate.toISOString()}>
-                    {formatDate(pubDate, lang)}
-                </time>
-                <span class="meta-dot">•</span>
-                <span class="reading-time">{formatReadingTime(readingTime, lang)}</span>
+                <time datetime={pubDate.toISOString()}>{formatDate(pubDate, lang)}</time>
+                <span aria-hidden="true">·</span>
+                <span>{formatReadingTime(readingTime, lang)}</span>
             </div>
         </div>
         <h3 class="blog-card-title">
@@ -50,7 +49,7 @@ const maxTags = variant === 'preview' ? 2 : 3;
             {variant === 'default' && (
                 <a href={`/blog/${slug}`} class="read-more">
                     <span data-en="Read" data-es="Leer">Read</span>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path d="M5 12h14M12 5l7 7-7 7"/>
                     </svg>
                 </a>
@@ -63,32 +62,13 @@ const maxTags = variant === 'preview' ? 2 : 3;
     .blog-card {
         background: var(--color-surface);
         border: 1px solid var(--color-border);
-        border-radius: 16px;
-        overflow: hidden;
-        transition: all 0.4s var(--ease-smooth);
-        position: relative;
-    }
-
-    .blog-card::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 3px;
-        background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
-        transform: scaleX(0);
-        transition: transform 0.4s var(--ease-smooth);
+        border-radius: var(--radius-md);
+        transition: border-color 0.2s var(--ease-smooth), background-color 0.2s var(--ease-smooth);
     }
 
     .blog-card:hover {
-        transform: translateY(-8px);
-        border-color: var(--color-primary);
-        box-shadow: 0 20px 40px rgba(0, 255, 163, 0.1);
-    }
-
-    .blog-card:hover::before {
-        transform: scaleX(1);
+        border-color: var(--color-primary-border);
+        background: var(--color-surface-elevated);
     }
 
     .blog-card.hidden {
@@ -96,54 +76,46 @@ const maxTags = variant === 'preview' ? 2 : 3;
     }
 
     .blog-card-inner {
-        padding: 1.75rem;
+        padding: 1.5rem;
+        display: grid;
+        gap: 0.85rem;
     }
 
     .blog-card-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 1rem;
+        gap: 0.75rem;
     }
 
     .blog-lang-badge {
-        background: var(--color-surface-elevated);
-        color: var(--color-accent);
-        padding: 0.25rem 0.75rem;
-        border-radius: 12px;
+        background: var(--color-primary-muted);
+        border: 1px solid var(--color-primary-border);
+        color: var(--color-primary);
+        padding: 0.15rem 0.5rem;
+        border-radius: var(--radius-sm);
+        font-family: var(--font-mono);
         font-size: 0.7rem;
         font-weight: 600;
-        letter-spacing: 0.05em;
     }
 
     .blog-card-meta {
         display: flex;
         align-items: center;
-        gap: 0.5rem;
+        gap: 0.45rem;
         color: var(--color-text-dim);
-        font-size: 0.8rem;
-    }
-
-    .meta-dot {
-        opacity: 0.5;
-    }
-
-    .reading-time {
-        color: var(--color-text-dim);
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
     }
 
     .blog-card-title {
-        font-family: var(--font-display);
-        font-size: 1.25rem;
-        font-weight: 700;
-        margin-bottom: 0.75rem;
+        font-size: 1.2rem;
+        font-weight: 600;
         line-height: 1.3;
     }
 
     .blog-card-title a {
         color: var(--color-text);
-        text-decoration: none;
-        transition: color 0.3s var(--ease-smooth);
     }
 
     .blog-card-title a:hover {
@@ -151,10 +123,9 @@ const maxTags = variant === 'preview' ? 2 : 3;
     }
 
     .blog-card-desc {
-        color: var(--color-text-dim);
-        font-size: 0.9rem;
+        color: var(--color-text-secondary);
+        font-size: 0.92rem;
         line-height: 1.6;
-        margin-bottom: 1.25rem;
         display: -webkit-box;
         -webkit-line-clamp: 3;
         -webkit-box-orient: vertical;
@@ -165,46 +136,34 @@ const maxTags = variant === 'preview' ? 2 : 3;
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 0.75rem;
+        padding-top: 0.35rem;
     }
 
     .blog-tags {
         display: flex;
-        gap: 0.5rem;
+        gap: 0.4rem;
         flex-wrap: wrap;
     }
 
     .blog-tag {
-        background: var(--color-surface-elevated);
+        background: var(--color-bg);
+        border: 1px solid var(--color-border);
         color: var(--color-text-dim);
-        padding: 0.25rem 0.6rem;
-        border-radius: 6px;
-        font-size: 0.7rem;
+        padding: 0.2rem 0.5rem;
+        border-radius: var(--radius-sm);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
     }
 
     .read-more {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
+        gap: 0.4rem;
         color: var(--color-primary);
-        font-size: 0.85rem;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
         font-weight: 500;
-        text-decoration: none;
-    }
-
-    .read-more svg {
-        transition: transform 0.3s var(--ease-smooth);
-    }
-
-    .read-more:hover svg {
-        transform: translateX(4px);
-    }
-
-    /* Preview variant (homepage) */
-    .blog-card.preview .blog-card-title {
-        font-size: 1.15rem;
-    }
-
-    .blog-card.preview .blog-card-desc {
-        -webkit-line-clamp: 2;
+        flex-shrink: 0;
     }
 </style>

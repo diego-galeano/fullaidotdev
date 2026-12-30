@@ -1,11 +1,11 @@
 {
-  "name": "fullai.dev - AI Forward Deployed Engineering",
+  "name": "Diego Galeano - Product-Minded Full-Stack & AI Engineer",
   "short_name": "fullai.dev",
-  "description": "Diego Galeano, AI Forward Deployed Engineer. AI agents, grounded assistants and conversational automation, shipped to production.",
+  "description": "I build AI products end to end.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0e17",
-  "theme_color": "#00ffa3",
+  "background_color": "#0b0d11",
+  "theme_color": "#3dd6b5",
   "orientation": "portrait-primary",
   "icons": [
     {

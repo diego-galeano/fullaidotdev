@@ -5,6 +5,7 @@ pubDate: 2025-01-15
 author: "fullai.dev"
 tags: ["Agentes IA", "IA Empresarial", "Estrategia"]
 lang: "es"
+draft: true
 translationSlug: "the-rise-of-ai-agents-in-enterprise"
 ---
 
@@ -66,4 +67,4 @@ La clave es tratar a los agentes de IA como tratarías a cualquier nuevo miembro
 
 En fullai.dev, nos especializamos en ayudar a las empresas a navegar esta transición. Ya sea que estés explorando agentes de IA o listo para desplegar a escala, podemos ayudarte a construir sistemas que realmente funcionen.
 
-**¿Listo para empezar?** [Hablemos](/contact).
+**¿Listo para empezar?** [Hablemos](/es/#contact).

@@ -1,0 +1,543 @@
+---
+import type { DiagramSpec } from '../data/diagrams';
+import type { Lang } from '../data/home';
+
+interface Props {
+    spec: DiagramSpec;
+    lang: Lang;
+}
+
+const { spec, lang } = Astro.props;
+const defaultView = spec.views[0];
+const allNodes = [...spec.lanes.flatMap(l => l.nodes), ...spec.pipeline];
+---
+
+<div
+    class="arch-diagram"
+    data-diagram={spec.id}
+    data-views={JSON.stringify(spec.views)}
+    data-nodes={JSON.stringify(allNodes)}
+    data-lang={lang}
+>
+    <div class="arch-toolbar">
+        <div class="arch-heading">
+            <span class="arch-kicker">{spec.title[lang]}</span>
+            <span class="arch-hint">
+                {lang === 'es' ? 'Elegí un flujo o tocá un bloque' : 'Pick a flow or inspect a node'}
+            </span>
+        </div>
+
+        <div class="arch-tabs" role="tablist" aria-label={spec.title[lang]}>
+            {spec.views.map((view, idx) => (
+                <button
+                    type="button"
+                    role="tab"
+                    class:list={['arch-tab', { active: idx === 0 }]}
+                    aria-selected={idx === 0 ? 'true' : 'false'}
+                    data-view={view.id}
+                >
+                    {view.label[lang]}
+                </button>
+            ))}
+        </div>
+    </div>
+
+    <div class="arch-canvas">
+        <div class="arch-lanes">
+            {spec.lanes.map((lane, laneIdx) => (
+                <>
+                    <div class="arch-lane">
+                        <div class="lane-head">
+                            <span class="lane-step">{lane.step}</span>
+                            <span class="lane-title">{lane.title[lang]}</span>
+                        </div>
+                        <div class="lane-nodes">
+                            {lane.nodes.map(node => (
+                                <button
+                                    type="button"
+                                    class:list={[
+                                        'arch-node',
+                                        `tone-${node.tone ?? 'default'}`,
+                                        { 'is-active': defaultView.activeNodes.includes(node.id) },
+                                    ]}
+                                    data-node={node.id}
+                                    aria-pressed="false"
+                                >
+                                    <span class="node-title">{node.label[lang]}</span>
+                                    <span class="node-tech">{node.tech}</span>
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                    {laneIdx < spec.lanes.length - 1 && (
+                        <div class="lane-connector" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    )}
+                </>
+            ))}
+        </div>
+
+        <div class="arch-pipeline">
+            <span class="pipeline-label">{spec.pipelineLabel[lang]}</span>
+            <div class="pipeline-nodes">
+                {spec.pipeline.map((node, idx) => (
+                    <>
+                        <button
+                            type="button"
+                            class:list={[
+                                'arch-node',
+                                'pipeline-node',
+                                `tone-${node.tone ?? 'default'}`,
+                                { 'is-active': defaultView.activeNodes.includes(node.id) },
+                            ]}
+                            data-node={node.id}
+                            aria-pressed="false"
+                        >
+                            <span class="node-title">{node.label[lang]}</span>
+                            <span class="node-tech">{node.tech}</span>
+                        </button>
+                        {idx < spec.pipeline.length - 1 && (
+                            <span class="pipeline-arrow" aria-hidden="true">→</span>
+                        )}
+                    </>
+                ))}
+            </div>
+        </div>
+    </div>
+
+    <div class="arch-inspector" aria-live="polite">
+        <div class="inspector-meta">
+            <span class="inspector-badge" data-inspector-badge>
+                {defaultView.label[lang]}
+            </span>
+            <strong class="inspector-title" data-inspector-title>
+                {defaultView.title[lang]}
+            </strong>
+        </div>
+        <p class="inspector-body" data-inspector-body>
+            {defaultView.description[lang]}
+        </p>
+        <p class="inspector-rationale hidden" data-inspector-rationale></p>
+    </div>
+</div>
+
+<style>
+    .arch-diagram {
+        background: var(--color-bg);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        margin-bottom: 1.5rem;
+    }
+
+    .arch-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1.25rem;
+        padding: 0.9rem 1.15rem;
+        background: var(--color-surface);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .arch-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.4rem 0.85rem;
+    }
+
+    .arch-kicker {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--color-text);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .arch-hint {
+        font-size: 0.78rem;
+        color: var(--color-text-dim);
+    }
+
+    .arch-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+    }
+
+    .arch-tab {
+        padding: 0.38rem 0.75rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid transparent;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--color-text-secondary);
+        background: transparent;
+        transition: all 0.18s var(--ease-smooth);
+    }
+
+    .arch-tab:hover {
+        color: var(--color-text);
+        background: var(--color-surface-elevated);
+    }
+
+    .arch-tab.active {
+        background: var(--color-primary-muted);
+        border-color: var(--color-primary-border);
+        color: var(--color-primary);
+        font-weight: 500;
+    }
+
+    .arch-canvas {
+        padding: 1.25rem 1.15rem;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+        background-size: 18px 18px;
+    }
+
+    .arch-lanes {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: stretch;
+        gap: 0.5rem;
+    }
+
+    .arch-lane {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+        padding: 0.75rem;
+        background: rgba(17, 20, 26, 0.85);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+    }
+
+    .lane-head {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .lane-step {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--color-primary);
+        font-weight: 600;
+    }
+
+    .lane-title {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 500;
+        color: var(--color-text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+
+    .lane-nodes {
+        display: grid;
+        gap: 0.5rem;
+        align-content: start;
+    }
+
+    .lane-connector {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-border-strong);
+        padding-inline: 0.05rem;
+    }
+
+    .arch-node {
+        width: 100%;
+        text-align: left;
+        padding: 0.65rem 0.75rem;
+        border-radius: var(--radius-sm);
+        background: var(--color-surface-elevated);
+        border: 1px solid var(--color-border);
+        display: grid;
+        gap: 0.25rem;
+        opacity: 0.36;
+        transition: opacity 0.2s var(--ease-smooth), border-color 0.2s var(--ease-smooth), background-color 0.2s var(--ease-smooth), transform 0.2s var(--ease-smooth);
+    }
+
+    .arch-node.is-active {
+        opacity: 1;
+    }
+
+    .arch-node:hover {
+        opacity: 1;
+        border-color: var(--color-border-strong);
+        background: var(--color-surface-hover);
+    }
+
+    .arch-node.is-selected {
+        opacity: 1;
+        border-color: var(--color-primary);
+        background: var(--color-primary-muted);
+    }
+
+    .arch-node.tone-ai.is-active:not(.is-selected) {
+        border-color: var(--color-primary-border);
+    }
+
+    .arch-node.tone-guard.is-active:not(.is-selected) {
+        border-color: var(--color-amber-border);
+    }
+
+    .arch-node.tone-data.is-active:not(.is-selected) {
+        border-color: var(--color-accent-border);
+    }
+
+    .node-title {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--color-text);
+        line-height: 1.3;
+    }
+
+    .node-tech {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--color-text-dim);
+        line-height: 1.35;
+    }
+
+    .arch-node.tone-ai .node-tech {
+        color: var(--color-primary);
+    }
+
+    .arch-node.tone-guard .node-tech {
+        color: var(--color-amber);
+    }
+
+    .arch-node.tone-data .node-tech {
+        color: var(--color-accent);
+    }
+
+    /* Pipeline strip */
+    .arch-pipeline {
+        margin-top: 0.9rem;
+        padding-top: 0.9rem;
+        border-top: 1px dashed var(--color-border);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1rem;
+    }
+
+    .pipeline-label {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--color-text-dim);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+
+    .pipeline-nodes {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        flex: 1;
+        justify-content: flex-end;
+    }
+
+    .pipeline-node {
+        width: auto;
+        min-width: 170px;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .pipeline-arrow {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        color: var(--color-border-strong);
+    }
+
+    /* Inspector */
+    .arch-inspector {
+        padding: 0.95rem 1.15rem;
+        background: var(--color-surface);
+        border-top: 1px solid var(--color-border);
+        display: grid;
+        gap: 0.35rem;
+    }
+
+    .inspector-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.55rem;
+    }
+
+    .inspector-badge {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 500;
+        color: var(--color-primary);
+        background: var(--color-primary-muted);
+        border: 1px solid var(--color-primary-border);
+        padding: 0.16rem 0.5rem;
+        border-radius: var(--radius-sm);
+    }
+
+    .inspector-title {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--color-text);
+    }
+
+    .inspector-body {
+        font-size: 0.875rem;
+        color: var(--color-text-secondary);
+        line-height: 1.55;
+    }
+
+    .inspector-rationale {
+        font-size: 0.82rem;
+        color: var(--color-text-dim);
+        line-height: 1.5;
+        padding-top: 0.25rem;
+        border-top: 1px solid var(--color-border);
+        margin-top: 0.2rem;
+    }
+
+    @media (max-width: 960px) {
+        .arch-lanes {
+            grid-template-columns: 1fr;
+            gap: 0.4rem;
+        }
+
+        .lane-connector {
+            padding-block: 0.1rem;
+        }
+
+        .lane-connector svg {
+            transform: rotate(90deg);
+        }
+
+        .pipeline-nodes {
+            justify-content: flex-start;
+        }
+
+        .pipeline-node {
+            flex: 1 1 180px;
+        }
+    }
+
+    @media (max-width: 560px) {
+        .arch-toolbar,
+        .arch-canvas,
+        .arch-inspector {
+            padding-inline: 0.9rem;
+        }
+
+        .pipeline-arrow {
+            display: none;
+        }
+
+        .pipeline-node {
+            width: 100%;
+        }
+    }
+</style>
+
+<script>
+    import type { DiagramNode, DiagramView } from '../data/diagrams';
+    import type { Lang } from '../data/home';
+
+    document.querySelectorAll<HTMLElement>('[data-diagram]').forEach(root => {
+        const lang = (root.dataset.lang || 'en') as Lang;
+        const views: DiagramView[] = JSON.parse(root.dataset.views || '[]');
+        const nodes: DiagramNode[] = JSON.parse(root.dataset.nodes || '[]');
+
+        const tabs = root.querySelectorAll<HTMLButtonElement>('[data-view]');
+        const nodeButtons = root.querySelectorAll<HTMLButtonElement>('[data-node]');
+        const badgeEl = root.querySelector<HTMLElement>('[data-inspector-badge]');
+        const titleEl = root.querySelector<HTMLElement>('[data-inspector-title]');
+        const bodyEl = root.querySelector<HTMLElement>('[data-inspector-body]');
+        const rationaleEl = root.querySelector<HTMLElement>('[data-inspector-rationale]');
+
+        const nodeMap = new Map(nodes.map(n => [n.id, n]));
+        let currentViewId = views[0]?.id || '';
+        let selectedNodeId: string | null = null;
+
+        function applyView(viewId: string) {
+            const view = views.find(v => v.id === viewId);
+            if (!view) return;
+            currentViewId = viewId;
+            selectedNodeId = null;
+
+            tabs.forEach(tab => {
+                const active = tab.dataset.view === viewId;
+                tab.classList.toggle('active', active);
+                tab.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+
+            nodeButtons.forEach(btn => {
+                const id = btn.dataset.node || '';
+                btn.classList.toggle('is-active', view.activeNodes.includes(id));
+                btn.classList.remove('is-selected');
+                btn.setAttribute('aria-pressed', 'false');
+            });
+
+            if (badgeEl) badgeEl.textContent = view.label[lang];
+            if (titleEl) titleEl.textContent = view.title[lang];
+            if (bodyEl) bodyEl.textContent = view.description[lang];
+            if (rationaleEl) {
+                rationaleEl.textContent = '';
+                rationaleEl.classList.add('hidden');
+            }
+        }
+
+        function selectNode(nodeId: string) {
+            if (selectedNodeId === nodeId) {
+                applyView(currentViewId);
+                return;
+            }
+            const node = nodeMap.get(nodeId);
+            if (!node) return;
+            selectedNodeId = nodeId;
+
+            nodeButtons.forEach(btn => {
+                const id = btn.dataset.node || '';
+                const isSelected = id === nodeId;
+                btn.classList.toggle('is-selected', isSelected);
+                btn.classList.toggle('is-active', isSelected);
+                btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            });
+
+            if (badgeEl) badgeEl.textContent = node.tech;
+            if (titleEl) titleEl.textContent = node.label[lang];
+            if (bodyEl) bodyEl.textContent = node.summary[lang];
+            if (rationaleEl) {
+                const prefix = lang === 'es' ? 'Decisión: ' : 'Why: ';
+                rationaleEl.textContent = `${prefix}${node.rationale[lang]}`;
+                rationaleEl.classList.remove('hidden');
+            }
+        }
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const viewId = tab.dataset.view;
+                if (viewId) applyView(viewId);
+            });
+        });
+
+        nodeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const nodeId = btn.dataset.node;
+                if (nodeId) selectNode(nodeId);
+            });
+        });
+    });
+</script>

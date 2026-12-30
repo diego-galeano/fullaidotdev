@@ -1,14 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import GradientOrbs from '../../components/GradientOrbs.astro';
 import BlogCard from '../../components/BlogCard.astro';
-import { calculateReadingTime } from '../../utils/blog';
+import { calculateReadingTime, getPublishedPosts } from '../../utils/blog';
 
-const allPosts = await getCollection('blog', ({ data }) => !data.draft);
-const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const sortedPosts = await getPublishedPosts();
 
-// Collect all unique tags (grouped by language)
 const englishTags = new Set<string>();
 const spanishTags = new Set<string>();
 
@@ -23,18 +19,19 @@ sortedPosts.forEach(post => {
 });
 
 const pageTitle = "Blog | fullai.dev";
-const pageDescription = "Insights on AI strategy, engineering, and software development from the fullai.dev team.";
+const pageDescription = "Notes on building systems with AI, by Diego Galeano.";
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} currentPage="blog">
+<BaseLayout title={pageTitle} description={pageDescription} currentPage="blog" noIndex={sortedPosts.length === 0}>
     <section class="blog-header">
-        <GradientOrbs variant="section" />
         <div class="container">
+            <span class="blog-tag-kicker">Notes / Writing</span>
             <h1 class="blog-title" data-en="Blog" data-es="Blog">Blog</h1>
-            <p class="blog-subtitle" data-en="Insights on AI, engineering, and building the future" data-es="Ideas sobre IA, ingeniería y construyendo el futuro">Insights on AI, engineering, and building the future</p>
+            <p class="blog-subtitle" data-en="Notes on building systems with AI" data-es="Notas sobre construir sistemas con IA">Notes on building systems with AI</p>
         </div>
     </section>
 
+    {sortedPosts.length > 0 && (
     <section class="blog-filters">
         <div class="container">
             <div class="tag-filters" id="tagFilters">
@@ -54,12 +51,13 @@ const pageDescription = "Insights on AI strategy, engineering, and software deve
             </div>
         </div>
     </section>
+    )}
 
     <section class="blog-grid-section">
         <div class="container">
             {sortedPosts.length === 0 ? (
                 <div class="no-posts">
-                    <p data-en="No posts yet. Check back soon!" data-es="Aún no hay publicaciones. ¡Vuelve pronto!">No posts yet. Check back soon!</p>
+                    <p data-en="No posts yet." data-es="Todavía no hay publicaciones.">No posts yet.</p>
                 </div>
             ) : (
                 <div class="blog-grid" id="blogGrid">
@@ -78,8 +76,8 @@ const pageDescription = "Insights on AI strategy, engineering, and software deve
                     ))}
                 </div>
             )}
-            <div class="no-results hidden" id="noResults">
-                <p data-en="No posts found with this filter." data-es="No se encontraron publicaciones con este filtro.">No posts found with this filter.</p>
+            <div class="no-results hidden" id="noResults" hidden={sortedPosts.length === 0}>
+                <p data-en="No posts with this filter." data-es="No hay publicaciones con este filtro.">No posts with this filter.</p>
             </div>
         </div>
     </section>
@@ -87,63 +85,63 @@ const pageDescription = "Insights on AI strategy, engineering, and software deve
 
 <style>
     .blog-header {
-        position: relative;
-        padding: 10rem 0 3rem;
-        text-align: center;
-        overflow: hidden;
+        padding-top: calc(var(--nav-height) + clamp(3rem, 6vw, 5rem));
+        padding-bottom: 2.5rem;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .blog-tag-kicker {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--color-primary);
+        margin-bottom: 0.65rem;
     }
 
     .blog-title {
-        font-family: var(--font-display);
-        font-size: clamp(3rem, 8vw, 5rem);
-        font-weight: 800;
-        background: linear-gradient(135deg, var(--color-text), var(--color-primary));
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        margin-bottom: 1rem;
+        font-size: clamp(2.25rem, 5vw, 3.25rem);
+        font-weight: 700;
+        color: var(--color-text);
+        margin-bottom: 0.75rem;
     }
 
     .blog-subtitle {
-        color: var(--color-text-dim);
-        font-size: 1.1rem;
-        max-width: 500px;
-        margin: 0 auto;
+        color: var(--color-text-secondary);
+        font-size: 1.05rem;
+        max-width: 52ch;
     }
 
-    /* Tag Filters */
     .blog-filters {
-        padding: 2rem 0;
+        padding: 1.75rem 0 0.5rem;
     }
 
     .tag-filters {
         display: flex;
-        gap: 0.75rem;
+        gap: 0.5rem;
         flex-wrap: wrap;
-        justify-content: center;
     }
 
     .tag-filter {
         background: var(--color-surface);
         border: 1px solid var(--color-border);
-        color: var(--color-text-dim);
-        padding: 0.5rem 1rem;
-        border-radius: 20px;
-        font-size: 0.85rem;
+        color: var(--color-text-secondary);
+        padding: 0.4rem 0.85rem;
+        border-radius: var(--radius-sm);
         font-family: var(--font-mono);
-        cursor: pointer;
-        transition: all 0.3s var(--ease-smooth);
+        font-size: 0.78rem;
     }
 
     .tag-filter:hover {
-        border-color: var(--color-primary);
+        border-color: var(--color-border-strong);
         color: var(--color-text);
     }
 
     .tag-filter.active {
-        background: var(--color-primary);
-        border-color: var(--color-primary);
-        color: var(--color-bg);
+        background: var(--color-primary-muted);
+        border-color: var(--color-primary-border);
+        color: var(--color-primary);
         font-weight: 500;
     }
 
@@ -152,13 +150,13 @@ const pageDescription = "Insights on AI strategy, engineering, and software deve
     }
 
     .blog-grid-section {
-        padding: 2rem 0 6rem;
+        padding: 2rem 0 5rem;
     }
 
     .blog-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-        gap: 2rem;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1.5rem;
     }
 
     .blog-card-wrapper.hidden {
@@ -167,37 +165,10 @@ const pageDescription = "Insights on AI strategy, engineering, and software deve
 
     .no-posts,
     .no-results {
-        text-align: center;
-        padding: 4rem 2rem;
+        padding: 4rem 0;
         color: var(--color-text-dim);
-    }
-
-    .no-results.hidden {
-        display: none;
-    }
-
-    @media (max-width: 768px) {
-        .blog-header {
-            padding: 8rem 0 2rem;
-        }
-
-        .blog-title {
-            font-size: 2.5rem;
-        }
-
-        .blog-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .tag-filters {
-            justify-content: flex-start;
-            padding: 0 0.5rem;
-        }
-
-        .tag-filter {
-            font-size: 0.8rem;
-            padding: 0.4rem 0.8rem;
-        }
+        font-family: var(--font-mono);
+        font-size: 0.9rem;
     }
 </style>
 
@@ -215,18 +186,15 @@ const pageDescription = "Insights on AI strategy, engineering, and software deve
             const filterLang = filter.getAttribute('data-lang');
             const tag = filter.getAttribute('data-tag');
 
-            // "All" button is always visible
             if (tag === 'all') {
                 filter.classList.remove('hidden');
                 return;
             }
 
-            // Show only tags for the current language
             if (filterLang === currentLang) {
                 filter.classList.remove('hidden');
             } else {
                 filter.classList.add('hidden');
-                // If the hidden tag was active, reset to "all"
                 if (filter.classList.contains('active')) {
                     filter.classList.remove('active');
                     document.querySelector('.tag-filter[data-tag="all"]')?.classList.add('active');
@@ -254,7 +222,6 @@ const pageDescription = "Insights on AI strategy, engineering, and software deve
             }
         });
 
-        // Show/hide no results message
         if (noResults) {
             if (visibleCount === 0) {
                 noResults.classList.remove('hidden');
@@ -264,13 +231,11 @@ const pageDescription = "Insights on AI strategy, engineering, and software deve
         }
     }
 
-    // Tag filter click handlers
     tagFilters.forEach(filter => {
         filter.addEventListener('click', () => {
             const tag = filter.getAttribute('data-tag');
             if (!tag) return;
 
-            // Update active state
             tagFilters.forEach(f => f.classList.remove('active'));
             filter.classList.add('active');
 
@@ -279,12 +244,10 @@ const pageDescription = "Insights on AI strategy, engineering, and software deve
         });
     });
 
-    // Language switch handler
     langSwitch?.addEventListener('click', () => {
         currentLang = currentLang === 'en' ? 'es' : 'en';
-        currentTag = 'all'; // Reset tag filter on language change
+        currentTag = 'all';
 
-        // Reset active tag to "all"
         tagFilters.forEach(f => f.classList.remove('active'));
         document.querySelector('.tag-filter[data-tag="all"]')?.classList.add('active');
 
@@ -292,7 +255,6 @@ const pageDescription = "Insights on AI strategy, engineering, and software deve
         filterBlogCards();
     });
 
-    // Initial setup
     updateTagFiltersVisibility();
     filterBlogCards();
 </script>

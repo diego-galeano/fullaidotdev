@@ -1,14 +1,13 @@
 import rss from '@astrojs/rss';
-import { getCollection } from 'astro:content';
+import { getPublishedPosts } from '../utils/blog';
 import type { APIContext } from 'astro';
 
 export async function GET(context: APIContext) {
-    const posts = await getCollection('blog', ({ data }) => !data.draft);
-    const sortedPosts = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+    const sortedPosts = await getPublishedPosts();
 
     return rss({
         title: 'fullai.dev Blog',
-        description: 'Insights on AI strategy, engineering, and software development from the fullai.dev team.',
+        description: 'Notes on building systems with AI, by Diego Galeano.',
         site: context.site || 'https://fullai.dev',
         items: sortedPosts.map((post) => ({
             title: post.data.title,

@@ -1,3 +1,11 @@
+import { getCollection } from 'astro:content';
+
+/** Published posts, newest first. Drafts are left out. */
+export async function getPublishedPosts() {
+    const posts = await getCollection('blog', ({ data }) => !data.draft);
+    return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+}
+
 /**
  * Calculate estimated reading time for a blog post
  * @param content - The markdown/text content of the post
@@ -47,6 +55,7 @@ export function formatDate(date: Date, lang: string = 'en'): string {
     return date.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', {
         year: 'numeric',
         month: 'long',
-        day: 'numeric'
+        day: 'numeric',
+        timeZone: 'UTC' // pubDate is a plain date, parsed as UTC midnight
     });
 }
