@@ -4,8 +4,8 @@
   "description": "I build AI products end to end.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0e17",
-  "theme_color": "#00ffa3",
+  "background_color": "#0b0d11",
+  "theme_color": "#3dd6b5",
   "orientation": "portrait-primary",
   "icons": [
     {

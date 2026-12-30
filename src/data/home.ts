@@ -32,93 +32,69 @@ export const howIWork: {
     items: { name: Text; terms: string; description: Text }[];
 }[] = [
     {
-        title: { en: 'How I decide', es: 'Cómo decido' },
-        ordered: false,
+        title: { en: 'How I build', es: 'Cómo construyo' },
+        ordered: true,
         items: [
             {
-                name: { en: 'Start with the user', es: 'Empezar por el usuario' },
-                terms: 'UX/UI · Discovery',
+                name: { en: 'Understand the business and its users', es: 'Entender el negocio y sus usuarios' },
+                terms: 'Discovery · User persona',
                 description: {
-                    en: 'Before choosing any technology, I find out who will use it, what they need to get done and what they want to solve. From there I design screens that need no explanation.',
-                    es: 'Antes de elegir una tecnología, averiguo quién la va a usar, qué necesita hacer y qué le interesa resolver. Con eso diseño pantallas que se entienden sin explicación.',
+                    en: 'I start working with my clients to understand their business. Every business has a target audience, so we create a user persona together.',
+                    es: 'Empiezo trabajando con mis clientes para entender su negocio. Cada negocio tiene una audiencia concreta, así que creamos juntos un user persona.',
                 },
             },
             {
-                name: { en: 'Choose the tool for the problem', es: 'Elegir la herramienta según el problema' },
-                terms: 'Trade-offs · Serverless · Autoscaling · Go',
+                name: { en: 'Build a spec and slice the work', es: 'Armar una spec y cortar en slices' },
+                terms: 'Specs · Vertical slices · Async teamwork',
                 description: {
-                    en: 'It is hard to know how many people will use a product, so I often choose serverless: AWS Lambda scales automatically and drops to zero when nobody is there. In exchange, the first response is a little slower, the cold start. That is why I use Go, which starts fast. If use were high and steady, I would compare it with an always-on server.',
-                    es: 'Es difícil saber cuánta gente va a usar un producto, por eso suelo elegir serverless: AWS Lambda escala de forma automática y baja a cero cuando no hay nadie. A cambio, la primera respuesta tarda un poco más, el cold start. Por eso uso Go, que arranca rápido. Con un uso alto y parejo, lo compararía con un servidor siempre prendido.',
+                    en: 'Based on that work, I build a spec and slice the system to deliver small, working pieces early—clear enough for an async team to review without waiting on meetings.',
+                    es: 'Con ese trabajo armo una spec y divido el sistema en slices para entregar piezas chicas y funcionales desde el arranque, claras para que un equipo asincrónico las revise sin esperar reuniones.',
                 },
             },
             {
-                name: { en: 'Design for a business that changes', es: 'Diseñar para que el negocio cambie' },
-                terms: 'Microservices · Event-driven · Distributed systems',
+                name: { en: 'Communicate throughout the process', es: 'Comunicar durante todo el proceso' },
+                terms: 'Client feedback · Coding agents · CI/CD',
                 description: {
-                    en: "I separate the parts that change for different reasons and connect them with events. If invoicing is needed tomorrow, it can be added without touching the rest. I don't split everything from the start, because every new part also has to be maintained.",
-                    es: 'Separo las partes que cambian por motivos distintos y las conecto con eventos. Si mañana hace falta sumar facturación, se agrega sin tocar lo demás. No separo todo desde el principio, porque cada parte nueva también hay que mantenerla.',
+                    en: 'I stay in close communication throughout the process to ensure what I build solves their problem, using tests, coding agents, and small automated releases.',
+                    es: 'Me comunico con mis clientes durante todo el proceso para asegurar que lo que construyo resuelva su problema, apoyándome en tests, coding agents y releases chicos y automáticos.',
                 },
             },
             {
-                name: { en: 'Treat cost as part of the design', es: 'Pensar el costo desde el diseño' },
-                terms: 'FinOps · Pay-as-you-go',
+                name: { en: 'Watch it once it is live', es: 'Seguirlo cuando ya está en uso' },
+                terms: 'Retries · Monitoring · Alerts',
                 description: {
-                    en: 'I estimate what a system will cost before building it, and prefer services that charge for what you use. If few people use it one month, the bill should show it.',
-                    es: 'Estimo cuánto va a costar un sistema antes de construirlo y prefiero servicios que cobran por lo que se usa. Si un mes lo usa poca gente, se tiene que notar en la factura.',
-                },
-            },
-            {
-                name: { en: 'Use AI where it helps', es: 'Usar IA donde ayuda' },
-                terms: 'Agents · Workflows',
-                description: {
-                    en: 'AI is good with open questions and messy text. When the result must be the same every time, ordinary code is cheaper and safer.',
-                    es: 'La IA es buena con preguntas abiertas y textos desordenados. Cuando el resultado tiene que ser siempre el mismo, el código común es más barato y más seguro.',
+                    en: 'When something fails in production, the system retries on its own and alerts me if it needs attention.',
+                    es: 'Cuando algo falla en producción, el sistema reintenta solo y me alerta si necesita atención.',
                 },
             },
         ],
     },
     {
-        title: { en: 'How I build', es: 'Cómo construyo' },
-        ordered: true,
+        title: { en: 'How I decide', es: 'Cómo decido' },
+        ordered: false,
         items: [
             {
-                name: { en: 'Research the business and the options', es: 'Investigar el negocio y las opciones' },
-                terms: 'Parallel.ai · Perplexity',
+                name: { en: 'Serverless that scales to zero, built with Go', es: 'Serverless que escala a cero, con Go' },
+                terms: 'AWS Lambda · Autoscaling · Go · FinOps',
                 description: {
-                    en: 'I use AI research agents to understand the business I\'m going to work with and to compare technical options. I check their sources before deciding.',
-                    es: 'Uso agentes de investigación con IA para entender el negocio con el que voy a trabajar y para comparar opciones técnicas. Reviso las fuentes antes de decidir.',
+                    en: 'I often choose serverless technology that scales automatically and drops to zero when idle. I use Go because it stands out for its minimal memory usage and fast cold start.',
+                    es: 'Suelo elegir tecnología serverless que escala de forma automática y baja a cero cuando no hay uso. Uso Go porque se destaca por su mínimo consumo de memoria y cold start rápido.',
                 },
             },
             {
-                name: { en: 'Write it down first', es: 'Escribirlo primero' },
-                terms: 'Specs · Domain-Driven Design',
+                name: { en: 'Design for businesses that change', es: 'Diseñar para negocios que cambian' },
+                terms: 'DDD · TDD · Microservices · EDA · Hexagonal architecture',
                 description: {
-                    en: 'I describe what the system must do before any code exists, using the same words the business uses.',
-                    es: 'Escribo las specs antes que el código: qué tiene que hacer el sistema, con las mismas palabras que usa el negocio.',
+                    en: 'I structure software around domain boundaries, tests, and decoupled events—using DDD, TDD, microservices, EDA, and hexagonal architecture so new needs fit without rewriting the core.',
+                    es: 'Diseño sistemas preparados para cambiar con DDD, TDD, microservices, arquitectura orientada a eventos (EDA) y arquitectura hexagonal, para sumar nuevas necesidades sin reescribir el núcleo.',
                 },
             },
             {
-                name: { en: 'Build with AI agents', es: 'Construir con agentes de IA' },
-                terms: 'Coding agents · TDD',
+                name: { en: 'Help clients understand AI—and when to skip it', es: 'Ayudar a entender la IA y cuándo no usarla' },
+                terms: 'AI literacy · Agents · Ordinary code',
                 description: {
-                    en: 'The tests come first and define what "working" means. AI agents help write the code, and I review it and answer for it.',
-                    es: 'Primero van los tests, que definen qué significa que algo funcione. Los agentes de IA ayudan a escribir el código, y yo lo reviso y respondo por él.',
-                },
-            },
-            {
-                name: { en: 'Release in small steps', es: 'Hacer releases chicos' },
-                terms: 'CI/CD',
-                description: {
-                    en: 'Every change is tested and published automatically, so improvements arrive often and problems are easier to find.',
-                    es: 'Cada cambio pasa por los tests y el deploy es automático. Así las mejoras llegan seguido y los problemas son más fáciles de encontrar.',
-                },
-            },
-            {
-                name: { en: 'Watch it once it is live', es: 'Seguirlo cuando ya está en uso' },
-                terms: 'Monitoring · Alerts',
-                description: {
-                    en: 'Things will fail at some point. The system retries on its own, and if that is not enough, an alert tells me so I can look into it.',
-                    es: 'En algún momento algo va a fallar. El sistema reintenta solo y, si no alcanza, me llega una alerta para que lo revise.',
+                    en: "I help clients understand AI and when it's not worth using. Agents fit open questions; predictable rules belong in ordinary code.",
+                    es: 'Ayudo a mis clientes a entender la IA y cuándo no vale la pena usarla. Los agentes sirven para preguntas abiertas; las reglas predecibles van en código común.',
                 },
             },
         ],
@@ -136,8 +112,8 @@ export const about: Text[] = [
         es: 'Cuanto más construyo, más veo que lo más difícil no es elegir la tecnología. Es entender el problema.',
     },
     {
-        en: 'Before software, I taught music and conducted youth orchestras.',
-        es: 'Antes del software, di clases de música y dirigí orquestas juveniles.',
+        en: 'Before software, I taught music and conducted youth orchestras. Years of teaching and managing teams—along with experience in asynchronous teamwork—gave me practical habits in collaboration, resolving conflicts, building resilience, and analytical thinking, while fostering creativity and curiosity for new technologies.',
+        es: 'Antes del software, di clases de música y dirigí orquestas juveniles. Años enseñando y gestionando equipos, sumados a la experiencia en trabajo asincrónico en equipo, me dieron práctica real en colaboración, resolución de conflictos, resiliencia y pensamiento analítico, fomentando además la creatividad y la curiosidad por las nuevas tecnologías.',
     },
 ];
 

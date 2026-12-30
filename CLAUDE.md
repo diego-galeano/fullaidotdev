@@ -4,41 +4,42 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**fullai.dev** - Profile site of Diego Galeano, Product-Minded Full-Stack & AI Engineer, with a bold, futuristic design aesthetic. Copy is first person singular ("I", not "we"). Currently implemented as a standalone HTML file, designed to be converted to Astro.js framework.
+**fullai.dev** - Profile site of Diego Galeano, Product-Minded Full-Stack & AI Engineer, with a clean, restrained technical craft aesthetic. Copy is first person singular ("I", not "we").
 
 **Domain**: fullai.dev
-**Headline**: "I build AI products end to end" / "Construyo productos con IA de punta a punta"
-**Design Philosophy**: Modern, technical aesthetic that breaks away from typical AI consulting sites using neon accents, dark themes, and developer-focused typography.
+**Headline**: "I build AI products end to end." / "Construyo productos con IA de punta a punta."
+**Design Philosophy**: Restrained graphite dark theme (`#0b0d11`) with subtle mint-teal accents (`#3dd6b5` grounded in the logo palette), crisp hairline borders, `IBM Plex Sans` for readable prose, and `JetBrains Mono` for technical metadata and architecture diagrams—no neon blobs or decorative animations.
 
 ## Current State
 
-The project is now a fully configured Astro.js application. The home page is `src/components/HomePage.astro`, with inline styles. It renders in English at `/` and in Spanish at `/es/`: write visible copy as `t('English', 'Español')`. The job title, "How I work" text, page titles and search engine data are in `src/data/home.ts`. The blog has one URL for both languages and swaps text in the browser through `data-en`/`data-es`. The original `index.html` is preserved for reference.
+The project is an Astro 5 application sharing design tokens from `src/styles/global.css`. The home page is `src/components/HomePage.astro`, rendered in English at `/` and in Spanish at `/es/`: write visible copy as `t('English', 'Español')`. Project metadata and interactive architecture diagram specs live in `src/data/projects.ts` and `src/data/diagrams.ts` (rendered by `src/components/ArchitectureDiagram.astro`). The job title, "How I work" text, "About me" text, page titles and search engine data are in `src/data/home.ts`. The blog has one URL for both languages and swaps text in the browser through `data-en`/`data-es`.
 
 ## Design System
 
 ### Color Palette
 ```css
---color-bg: #0a0e17              /* Deep space background */
---color-surface: #141821          /* Dark slate */
---color-surface-elevated: #1a1f2e /* Card backgrounds */
---color-primary: #00ffa3          /* Neon green accent */
---color-accent: #00d4ff           /* Electric blue */
---color-text: #e8edf4             /* Off-white */
---color-text-dim: #98a2b3         /* Muted blue-gray */
---color-border: #2a3142           /* Subtle borders */
+--color-bg: #0b0d11              /* Deep graphite background */
+--color-surface: #11141a         /* Card and toolbar surface */
+--color-surface-elevated: #171b23 /* Elevated interactive nodes */
+--color-primary: #3dd6b5         /* Restrained mint-teal accent */
+--color-accent: #60a5fa          /* Secondary data accent */
+--color-amber: #f5b942           /* Guardrail / queue / status accent */
+--color-text: #edf0f5            /* Off-white */
+--color-text-secondary: #a1abbb  /* Readable prose */
+--color-text-dim: #848e9e        /* Muted metadata */
+--color-border: #232934          /* Crisp 1px hairline borders */
 ```
 
 ### Typography
-- **Display font**: Syne (bold, geometric, modern) - used for headlines and titles
-- **Body/Code font**: JetBrains Mono (technical, clean) - used for body text and code blocks
+- **Primary / Display font**: IBM Plex Sans (headings and readable prose)
+- **Technical / Label font**: JetBrains Mono (stack tags, diagram nodes, indices, metadata)
 - Both fonts loaded via Google Fonts
 
 ### Key Visual Elements
-- Animated floating gradient orbs with blur effects
-- Pulsing grid overlay on hero section
-- macOS-style code window with syntax-highlighted Python example
-- "How I work" as two plain lists: name and technical terms on the left, a short explanation on the right, hairline dividers
-- Smooth scroll-triggered animations
+- Asymmetric hero with an immediate "Systems shipped & shipping" index card above the fold
+- Stacked case study cards with framed UI previews (`public/work/*.webp`), interactive request-flow architecture diagrams (`ArchitectureDiagram.astro`), and structured "Technical details" ledgers
+- "How I work" split into a decision ledger ("How I decide") and a numbered connected pipeline ("How I build")
+- Quiet "About me" split layout with metadata sidebar and three narrative paragraphs
 
 ## Site Structure
 
@@ -48,10 +49,10 @@ The project is now a fully configured Astro.js application. The home page is `sr
 3. **Work** (`#work`): two full-width case study cards, one above the other
    - Sardegna.arg (sardegnaarg.com)
    - AgendaSO (agendaso.com)
-4. **How I work** (`#services`): how Diego thinks on any project, not tied to the two case studies. Plain words a non-technical reader follows, with the technical terms in small text under each name
-   - How I decide: user, tool for the problem (serverless and autoscaling), design for change (events, microservices), cost, where AI helps
-   - How I build (numbered, in project order): research, specs, AI agents with tests first, small releases, monitoring
-5. **About me** (`#about`): three short paragraphs about his path in software. Music is one line at the end, on purpose: do not lead with it. Text in `about` in `home.ts`
+4. **How I work** (`#services`): concise, natural explanation of Diego's process and technical choices, with technical terms in small text under each item
+   - How I build (numbered, in project order): understand business & user persona, specs & vertical slices (async-ready), continuous client communication & small releases, monitoring in production
+   - How I decide: serverless scaling to zero with Go (low memory, fast cold start), design for change (DDD, TDD, microservices, EDA, hexagonal architecture), helping clients understand AI and when not to use it
+5. **About me** (`#about`): three short paragraphs about his path in software, closing with his years teaching, conducting youth orchestras, managing teams, and working asynchronously (collaboration, conflict resolution, resilience, analytical thinking, and fostering creativity and curiosity for new technologies—do not lead with music). Text in `about` in `home.ts`
 6. **Contact**: Email (hello@fullai.dev) and scheduling cards
 7. **Footer**: Branding and navigation links
 
