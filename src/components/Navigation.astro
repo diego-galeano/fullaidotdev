@@ -31,6 +31,7 @@ const linkPrefix = currentPage === 'home' ? '' : home;
             <div class="nav-links">
                 <a href={`${linkPrefix}#work`} data-home="#work" data-en="Projects" data-es="Proyectos">{t('Projects', 'Proyectos')}</a>
                 <a href={`${linkPrefix}#services`} data-home="#services" data-en="How I work" data-es="Cómo trabajo">{t('How I work', 'Cómo trabajo')}</a>
+                <a href={`${linkPrefix}#pillars`} data-home="#pillars" data-en="Pillars" data-es="Pilares">{t('Pillars', 'Pilares')}</a>
                 <a href={`${linkPrefix}#about`} data-home="#about" data-en="About me" data-es="Sobre mí">{t('About me', 'Sobre mí')}</a>
                 {hasPosts && (
                     <a href="/blog" class:list={[{ active: currentPage === 'blog' }]} data-en="Blog" data-es="Blog">Blog</a>
@@ -113,7 +114,7 @@ const linkPrefix = currentPage === 'home' ? '' : home;
     .nav-links {
         display: flex;
         align-items: center;
-        gap: 1.75rem;
+        gap: clamp(1rem, 2vw, 1.65rem);
     }
 
     .nav-links a:not(.lang-switch):not(.nav-cta) {
@@ -121,6 +122,7 @@ const linkPrefix = currentPage === 'home' ? '' : home;
         font-size: 0.875rem;
         font-weight: 400;
         padding-block: 0.25rem;
+        white-space: nowrap;
     }
 
     .nav-links a:not(.lang-switch):not(.nav-cta):hover,
@@ -138,6 +140,7 @@ const linkPrefix = currentPage === 'home' ? '' : home;
         color: var(--color-text) !important;
         font-size: 0.875rem;
         font-weight: 500;
+        white-space: nowrap;
     }
 
     .nav-cta:hover {

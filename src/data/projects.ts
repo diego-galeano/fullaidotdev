@@ -3,6 +3,12 @@ import { agendasoDiagram, sardegnaDiagram, type DiagramSpec } from './diagrams';
 
 type Text = Record<Lang, string>;
 
+export interface ProjectPillar {
+    index: string;
+    name: Text;
+    summary: Text;
+}
+
 export interface ProjectSpec {
     id: string;
     index: string;
@@ -13,7 +19,6 @@ export interface ProjectSpec {
     shortSummary: Text;
     description: Text;
     points: Record<Lang, string[]>;
-    stackTags: string[];
     screenshot: string;
     screenshotAlt: Text;
     url: string;
@@ -24,6 +29,57 @@ export interface ProjectSpec {
         value: Text;
     }[];
 }
+
+export const projectPillars: ProjectPillar[] = [
+    {
+        index: '01',
+        name: { en: 'Design & CX', es: 'Diseño & CX' },
+        summary: {
+            en: 'Intuitive, frictionless, and consistent application design built around real customer experience—minimal steps and clear feedback.',
+            es: 'Diseño intuitivo, consistente y sin fricción pensado desde la experiencia real del usuario: pocos pasos y feedback claro.',
+        },
+    },
+    {
+        index: '02',
+        name: { en: 'Security', es: 'Seguridad' },
+        summary: {
+            en: 'Least-privilege boundaries, authenticated APIs, strict data isolation, AI guardrails, and keyless deployments.',
+            es: 'Permisos mínimos, APIs autenticadas, aislamiento de datos, guardrails alrededor de la IA y deploys keyless.',
+        },
+    },
+    {
+        index: '03',
+        name: { en: 'FinOps & Cost', es: 'FinOps & Costo' },
+        summary: {
+            en: "Cost treated as a design constraint—scale-to-zero compute, caching, pre-model caps, and ordinary code where AI isn't needed.",
+            es: 'El costo como parte del diseño: compute que escala a cero, cache, topes antes del modelo y código tradicional donde la IA no aporta.',
+        },
+    },
+    {
+        index: '04',
+        name: { en: 'Maintainability', es: 'Mantenibilidad' },
+        summary: {
+            en: 'Systems that can adapt to changing business needs without compromising the whole—clear boundaries, tests, and versioned infrastructure.',
+            es: 'Sistemas que se adaptan a necesidades cambiantes del negocio sin comprometer el todo: límites claros, tests e infraestructura versionada.',
+        },
+    },
+    {
+        index: '05',
+        name: { en: 'Automation', es: 'Automatización' },
+        summary: {
+            en: 'Automated test suites, evaluation gates, background retries, recovery flows, and CI/CD pipelines from commit to production.',
+            es: 'Tests automáticos, eval gates, retries en background, flujos de recuperación y pipelines CI/CD hasta producción.',
+        },
+    },
+    {
+        index: '06',
+        name: { en: 'Observability', es: 'Observabilidad' },
+        summary: {
+            en: 'Failure isolation, structured logs, smoke tests, and alerts so production issues surface before users have to report them.',
+            es: 'Aislamiento de fallos, logs estructurados, smoke tests y alerts para detectar problemas antes de que lleguen al usuario.',
+        },
+    },
+];
 
 export const projects: ProjectSpec[] = [
     {
@@ -49,19 +105,18 @@ export const projects: ProjectSpec[] = [
         },
         points: {
             en: [
-                'Tino, an assistant that answers only from the guide and shows which section each answer came from',
+                'Tino, an assistant that answers only from the information guide and shows which section each answer came from',
                 'Every step links to the official source behind it',
                 'When a case needs a person, it goes to the team for a consultation',
                 'Spanish and Italian, installable on the phone',
             ],
             es: [
-                'Tino, un asistente que responde solo con lo que dice la guía y muestra de qué sección salió cada respuesta',
+                'Tino, un asistente que responde solo con la guía informativa y muestra de qué sección salió cada respuesta',
                 'Cada paso enlaza a la fuente oficial que lo respalda',
                 'Cuando un caso necesita una persona, pasa al equipo para una consulta',
                 'En español e italiano, instalable en el teléfono',
             ],
         },
-        stackTags: ['React Native · Expo', 'Go · AWS Lambda', 'Strands · Bedrock AgentCore', 'DynamoDB · Cognito', 'AWS CDK'],
         screenshot: '/work/sardegna.webp',
         screenshotAlt: {
             en: 'Sardegna.arg home page: De Argentina a Sardegna, paso a paso',
@@ -88,22 +143,22 @@ export const projects: ProjectSpec[] = [
             {
                 label: { en: 'Tino', es: 'Tino' },
                 value: {
-                    en: 'Python agent (Strands) on Amazon Bedrock AgentCore. The whole guide travels in the cached prompt instead of behind a retriever, and each answer ends with its sources.',
-                    es: 'Agent en Python (Strands) sobre Amazon Bedrock AgentCore. La guía completa viaja en prompt cache en vez de usar un retriever, y cada respuesta termina con sus fuentes.',
+                    en: 'Python agent (Strands) on Amazon Bedrock AgentCore. The full guide content travels in the cached prompt instead of behind a retriever, and each answer ends with its sources.',
+                    es: 'Agent en Python (Strands) sobre Amazon Bedrock AgentCore. Todo el contenido de la guía viaja en prompt cache en vez de usar un retriever, y cada respuesta termina con sus fuentes.',
                 },
             },
             {
                 label: { en: 'Safeguards', es: 'Guardrails' },
                 value: {
-                    en: 'A Bedrock guardrail, and a 36-question evaluation in Spanish and Italian—checking guide rules, verdict refusals, prompt injections, and consultation hand-offs—that has to pass before each release.',
-                    es: 'Un Bedrock Guardrail y un eval de 36 preguntas en español e italiano—reglas clave de la guía, rechazo de veredictos, prompt injections y handoffs a consulta—que tiene que pasar antes de cada release.',
+                    en: 'A Bedrock guardrail, and a 36-question evaluation in Spanish and Italian—checking rules from the information guide, verdict refusals, prompt injections, and consultation hand-offs—that has to pass before each release.',
+                    es: 'Un Bedrock Guardrail y un eval de 36 preguntas en español e italiano—reglas de la guía informativa, rechazo de veredictos, prompt injections y handoffs a consulta—que tiene que pasar antes de cada release.',
                 },
             },
             {
                 label: { en: 'Cost', es: 'Costo' },
                 value: {
-                    en: 'Prompt caching avoids paying for the full guide on every request, and the Go proxy enforces a daily per-user limit before calling the model.',
-                    es: 'Prompt caching evita pagar toda la guía en cada request, y el proxy en Go aplica un límite diario por usuario antes de llamar al modelo.',
+                    en: 'Prompt caching avoids paying for the full guide content on every request, and the Go proxy enforces a daily per-user limit before calling the model.',
+                    es: 'Prompt caching evita pagar todo el contenido de la guía en cada request, y el proxy en Go aplica un límite diario por usuario antes de llamar al modelo.',
                 },
             },
             {
@@ -157,7 +212,6 @@ export const projects: ProjectSpec[] = [
                 'Adapta el vocabulario a cada rubro. El cliente no instala nada',
             ],
         },
-        stackTags: ['Next.js 16 · React 19', 'Go · Python · Lambda', 'DynamoDB Transactions', 'SQS · Step Functions', 'Strands · AgentCore'],
         screenshot: '/work/agendaso.webp',
         screenshotAlt: {
             en: 'AgendaSO landing page showing WhatsApp booking flow and confirmation',

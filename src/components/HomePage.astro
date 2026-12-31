@@ -5,7 +5,7 @@ import Footer from './Footer.astro';
 import MobileBottomNav from './MobileBottomNav.astro';
 import ArchitectureDiagram from './ArchitectureDiagram.astro';
 import { about, homeMeta, homeUrl, howIWork, jobTitle, siteUrl, structuredData, type Lang } from '../data/home';
-import { projects } from '../data/projects';
+import { projectPillars, projects } from '../data/projects';
 import '../styles/global.css';
 
 interface Props {
@@ -110,13 +110,13 @@ const decisionsCount = howIWork.find(g => !g.ordered)?.items.length ?? 0;
                     </div>
 
                     <h1 id="hero-title" class="hero-title">
-                        {t('I build AI products end to end.', 'Construyo productos con IA de punta a punta.')}
+                        {t('From problem to production.', 'Del problema a producción.')}
                     </h1>
 
                     <p class="hero-description">
                         {t(
-                            "I'm Diego. I work with the client and end users to understand the problem, then I design, build, and run the system in production.",
-                            'Soy Diego. Trabajo con el cliente y los usuarios finales para entender el problema, diseño la solución, la construyo y la llevo a producción.'
+                            "I'm Diego. I work closely with stakeholders and users to get the problem right, then ship resilient, cost-aware software and AI systems.",
+                            'Soy Diego. Trabajo de cerca con el negocio y los usuarios para entender bien el problema, y construyo sistemas sólidos, medidos en costo y preparados para escalar.'
                         )}
                     </p>
 
@@ -157,7 +157,7 @@ const decisionsCount = howIWork.find(g => !g.ordered)?.items.length ?? 0;
                     </div>
 
                     <a href="#services" class="index-footer">
-                        <span>{t('How I build & decide', 'Cómo construyo y decido')}</span>
+                        <span>{t('How I work', 'Cómo trabajo')}</span>
                         <span class="index-footer-meta">
                             {t(`${buildStepsCount} steps · ${decisionsCount} principles →`, `${buildStepsCount} pasos · ${decisionsCount} criterios →`)}
                         </span>
@@ -216,10 +216,6 @@ const decisionsCount = howIWork.find(g => !g.ordered)?.items.length ?? 0;
                                     <ul class="project-points">
                                         {project.points[lang].map(point => <li>{point}</li>)}
                                     </ul>
-
-                                    <div class="project-tags" aria-label={t('Stack', 'Tecnologías')}>
-                                        {project.stackTags.map(tag => <span class="stack-chip">{tag}</span>)}
-                                    </div>
                                 </div>
 
                                 <figure class="project-preview">
@@ -323,21 +319,47 @@ const decisionsCount = howIWork.find(g => !g.ordered)?.items.length ?? 0;
             </div>
         </section>
 
+        <!-- Engineering Pillars Section -->
+        <section id="pillars" class="section pillars">
+            <div class="container">
+                <div class="section-head">
+                    <span class="section-tag">03 / {t('Core Pillars', 'Pilares Técnicos')}</span>
+                    <div class="section-head-row">
+                        <h2 class="section-title">{t('Built into every project', 'Presente en cada proyecto')}</h2>
+                        <p class="section-lead">
+                            {t(
+                                'Core standards across all the systems I design and operate.',
+                                'Los pilares que sostienen cada sistema que diseño y opero.'
+                            )}
+                        </p>
+                    </div>
+                </div>
+
+                <dl class="pillars-grid">
+                    {projectPillars.map(pillar => (
+                        <div class="pillar-item">
+                            <div class="pillar-top">
+                                <span class="pillar-index" aria-hidden="true">{pillar.index}</span>
+                                <dt>{pillar.name[lang]}</dt>
+                            </div>
+                            <dd>{pillar.summary[lang]}</dd>
+                        </div>
+                    ))}
+                </dl>
+            </div>
+        </section>
+
         <!-- About Section -->
         <section id="about" class="section about">
             <div class="container">
                 <div class="split-block">
                     <div class="split-aside">
-                        <span class="section-tag">03 / {t('Background', 'Recorrido')}</span>
+                        <span class="section-tag">04 / {t('Background', 'Recorrido')}</span>
                         <h2 class="section-title about-title">{t('About me', 'Sobre mí')}</h2>
                         <dl class="about-facts">
                             <div>
                                 <dt>{t('Base', 'Base')}</dt>
                                 <dd>Buenos Aires, AR</dd>
-                            </div>
-                            <div>
-                                <dt>{t('Building since', 'En software desde')}</dt>
-                                <dd>2020</dd>
                             </div>
                             <div>
                                 <dt>{t('Languages', 'Idiomas')}</dt>
@@ -358,7 +380,7 @@ const decisionsCount = howIWork.find(g => !g.ordered)?.items.length ?? 0;
             <div class="container">
                 <div class="contact-box">
                     <div class="contact-copy">
-                        <span class="section-tag">04 / {t('Contact', 'Contacto')}</span>
+                        <span class="section-tag">05 / {t('Contact', 'Contacto')}</span>
                         <h2 class="section-title">{t("Let's talk", 'Hablemos')}</h2>
                         <p class="contact-description">
                             {t('About a role, a project or a product you want to build.', 'Por un puesto, un proyecto o un producto que quieras construir.')}
@@ -740,7 +762,6 @@ const decisionsCount = howIWork.find(g => !g.ordered)?.items.length ?? 0;
             list-style: none;
             display: grid;
             gap: 0.55rem;
-            margin-bottom: 1.25rem;
         }
 
         .project-points li {
@@ -758,22 +779,6 @@ const decisionsCount = howIWork.find(g => !g.ordered)?.items.length ?? 0;
             color: var(--color-primary);
             font-family: var(--font-mono);
             font-weight: 600;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-        }
-
-        .stack-chip {
-            padding: 0.25rem 0.6rem;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--color-border);
-            background: var(--color-bg);
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            color: var(--color-text-secondary);
         }
 
         /* Framed Screenshot Preview */
@@ -816,6 +821,48 @@ const decisionsCount = howIWork.find(g => !g.ordered)?.items.length ?? 0;
             height: auto;
             aspect-ratio: 1440 / 758;
             object-fit: cover;
+        }
+
+        /* Shared Engineering Pillars */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.9rem;
+        }
+
+        .pillar-item {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 1.15rem 1.2rem;
+            display: grid;
+            gap: 0.5rem;
+            align-content: start;
+        }
+
+        .pillar-top {
+            display: flex;
+            align-items: baseline;
+            gap: 0.55rem;
+        }
+
+        .pillar-index {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .pillar-item dt {
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .pillar-item dd {
+            font-size: 0.89rem;
+            color: var(--color-text-secondary);
+            line-height: 1.55;
         }
 
         /* Technical Details Ledger */
@@ -1197,16 +1244,24 @@ const decisionsCount = howIWork.find(g => !g.ordered)?.items.length ?? 0;
             .tech-grid {
                 grid-template-columns: 1fr;
             }
+
+            .pillars-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
         @media (max-width: 680px) {
+            .pillars-grid {
+                grid-template-columns: 1fr;
+            }
+
             .decision-item {
                 grid-template-columns: 1fr;
                 gap: 0.6rem;
             }
 
             .about-facts {
-                grid-template-columns: repeat(3, minmax(0, 1fr));
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 

@@ -219,22 +219,31 @@ const allNodes = [...spec.lanes.flatMap(l => l.nodes), ...spec.pipeline];
 
     .lane-head {
         display: flex;
-        align-items: center;
+        align-items: baseline;
         gap: 0.45rem;
         padding-bottom: 0.5rem;
         border-bottom: 1px solid var(--color-border);
     }
 
+    @media (min-width: 961px) {
+        .lane-head {
+            min-height: 2.55rem;
+        }
+    }
+
     .lane-step {
         font-family: var(--font-mono);
         font-size: 0.7rem;
+        line-height: 1.35;
         color: var(--color-primary);
         font-weight: 600;
+        flex-shrink: 0;
     }
 
     .lane-title {
         font-family: var(--font-mono);
         font-size: 0.72rem;
+        line-height: 1.35;
         font-weight: 500;
         color: var(--color-text-secondary);
         text-transform: uppercase;

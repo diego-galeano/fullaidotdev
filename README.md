@@ -33,7 +33,7 @@ Source repository for **[fullai.dev](https://fullai.dev)**—my personal enginee
       <ul>
         <li><strong>App &amp; Admin:</strong> React Native + Expo Router (iOS, Android, web in ES/IT) and Next.js on AWS Amplify</li>
         <li><strong>Backend:</strong> Go microservices on AWS Lambda behind API Gateway, with DynamoDB and Cognito</li>
-        <li><strong>Tino (Grounded Agent):</strong> Python Strands agent on Bedrock AgentCore using a prompt-cached guide instead of a vector retriever, citing exact sections and escalating complex cases to people</li>
+        <li><strong>Tino (Grounded Agent):</strong> Python Strands agent on Bedrock AgentCore using prompt-cached guide content instead of a vector retriever, citing exact sections and escalating complex cases to people</li>
         <li><strong>Safeguards &amp; Cost:</strong> Pre-model daily quota cap, Bedrock Guardrail, 36-question bilingual eval gate (ES/IT), AWS CDK, and keyless OIDC GitHub Actions deploys</li>
       </ul>
     </td>

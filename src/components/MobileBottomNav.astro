@@ -37,6 +37,12 @@ const hasPosts = (await getPublishedPosts()).length > 0;
         </svg>
         <span data-en="Mindset" data-es="Criterio">{t('Mindset', 'Criterio')}</span>
     </a>
+    <a href={`${home}#pillars`} data-home="#pillars" class="bottom-nav-item" aria-label={t('Pillars', 'Pilares')}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 20H20M6 16V8M12 16V4M18 16V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span data-en="Pillars" data-es="Pilares">{t('Pillars', 'Pilares')}</span>
+    </a>
     {hasPosts && (
         <a href="/blog" class="bottom-nav-item" aria-label="Blog">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -77,10 +83,10 @@ const hasPosts = (await getPublishedPosts()).length > 0;
         flex-direction: column;
         align-items: center;
         gap: 0.25rem;
-        padding: 0.35rem 0.6rem;
+        padding: 0.35rem 0.4rem;
         color: var(--color-text-dim);
         font-family: var(--font-mono);
-        font-size: 0.68rem;
+        font-size: 0.65rem;
         font-weight: 500;
         border-radius: var(--radius-sm);
     }

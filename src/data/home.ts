@@ -14,12 +14,12 @@ export const homeMeta: Record<Lang, { title: string; description: string }> = {
     en: {
         title: `Diego Galeano - ${jobTitle}`,
         description:
-            'I build AI products end to end, from understanding the problem to running them on AWS. Based in Buenos Aires. Projects: Sardegna.arg and AgendaSO.',
+            'From problem to production: resilient, cost-aware software and AI systems on AWS. Based in Buenos Aires. Projects: Sardegna.arg and AgendaSO.',
     },
     es: {
         title: `Diego Galeano - ${jobTitle}`,
         description:
-            'Construyo productos con IA de punta a punta, desde entender el problema hasta operarlos en AWS. Vivo en Buenos Aires. Proyectos: Sardegna.arg y AgendaSO.',
+            'Del problema a producción: sistemas sólidos de software e IA en AWS, medidos en costo y preparados para escalar. Buenos Aires. Proyectos: Sardegna.arg y AgendaSO.',
     },
 };
 
@@ -85,8 +85,8 @@ export const howIWork: {
                 name: { en: 'Design for businesses that change', es: 'Diseñar para negocios que cambian' },
                 terms: 'DDD · TDD · Microservices · EDA · Hexagonal architecture',
                 description: {
-                    en: 'I structure software around domain boundaries, tests, and decoupled events—using DDD, TDD, microservices, EDA, and hexagonal architecture so new needs fit without rewriting the core.',
-                    es: 'Diseño sistemas preparados para cambiar usando DDD, TDD, microservices, EDA y hexagonal architecture, para sumar nuevas reglas de negocio sin reescribir el core.',
+                    en: 'I apply DDD, TDD, microservices, EDA, and hexagonal architecture so new business rules fit cleanly without rewriting the core.',
+                    es: 'Aplico DDD, TDD, microservices, EDA y hexagonal architecture para sumar nuevas reglas de negocio sin reescribir el core.',
                 },
             },
             {
@@ -104,16 +104,16 @@ export const howIWork: {
 // Shown in the "About me" section. Facts come from Diego's own bio
 export const about: Text[] = [
     {
-        en: 'I started with web development in 2020, on the side the user sees: UX/UI, accessibility and performance. Then I wanted to understand the whole system, and that took me to full-stack, cloud and, more recently, AI engineering.',
-        es: 'Empecé con el desarrollo web en 2020, por el lado que ve el usuario: UX/UI, accesibilidad y performance. Después quise entender el sistema completo, y eso me llevó a full-stack, cloud y, más recientemente, AI engineering.',
+        en: 'I started in web development on the user-facing side—UX/UI, accessibility, and performance—and moved into full-stack, cloud, and AI engineering to understand how the whole system fits together.',
+        es: 'Empecé en desarrollo web por el lado que ve el usuario—UX/UI, accesibilidad y performance—y seguí hacia full-stack, cloud y AI engineering para entender cómo encaja el sistema completo.',
     },
     {
-        en: "The more I build, the more I see that the hardest part isn't choosing the technology. It's understanding the problem.",
-        es: 'Cuanto más construyo, más veo que lo más difícil no es elegir la tecnología. Es entender el problema.',
+        en: "The more I build, the clearer it becomes that the hardest part isn't choosing the technology. It's understanding the problem.",
+        es: 'Con cada nuevo proyecto veo más claro que lo más difícil no es elegir la tecnología, sino entender el problema.',
     },
     {
-        en: 'Before software, I taught music and conducted youth orchestras. Years of teaching and managing teams—along with experience in asynchronous teamwork—gave me practical habits in collaboration, resolving conflicts, building resilience, and analytical thinking, while fostering creativity and curiosity for new technologies.',
-        es: 'Antes del software, di clases de música y dirigí orquestas juveniles. Años enseñando, gestionando equipos y trabajando de forma asincrónica me dieron experiencia sólida en colaboración, resolución de conflictos, resiliencia y pensamiento analítico, impulsando también la creatividad y la curiosidad por nuevas tecnologías.',
+        en: 'Alongside building software, I bring more than 20 years of teaching, conducting youth orchestras, and leading teams—work I continue today. Combining that leadership experience with asynchronous environments shapes how I collaborate: thinking analytically, resolving conflicts before they stall delivery, building resilience, and fostering creativity and curiosity around new technologies.',
+        es: 'En paralelo al desarrollo de software, llevo más de 20 años dando clases, dirigiendo orquestas juveniles y liderando equipos, una tarea que continúo hoy. Esa experiencia de liderazgo, sumada al trabajo en entornos asincrónicos, define cómo colaboro: pensar con criterio analítico, destrabar conflictos antes de que frenen un proyecto, construir resiliencia y fomentar la creatividad y la curiosidad por nuevas tecnologías.',
     },
 ];
 

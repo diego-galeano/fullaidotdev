@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **fullai.dev** - Profile site of Diego Galeano, Product-Minded Full-Stack & AI Engineer, with a clean, restrained technical craft aesthetic. Copy is first person singular ("I", not "we").
 
 **Domain**: fullai.dev
-**Headline**: "I build AI products end to end." / "Construyo productos con IA de punta a punta."
+**Headline**: "From problem to production." / "Del problema a producción."
 **Design Philosophy**: Restrained graphite dark theme (`#0b0d11`) with subtle mint-teal accents (`#3dd6b5` grounded in the logo palette), crisp hairline borders, `IBM Plex Sans` for readable prose, and `JetBrains Mono` for technical metadata and architecture diagrams—no neon blobs or decorative animations.
 
 ## Current State
@@ -52,9 +52,10 @@ The project is an Astro 5 application sharing design tokens from `src/styles/glo
 4. **How I work** (`#services`): concise, natural explanation of Diego's process and technical choices, with technical terms in small text under each item
    - How I build (numbered, in project order): understand business & user persona, specs & vertical slices (async-ready), continuous client communication & small releases, monitoring in production
    - How I decide: serverless scaling to zero with Go (low memory, fast cold start), design for change (DDD, TDD, microservices, EDA, hexagonal architecture), helping clients understand AI and when not to use it
-5. **About me** (`#about`): three short paragraphs about his path in software, closing with his years teaching, conducting youth orchestras, managing teams, and working asynchronously (collaboration, conflict resolution, resilience, analytical thinking, and fostering creativity and curiosity for new technologies—do not lead with music). Text in `about` in `home.ts`
-6. **Contact**: Email (hello@fullai.dev) and scheduling cards
-7. **Footer**: Branding and navigation links
+5. **Engineering Pillars** (`#pillars`): shared cross-project standards (Design & CX, Security, FinOps & Cost, Maintainability, Automation, Observability)
+6. **About me** (`#about`): three short paragraphs about his path in software, closing with 20+ years of ongoing teaching, conducting youth orchestras, team leadership, and asynchronous collaboration (do not include start dates or mention music). Text in `about` in `home.ts`
+7. **Contact**: Email (hello@fullai.dev) and scheduling cards
+8. **Footer**: Branding and navigation links
 
 ## Assets
 

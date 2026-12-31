@@ -67,8 +67,8 @@ export const sardegnaDiagram: DiagramSpec = {
                 es: 'Por qué esta arquitectura',
             },
             description: {
-                en: 'One mobile/web codebase talks to Go microservices on Lambda. Tino skips vector retrieval and keeps the full guide in a cached prompt behind a daily per-person cap and a Bedrock guardrail.',
-                es: 'Un solo codebase mobile y web habla con microservices en Go sobre Lambda. Tino evita un retriever y lleva la guía completa en prompt cache detrás de un tope diario por persona y un Bedrock Guardrail.',
+                en: 'One mobile/web codebase talks to Go microservices on Lambda. Tino skips vector retrieval and keeps the full guide content in a cached prompt behind a daily per-person cap and a Bedrock guardrail.',
+                es: 'Un solo codebase mobile y web habla con microservices en Go sobre Lambda. Tino evita un retriever y lleva todo el contenido de la guía en prompt cache detrás de un tope diario por persona y un Bedrock Guardrail.',
             },
         },
         {
@@ -89,8 +89,8 @@ export const sardegnaDiagram: DiagramSpec = {
                 es: 'Respuestas con fuentes sin vector retriever',
             },
             description: {
-                en: 'The guide fits in context, so the whole document travels in the model’s cached prompt. Every answer names the exact guide sections it came from—or routes to the human team when a case needs a consultation.',
-                es: 'La guía entra en contexto, así que viaja entera en el prompt cache del modelo. Cada respuesta indica de qué secciones salió o hace handoff al equipo cuando un caso necesita consulta.',
+                en: 'The guide content fits in context, so all of it travels in the model’s cached prompt. Every answer names the exact guide sections it came from—or routes to the human team when a case needs a consultation.',
+                es: 'El contenido de la guía entra en contexto, así que viaja completo en el prompt cache del modelo. Cada respuesta indica de qué secciones salió o hace handoff al equipo cuando un caso necesita consulta.',
             },
         },
         {
@@ -102,8 +102,8 @@ export const sardegnaDiagram: DiagramSpec = {
                 es: 'Costo acotado y evals antes del release',
             },
             description: {
-                en: 'A daily per-user cap in DynamoDB is checked before calling the model, prompt caching avoids paying for the full guide on each turn, and a 36-question eval must pass before GitHub Actions deploys via keyless OIDC.',
-                es: 'Se chequea un tope diario por persona en DynamoDB antes de llamar al modelo, el prompt cache evita pagar la guía entera en cada request y un eval de 36 preguntas valida cada deploy vía OIDC sin credenciales estáticas.',
+                en: 'A daily per-user cap in DynamoDB is checked before calling the model, prompt caching avoids paying for the full guide content on each turn, and a 36-question eval must pass before GitHub Actions deploys via keyless OIDC.',
+                es: 'Se chequea un tope diario por persona en DynamoDB antes de llamar al modelo, el prompt cache evita pagar todo el contenido de la guía en cada request y un eval de 36 preguntas valida cada deploy vía OIDC sin credenciales estáticas.',
             },
         },
     ],
@@ -132,7 +132,7 @@ export const sardegnaDiagram: DiagramSpec = {
                     tech: 'Next.js App Router · AWS Amplify',
                     summary: {
                         en: 'Internal interface for managing guide content and consultation requests.',
-                        es: 'Panel interno para administrar la guía y las solicitudes de consulta.',
+                        es: 'Panel interno para administrar el contenido de la guía y las solicitudes de consulta.',
                     },
                     rationale: {
                         en: 'Decoupled from the public mobile/web app so team workflows iterate independently.',
@@ -164,8 +164,8 @@ export const sardegnaDiagram: DiagramSpec = {
                     label: { en: 'Go Microservices', es: 'Go Microservices' },
                     tech: 'Go · AWS Lambda',
                     summary: {
-                        en: 'Serverless backend handling guide endpoints, user state, and consultation requests.',
-                        es: 'Backend serverless para endpoints de la guía, estado de usuarios y pedidos de consulta.',
+                        en: 'Serverless backend handling guide content endpoints, user state, and consultation requests.',
+                        es: 'Backend serverless para endpoints del contenido de la guía, estado de usuarios y pedidos de consulta.',
                     },
                     rationale: {
                         en: 'Lambda scales to zero when idle; compiled Go binaries keep cold starts fast for interactive requests.',
@@ -245,10 +245,10 @@ export const sardegnaDiagram: DiagramSpec = {
                 {
                     id: 's-llm',
                     label: { en: 'Bedrock LLM + Prompt Cache', es: 'Bedrock LLM + Prompt Cache' },
-                    tech: 'Cached Full Guide · Source Citations',
+                    tech: 'Cached Guide Content · Source Citations',
                     summary: {
-                        en: 'Holds the complete guide in the cached prompt and ends every reply with exact sections.',
-                        es: 'Lleva la guía completa en prompt cache y cierra cada respuesta citando las secciones.',
+                        en: 'Holds the complete guide content in the cached prompt and ends every reply with exact sections.',
+                        es: 'Lleva todo el contenido de la guía en prompt cache y cierra cada respuesta citando las secciones.',
                     },
                     rationale: {
                         en: 'Skipping a vector retriever avoids missing context across chunks and cuts repeated input-token cost.',
@@ -282,8 +282,8 @@ export const sardegnaDiagram: DiagramSpec = {
             label: { en: '36-Question Eval', es: '36-Question Eval' },
             tech: 'Pre-release Regression Gate',
             summary: {
-                en: 'Automated 36-case suite (ES & IT) checking grounding against the guide, verdict refusals, prompt injections, and hand-offs before release.',
-                es: 'Suite automática de 36 casos (ES e IT) que valida grounding en la guía, rechazo de veredictos, prompt injections y handoffs antes de cada release.',
+                en: 'Automated 36-case suite (ES & IT) checking grounding against the guide content, verdict refusals, prompt injections, and hand-offs before release.',
+                es: 'Suite automática de 36 casos (ES e IT) que valida grounding en el contenido de la guía, rechazo de veredictos, prompt injections y handoffs antes de cada release.',
             },
             rationale: {
                 en: 'Prevents prompt or model updates from silently breaking grounding or citations.',
