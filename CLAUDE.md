@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **fullai.dev** - Profile site of Diego Galeano, Product-Minded Full-Stack & AI Engineer, with a clean, restrained technical craft aesthetic. Copy is first person singular ("I", not "we").
 
 **Domain**: fullai.dev
-**Headline**: "From problem to production." / "Del problema a producción."
+**Headline**: "AI Engineering"
 **Design Philosophy**: Restrained graphite dark theme (`#0b0d11`) with subtle mint-teal accents (`#3dd6b5` grounded in the logo palette), crisp hairline borders, `IBM Plex Sans` for readable prose, and `JetBrains Mono` for technical metadata and architecture diagrams—no neon blobs or decorative animations.
 
 ## Current State

@@ -4,7 +4,7 @@ import Navigation from './Navigation.astro';
 import Footer from './Footer.astro';
 import MobileBottomNav from './MobileBottomNav.astro';
 import ArchitectureDiagram from './ArchitectureDiagram.astro';
-import { about, homeMeta, homeUrl, howIWork, jobTitle, siteUrl, structuredData, type Lang } from '../data/home';
+import { about, homeMeta, homeUrl, howIWork, siteUrl, structuredData, type Lang } from '../data/home';
 import { projectPillars, projects } from '../data/projects';
 import '../styles/global.css';
 
@@ -104,19 +104,19 @@ const decisionsCount = howIWork.find(g => !g.ordered)?.items.length ?? 0;
             <div class="container hero-grid">
                 <div class="hero-main">
                     <div class="hero-eyebrow">
-                        <span class="hero-role">{jobTitle}</span>
+                        <span class="hero-role">Diego Galeano</span>
                         <span class="hero-sep" aria-hidden="true">·</span>
                         <span class="hero-loc">Buenos Aires</span>
                     </div>
 
                     <h1 id="hero-title" class="hero-title">
-                        {t('From problem to production.', 'Del problema a producción.')}
+                        AI Engineering
                     </h1>
 
                     <p class="hero-description">
                         {t(
-                            "I'm Diego. I work closely with stakeholders and users to get the problem right, then ship resilient, cost-aware software and AI systems.",
-                            'Soy Diego. Trabajo de cerca con el negocio y los usuarios para entender bien el problema, y construyo sistemas sólidos, medidos en costo y preparados para escalar.'
+                            'Product-minded full-stack engineer. I work closely with stakeholders and users to get the problem right, then ship resilient, cost-aware software and AI systems.',
+                            'Product-minded full-stack engineer. Trabajo de cerca con el negocio y los usuarios para entender bien el problema, y construyo sistemas de software e IA sólidos, medidos en costo y preparados para escalar.'
                         )}
                     </p>
 
